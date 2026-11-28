@@ -1,0 +1,17 @@
+% bjt-es5-1.svg: ipotesi 1 (BJT OFF)
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \draw (11, 7) to[short] (14, 7);
+    \draw (11, 7) to[american resistor, l={$R_B$}] (11, 4);
+    \draw (14, 7) to[american resistor, l_={$R_C$}, label distance=-0.05cm] (14, 4);
+    \draw (11, 4) to[short] (11, 3.6);
+    \draw (11, 3.6) to[open, v<=$V_{BE}$, voltage/distance from node=0, voltage/bump b=0.1, voltage/shift=-0.5] (11, 2.2);
+    \draw (11, 2.2) to[short] (11, 1.8);
+    \node[ground] at (11, 1.8){};
+    \draw (11, 4) to[short] (11.4, 4);
+    \draw (11.4, 4) to[open, v^<=$V_{BC}$, voltage/distance from node=0.4, voltage/bump b=0, voltage/shift=-0.5] (13.6, 4);
+    \draw (13.6, 4) to[short] (14, 4);
+    \node[circ](N1) at (12.5, 7){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (11, 4){};
+    \node[circ] at (14, 4){};
+\end{tikzpicture}

@@ -531,6 +531,106 @@ Il modo più semplice di classificare le regioni è chiedersi se il canale esist
   </div>
 </details>
 
+### Modelli equivalenti del MOSFET
+
+Per analizzare un circuito in continua conviene tradurre le formule in un **circuito equivalente**: in ogni regione di funzionamento si sostituisce il MOSFET con elementi semplici (circuiti aperti, resistori e generatori controllati).
+
+I modelli seguenti si riferiscono all'**NMOS** con $V_{SB} = 0$ e $V_{DS} \ge 0$, con $I_D$ entrante nel drain e $I_S$ uscente dal source. In tutte e tre le regioni il gate è un **circuito aperto**, perché l'ossido lo isola:
+
+$$
+I_G = 0 \implies I_S = I_D
+$$
+
+> **Nota per il PMOS:** i modelli sono gli stessi, ma si invertono i versi delle correnti (la corrente entra dal source ed esce dal drain). Nelle formule e nelle condizioni si usano $V_{SG}$, $V_{SD}$, $\lvert V_{TH} \rvert$ e $k_p$ al posto di $V_{GS}$, $V_{DS}$, $V_{TH}$ e $k_n$, con $V_{OV} = V_{SG} - \lvert V_{TH} \rvert$.
+
+#### Modello in interdizione
+
+Il canale non esiste, quindi tra drain e source la corrente non ha una strada da percorrere. Il transistor si sostituisce con dei **circuiti aperti**.
+
+<Figura
+  src="/images/circuiti/mosfet-interdizione.svg"
+  alt="Circuito equivalente del MOSFET a canale N in interdizione: i rami gate-source e drain-source sono circuiti aperti"
+  didascalia="Modello dell'NMOS in interdizione"
+/>
+
+$$
+I_G = 0, \qquad I_D = 0, \qquad I_S = 0
+$$
+
+Il modello è valido se:
+
+$$
+V_{GS} < V_{TH}
+$$
+
+Basta questa condizione: con $V_{DS} \ge 0$ si ha $V_{GD} = V_{GS} - V_{DS} \le V_{GS}$, quindi il canale è assente anche dal lato del drain.
+
+#### Modello in lineare (triodo)
+
+Il canale è presente dal source al drain. Se $V_{DS}$ è piccola, il termine quadratico della corrente è trascurabile e il canale si comporta come un **resistore** $R_{on}$ comandato da $V_{GS}$.
+
+<Figura
+  src="/images/circuiti/mosfet-lineare.svg"
+  alt="Circuito equivalente del MOSFET a canale N in regione lineare: gate aperto e resistore Ron tra drain e source"
+  didascalia="Modello dell'NMOS in regione lineare, per VDS piccola"
+/>
+
+$$
+R_{on} = \frac{1}{k_n V_{OV}} = \frac{1}{k_n (V_{GS} - V_{TH})}, \qquad I_D = \frac{V_{DS}}{R_{on}}
+$$
+
+Il MOSFET si trova in regione lineare se:
+
+$$
+V_{GS} > V_{TH} \qquad \text{e} \qquad V_{DS} < V_{OV}
+$$
+
+Per poterlo sostituire con un resistore serve però una condizione più stringente:
+
+$$
+V_{DS} \ll 2\, V_{OV}
+$$
+
+Per esempio, con $V_{DS} = 0{,}2\, V_{OV}$ il modello resistivo sovrastima la corrente di circa l'$11\%$.
+
+Se $V_{DS}$ non è piccola, ma resta minore di $V_{OV}$, al posto del resistore si usa un generatore di corrente controllato da $V_{GS}$ e $V_{DS}$, con l'espressione completa:
+
+$$
+I_D = k_n \left[ V_{OV}\, V_{DS} - \frac{V_{DS}^2}{2} \right]
+$$
+
+#### Modello in saturazione
+
+Il canale è strozzato dal lato del drain e la corrente è decisa dal gate. Tra drain e source si mette un **generatore di corrente controllato** dalla tensione $V_{GS}$.
+
+<Figura
+  src="/images/circuiti/mosfet-saturazione.svg"
+  alt="Circuito equivalente del MOSFET a canale N in saturazione: gate aperto e generatore di corrente controllato in tensione tra drain e source"
+  didascalia="Modello dell'NMOS in saturazione"
+/>
+
+$$
+I_D = \frac{1}{2}\, k_n V_{OV}^2 = \frac{1}{2}\, k_n (V_{GS} - V_{TH})^2
+$$
+
+Il modello è valido se:
+
+$$
+V_{GS} > V_{TH} \qquad \text{e} \qquad V_{DS} \ge V_{OV}
+$$
+
+> **Nota:** questo modello trascura la [modulazione della lunghezza di canale](#modulazione-della-lunghezza-di-canale) ($\lambda = 0$). Per includerla si aggiunge, in parallelo al generatore, un resistore $r_o = \frac{1}{\lambda I_{D0}}$, dove $I_{D0} = \frac{1}{2}\, k_n V_{OV}^2$.
+
+#### Come scegliere il modello
+
+La regione di funzionamento di solito non è nota in partenza, quindi si procede per **ipotesi e verifica**:
+
+1. si ipotizza una regione (spesso conviene partire dalla saturazione) e si sostituisce il MOSFET con il modello corrispondente;
+2. si risolve il circuito;
+3. si controllano le condizioni su $V_{GS}$ e $V_{DS}$: se sono tutte soddisfatte l'ipotesi è corretta, altrimenti si riparte con un'altra regione.
+
+> **Attenzione:** se $V_{GS}$ dipende da $I_D$ (per esempio con un resistore sul source), in saturazione si ottiene un'equazione di secondo grado. Va accettata solo la soluzione con $V_{GS} > V_{TH}$.
+
 ### Caratteristiche di uscita $I_D - V_{DS}$
 
 Le caratteristiche di uscita descrivono l'andamento della corrente di drain $I_D$ al variare della tensione tra drain e source $V_{DS}$, per diversi valori fissati della tensione di gate $V_{GS}$. Il grafico è calcolato con le formule del modello appena ricavato.

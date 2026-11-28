@@ -1,0 +1,14 @@
+% bjt-es5.svg: circuito dell'esercizio 5.5
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[npn] (Q) at (14, 2.5) {};
+    \draw (11, 5.8) to[short] (14, 5.8);
+    \draw (14, 5.8) to[american resistor, l={$R_C$}] (14, 4.1);
+    \draw (14, 4.1) to[short, i>^=$I_C$] (Q.C);
+    \draw (11, 5.8) to[american resistor, l_={$R_B$}] (11, 4.1);
+    \draw (11, 4.1) to[short] (11, 2.5);
+    \draw (11, 2.5) to[short, i>^=$I_B$] (Q.B);
+    \draw (Q.E) to[short, i>^=$I_E$] (14, 0.8);
+    \node[ground] at (14, 0.8){};
+    \node[circ](N1) at (12.5, 5.8){} node[anchor=south] at (N1.north){$V_{CC}$};
+\end{tikzpicture}

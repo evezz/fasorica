@@ -1,20 +1,23 @@
----
+
 title: Esercizi - Diodi e transistor
 description: Esercizi
----
+
 
 import FiguraLato from '../../../../components/FiguraLato.astro';
 import Figura from '../../../../components/Figura.astro';
 
-In questa pagina sono presentati e svolti alcuni esercizi sui transistor. Si rimanda alle lezioni teoriche per le formule e le spiegazioni sui dispositivi ([diodi](/it/semiconduttori/diodo-raddrizzatori), [BJT](/it/semiconduttori/bjt), [MOSFET](/it/semiconduttori/mosfet)).
+In questa pagina sono presentati e svolti alcuni esercizi sui diodi e sui transistor. Si rimanda alle lezioni teoriche per le formule e le spiegazioni sui dispositivi ([diodi](/it/semiconduttori/diodo-raddrizzatori), [BJT](/it/semiconduttori/bjt), [MOSFET](/it/semiconduttori/mosfet)).
 
 > **✐ Regole pratiche importanti per diodi e transistor**
 >    * Con questi dispositivi conviene ragionare per *ipotesi*. Questo significa ipotizzare una possibile regione di funzionamento del dispositivo, risolvere il circuito sostituendo al dispositivo il suo modello e verificare che l'ipotesi sia corretta. Se sotto una determinata ipotesi il circuito è impossibile da risolvere o presenta un assurdo, allora l'ipotesi iniziale è sbagliata.<br />
        Man mano si acquisisce esperienza nel risolvere i circuiti, si riesce a capire a colpo d'occhio la regione di funzionamento dei dispositivi.<br />
-       In tutti gli esercizi i diodi sono modellati con una tensione di soglia $V_\gamma$ e una resistenza diretta $R_f = 0\,\Omega$. Per ogni diodo si fa un'ipotesi e poi la si verifica:
+      
+
+# Esercizi sui diodi
+
+ In tutti gli esercizi i diodi sono modellati con una tensione di soglia $V_\gamma$ e una resistenza diretta $R_f = 0\,\Omega$. Per ogni diodo si fa un'ipotesi e poi la si verifica:
 >        - **diodo ON**: si assume $V_D = V_\gamma$ e si verifica che $I_D > 0$;
 >        - **diodo OFF**: si assume $I_D = 0$ e si verifica che $V_D < V_\gamma$.
->    * Per i transistor, conviene ragionare in corrente con il BJT e in tensione con il MOSFET.
 
 ## Esercizio 5.1
  
@@ -22,22 +25,22 @@ In questa pagina sono presentati e svolti alcuni esercizi sui transistor. Si rim
     Esercizio 5.1.
   </FiguraLato>
 
-**Dati**
+**Dati**:
  
 - $R_1 = 10\,\text{k}\Omega$
 - $R_2 = 5\,\text{k}\Omega$
 - $V_1 = 10\,\text{V}$
 - $V_2 = -15\,\text{V}$
-- $V_\gamma = 0{,}7\,\text{V}$
-- $R_f = 0\,\Omega$<br />
-**Richiesta:** calcolare $I_{D1}$ e $I_{D2}$.
+- Diodi: $\begin{cases}V_\gamma = 0{,}7\,\text{V} \\ R_f = 0\,\Omega \end{cases}$<br />
+
+**Richiesta**: calcolare $I_{D1}$ e $I_{D2}$.
  
 <details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
 <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
     Soluzione
 </summary>
 <div style={{ marginTop: '1rem' }}>
-##### Ipotesi 1: D1 ON, D2 OFF
+###### Ipotesi 1: D1 ON, D2 OFF
  
 Verifichiamo se $I_{D1} > 0$ e se $V_{D2} < V_\gamma$.
  
@@ -61,7 +64,7 @@ $$
  
 Ma $V_{D2} = 15{,}7\,\text{V} > V_\gamma$, quindi D2 non può essere spento. **✗ Ipotesi non valida.**
  
-#### Ipotesi 2: D1 OFF, D2 ON
+##### Ipotesi 2: D1 OFF, D2 ON
  
 Verifichiamo se $V_{D1} < V_\gamma$ e se $I_{D2} > 0$.
  
@@ -113,28 +116,29 @@ $$
  
 </div>
 </details>
----
+
  
 ## Esercizio 5.2
  
 <FiguraLato src="/images/circuiti/diodi-es2.svg" alt="Circuito dell'esercizio 5.2" larghezza='15rem' posizione='testo'>
     Esercizio 5.2.
 </FiguraLato>
-**Dati**
+**Dati**:
  
 - $R_1 = R_2 = R_3 = 10\,\text{k}\Omega$
 - $V_1 = -20\,\text{V}$
 - $V_2 = 10\,\text{V}$
 - $V_3 = -10\,\text{V}$
 - $V_\gamma = 0{,}7\,\text{V}$<br />
-**Richiesta:** determinare lo stato dei diodi e le correnti $I_{D1}$, $I_{D2}$, $I_{D3}$.
+
+**Richiesta**: determinare lo stato dei diodi e le correnti $I_{D1}$, $I_{D2}$, $I_{D3}$.
  
 <details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
 <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
     Soluzione
 </summary>
 <div style={{ marginTop: '1rem' }}>
-#### Ipotesi 1: D1 OFF, D2 ON, D3 ON
+##### Ipotesi 1: D1 OFF, D2 ON, D3 ON
  
 Verifichiamo se $V_{D1} < V_\gamma$, $I_{D2} > 0$ e $I_{D3} > 0$.
  
@@ -183,7 +187,7 @@ $$
  
 Ma $I_{D3} < 0$, quindi D3 non può essere acceso. **✗ Ipotesi non valida.**
  
-#### Ipotesi 2: D1 ON, D2 OFF, D3 ON
+##### Ipotesi 2: D1 ON, D2 OFF, D3 ON
  
 Verifichiamo se $I_{D1} > 0$, $V_{D2} < V_\gamma$ e $I_{D3} > 0$.
  
@@ -236,27 +240,28 @@ $$
  
 </div>
 </details>
----
+
  
 ## Esercizio 5.3
  
-<FiguraLato src="/images/circuiti/diodi-es3.svg" alt="Circuito dell'esercizio 5.3" larghezza='15rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/diodi-es3.svg" alt="Circuito dell'esercizio 5.3" larghezza='20rem' posizione='testo'>
     Esercizio 5.3.
 </FiguraLato>
-**Dati**
+**Dati**:
  
 - $R_1 = R_2 = 5\,\text{k}\Omega$
 - $R_3 = 10\,\text{k}\Omega$
 - $V_\gamma = 0{,}7\,\text{V}$
 - alimentazioni: $+15\,\text{V}$, $-5\,\text{V}$, $-10\,\text{V}$<br />
-**Richiesta:** determinare lo stato dei diodi e le correnti $I_{D1}$, $I_{D2}$, $I_{D3}$.
+
+**Richiesta**: determinare lo stato dei diodi e le correnti $I_{D1}$, $I_{D2}$, $I_{D3}$.
  
 <details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
 <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
     Soluzione
 </summary>
 <div style={{ marginTop: '1rem' }}>
-#### Ipotesi: D1 ON, D2 ON, D3 ON
+##### Ipotesi: D1 ON, D2 ON, D3 ON
  
 Verifichiamo se $I_{D1} > 0$, $I_{D2} > 0$ e $I_{D3} > 0$.
  
@@ -317,21 +322,22 @@ $$
  
 </div>
 </details>
----
+
  
 ## Esercizio 5.4
  
 <FiguraLato src="/images/circuiti/diodi-es4.svg" alt="Circuito dell'esercizio 5.4" larghezza='20rem' posizione='testo'>
     Esercizio 5.4.
 </FiguraLato>
-**Dati**
+**Dati**:
  
 - $R = 1\,\text{k}\Omega$
 - $v_i(t) = V_p \cdot \sin(2\pi f_i t)$
 - $V_p = 20\,\text{V}$
 - $f_i = 1\,\text{kHz}$
-- Zener: $V_z = 5{,}1\,\text{V}$, $V_\gamma = 0{,}7\,\text{V}$, $R_z = R_f = 0\,\Omega$<br />
-**Richiesta:** disegnare la transcaratteristica del circuito, ossia il grafico di $v_{o}(t)$ in funzione di $v_{i}(t)$.
+- Zener: $\begin{cases} V_z = 5{,}1\,\text{V}, \\ V_\gamma = 0{,}7\,\text{V}, \\ R_z = R_f = 0\,\Omega \end{cases}$
+
+**Richiesta**: disegnare la transcaratteristica del circuito, ossia il grafico di $v_{o}(t)$ in funzione di $v_{i}(t)$.
  
 <FiguraLato src="/images/circuiti/diodi-es4-zener.svg" alt="Caratteristica del diodo Zener" larghezza='20rem' posizione='bordo'>
     Caratteristica del diodo Zener.
@@ -343,7 +349,7 @@ $$
 <div style={{ marginTop: '1rem' }}>
 Il diodo Zener può trovarsi in tre stati, quindi servono **tre ipotesi**: **A)** ON, **B)** OFF, **C)** zona Zener. Occorre ora verificare *quando* ciascuna ipotesi è valida, ossia determinare l'intervallo di $v_i$ per cui ciascuna ipotesi è soddisfatta.
  
-#### Ipotesi A: Zener in conduzione diretta ($I_D > 0$)
+##### Ipotesi A: Zener in conduzione diretta ($I_D > 0$)
  
 <FiguraLato src="/images/circuiti/diodi-es4-a.svg" alt="Circuito modellizzato dopo l'ipotesi A" larghezza='15rem' posizione='testo'>
     Circuito modellizzato dopo l'ipotesi A.
@@ -370,7 +376,7 @@ $$
 \boxed{\text{Ip. A: D ON} \quad \text{se} \quad v_i(t) > V_\gamma \;\Rightarrow\; v_o(t) = V_\gamma}
 $$
  
-#### Ipotesi B: diodo OFF ($-V_z < v_D(t) < V_\gamma$)
+##### Ipotesi B: diodo OFF ($-V_z < v_D(t) < V_\gamma$)
  
 <FiguraLato src="/images/circuiti/diodi-es4-b.svg" alt="Circuito modellizzato dopo l'ipotesi B" larghezza='15rem' posizione='testo'>
     Circuito modellizzato dopo l'ipotesi B.
@@ -387,7 +393,7 @@ $$
 \boxed{\text{Ip. B: D OFF} \quad \text{se} \quad -V_z < v_i(t) < V_\gamma \;\Rightarrow\; i_D(t) = 0, \quad v_o(t) = v_i(t)}
 $$
  
-#### Ipotesi C: diodo in zona Zener ($i_D < 0$)
+##### Ipotesi C: diodo in zona Zener ($i_D < 0$)
  
 <FiguraLato src="/images/circuiti/diodi-es4-c.svg" alt="Circuito modellizzato dopo l'ipotesi C" larghezza='15rem' posizione='testo'>
     Circuito modellizzato dopo l'ipotesi C.
@@ -414,7 +420,7 @@ $$
 \boxed{\text{Ip. C: D Zener} \quad \text{se} \quad v_i(t) < -V_z \;\Rightarrow\; v_o(t) = -V_z}
 $$
  
-#### Riepilogo e transcaratteristica del circuito
+##### Riepilogo e transcaratteristica del circuito
  
 Le tre ipotesi coprono tutto l'asse di $v_i$ senza sovrapporsi:
  
@@ -434,4 +440,618 @@ $$
 </div>
 </details>
  
+# Esercizi sul BJT
+
+Anche per i BJT si ragiona per ipotesi: si sceglie una regione di funzionamento, si usa il modello corrispondente e poi si verifica che le condizioni siano rispettate.
+ 
+> - **OFF (interdizione)**: $V_{BE} < 0$ e $V_{BC} < 0$ $\Rightarrow$ $I_B = I_C = I_E = 0$;
+> - **RND (regione normale diretta)**: $V_{BE} = V_{BE_{ON}}$ e $V_{BC} < 0$ $\Rightarrow$ $I_C = \beta_F \cdot I_B$;
+> - **saturazione**: $V_{BE} = V_{BE_{ON}}$ e $V_{CE} = V_{CE_{SAT}}$ $\Rightarrow$ si verifica che $I_B > \dfrac{I_C}{\beta_F}$. <br />
+> Se la verifica fallisce, l'ipotesi è sbagliata e si passa alla successiva.
+ 
+ 
+## Esercizio 5.5
+
+<FiguraLato src="/images/circuiti/bjt-es5.svg" alt="Circuito dell'esercizio 5.5" larghezza='15rem' posizione='testo'>
+    Esercizio 5.5 <br /> (*Rete di polarizzazione a due resistori*).
+</FiguraLato>
+**Dati**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $R_B = 100\,\text{k}\Omega$
+- $R_C = 500\,\Omega$
+- BJT: $\begin{cases} \beta_F = 100\\ V_{BE_{ON}} = 0{,}7\,\text{V}\\ V_{CE_{SAT}} = 0{,}2\,\text{V} \end{cases}$<br />
+
+**Richiesta**: determinare il punto di lavoro $Q$ del transistor e la retta di carico.
+
+> Il **punto di lavoro** $Q$ è il punto sul grafico tensione-corrente ($I_C$ e $V_{CE}$) in cui il transistor si trova in condizioni statiche, ossia senza variazioni di segnale. La **retta di carico** rappresenta tutte le possibili combinazioni di $I_C$ e $V_{CE}$ per un dato circuito.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Ipotesi 1: BJT OFF (interdetto)
+ 
+Verifichiamo se $V_{BE} < 0$ e $V_{BC} < 0$, da cui $I_B = I_C = I_E = 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-1.svg" alt="Circuito modellizzato dopo l'ipotesi 1" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato dopo l'ipotesi 1.
+</FiguraLato>
+Con $I_B = 0$ non c'è caduta di tensione su $R_B$, quindi $V_B = V_{CC}$. L'emettitore è a massa ($V_E = 0$):
+ 
+$$
+V_{BE} = V_B - V_E = V_{CC} - 0 = V_{CC} = 15\,\text{V}
+$$
+ 
+Ma $V_{BE} = 15\,\text{V} > 0$, quindi il BJT non può essere spento. **✗ Ipotesi non valida.**
+ 
+#### Ipotesi 2: BJT in saturazione
+ 
+Con $V_{BE} > 0$ e $V_{BC} > 0$ entrambe le giunzioni conducono: $V_{BE} = V_{BE_{ON}}$ e $V_{BC} = V_{BC_{ON}}$. Inoltre $V_{CE} = V_{CE_{SAT}}$, e dobbiamo verificare che $I_B > \dfrac{I_C}{\beta_F}$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-2.svg" alt="Circuito modellizzato dopo l'ipotesi 2" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato dopo l'ipotesi 2.
+</FiguraLato>
+Ricaviamo $V_{BC_{ON}}$ con la LKT:
+ 
+$$
+V_{CE_{SAT}} + V_{BC_{ON}} - V_{BE_{ON}} = 0
+$$
+ 
+$$
+V_{BC_{ON}} = V_{BE_{ON}} - V_{CE_{SAT}} = 0{,}7\,\text{V} - 0{,}2\,\text{V} = 0{,}5\,\text{V} > 0 \quad \checkmark
+$$
+ 
+Anche $V_{BE_{ON}} = 0{,}7\,\text{V} > 0$ è verificata. Resta da controllare che $I_B > \dfrac{I_C}{\beta_F}$.
+ 
+Corrente di base:
+ 
+$$
+V_{R_B} = V_{CC} - V_B = V_{CC} - V_{BE_{ON}} = 14{,}3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = \frac{14{,}3\,\text{V}}{100\,\text{k}\Omega} = 143\,\mu\text{A}
+$$
+ 
+Corrente di collettore (l'emettitore è a massa, quindi $V_C = V_{CE_{SAT}}$):
+ 
+$$
+V_{R_C} = V_{CC} - V_C = V_{CC} - V_{CE_{SAT}} = 14{,}8\,\text{V}
+$$
+ 
+$$
+I_C = \frac{V_{R_C}}{R_C} = \frac{14{,}8\,\text{V}}{500\,\Omega} = 29{,}6\,\text{mA}
+$$
+ 
+Verifichiamo la condizione di saturazione:
+ 
+$$
+I_B > \frac{I_C}{\beta_F} \;?\qquad 143\,\mu\text{A} > \frac{29{,}6\,\text{mA}}{100} = 296\,\mu\text{A} \;✗
+$$
+ 
+No, quindi il BJT non è in saturazione. **Ipotesi non valida.**
+ 
+#### Ipotesi 3: BJT in RND
+ 
+Con $V_{BE} > 0$ e $V_{BC} < 0$ si ha $V_{BE} = V_{BE_{ON}}$ e $I_C = \beta_F \cdot I_B$. Verifichiamo che $V_{BC} < 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-3.svg" alt="Circuito modellizzato dopo l'ipotesi 3" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato dopo l'ipotesi 3.
+</FiguraLato>
+Corrente di base, come nell'ipotesi precedente:
+ 
+$$
+V_{R_B} = V_{CC} - V_{BE_{ON}} = 14{,}3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = 143\,\mu\text{A}
+$$
+ 
+Correnti di collettore e di emettitore:
+ 
+$$
+I_C = \beta_F \cdot I_B = 14{,}3\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 14{,}443\,\text{mA}
+$$
+ 
+Potenziali e tensioni:
+ 
+$$
+V_{R_C} = R_C \cdot I_C = 7{,}15\,\text{V}
+$$
+ 
+$$
+V_C = V_{CC} - V_{R_C} = 7{,}85\,\text{V}
+$$
+ 
+$$
+V_{BC} = V_B - V_C = V_{BE_{ON}} - V_C = 0{,}7\,\text{V} - 7{,}85\,\text{V} = -7{,}15\,\text{V} < 0 \quad \checkmark
+$$
+ 
+$$
+V_{CE} = V_C - V_E = V_C - 0 = 7{,}85\,\text{V}
+$$
+ 
+La verifica è soddisfatta: **l'ipotesi è corretta.** Abbiamo trovato il punto di lavoro del transistor:
+ 
+$$
+Q(V_{CE_Q},\, I_{C_Q}) = Q(7{,}85\,\text{V},\; 14{,}3\,\text{mA})
+$$
+ 
+#### Retta di carico
+ 
+Per ottenere la retta di carico serve un'equazione che contenga $I_C$ e $V_{CE}$. Scriviamo la LKT alla maglia di uscita:
+ 
+$$
+V_{CC} - V_{R_C} - V_{CE} = 0
+$$
+ 
+$$
+V_{CC} - R_C \cdot I_C - V_{CE} = 0
+$$
+ 
+Ricaviamo $I_C$ e otteniamo la **retta di carico**:
+ 
+$$
+I_C = \frac{V_{CC} - V_{CE}}{R_C} = -\frac{V_{CE}}{R_C} + \frac{V_{CC}}{R_C}
+$$
+ 
+Interseca l'asse $I_C$ in $\dfrac{V_{CC}}{R_C} = 30\,\text{mA}$ (per $V_{CE} = 0$) e l'asse $V_{CE}$ in $V_{CC} = 15\,\text{V}$ (per $I_C = 0$). Il punto $Q$ si trova sull'intersezione tra la retta di carico e la curva caratteristica relativa a $I_B = 143\,\mu\text{A}$.
+ 
+<Figura src="/images/circuiti/bjt-es5-retta.svg" alt="Retta di carico e punto di lavoro Q" larghezza='40rem' posizione='testo'>
+    Retta di carico e punto di lavoro Q.
+</Figura>
+</div>
+</details>
+
+ 
+## Esercizio 5.6
+ 
+<FiguraLato src="/images/circuiti/bjt-es6.svg" alt="Circuito dell'esercizio 5.6" larghezza='15rem' posizione='testo'>
+    Esercizio 5.6 <br /> (*BJT come interruttore*).
+</FiguraLato>
+**Dati**:
+ 
+- $V_{CC} = 5\,\text{V}$
+- $R_B = 4{,}3\,\text{k}\Omega$
+- $R_C = 150\,\Omega$
+- $V_\gamma = 2\,\text{V}$ (diodo LED)
+- BJT: $\begin{cases} \beta_F = 100\\ V_{BE_{ON}} = 0{,}7\,\text{V}\\ V_{CE_{SAT}} = 0{,}2\,\text{V} \end{cases}$<br />
+
+**Richiesta**: studiare il funzionamento del circuito per $V_{in} = 0\,\text{V}$ (0 logico) e per $V_{in} = 5\,\text{V}$ (1 logico), e calcolare le potenze dissipate.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Caso 1: $V_{in} = 0\,\text{V}$ (0 logico)
+ 
+**Ipotesi: BJT OFF e D OFF.**
+ 
+Per il BJT verifichiamo che $V_{BE} < 0$ e $V_{BC} < 0$, da cui $I_B = I_C = I_E = 0$. Per il diodo verifichiamo che $V_D < V_\gamma$, da cui $I_C = I_D = 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-1.svg" alt="Circuito modellizzato nel caso 1" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato nel caso 1 (BJT e diodo spenti).
+</FiguraLato>
+Con $V_{in} = 0\,\text{V}$ e $I_B = 0$ la base è a massa:
+ 
+$$
+V_{BE} = V_B - V_E = 0
+$$
+ 
+$V_D$ risulta $0$, perché la corrente $I_D$ è $0$. Calcoliamo i potenziali nel ramo del collettore:
+ 
+$$
+V_A = V_{CC} - V_{R_C} = V_{CC}
+$$
+ 
+$$
+V_C = V_A - V_D = V_{CC}
+$$
+ 
+$$
+V_{BC} = 0 - V_{CC} = -V_{CC} = -5\,\text{V}
+$$
+ 
+Tutte le ipotesi sono verificate: **con $V_{in} = 0\,\text{V}$ il BJT e il diodo sono spenti.**
+ 
+#### Caso 2: $V_{in} = 5\,\text{V}$ (1 logico)
+ 
+**Ipotesi 1: BJT in RND e D ON.**
+ 
+Per il BJT $V_{BE} > 0$ e $V_{BC} < 0$, da cui $I_C = \beta_F \cdot I_B$. Per il diodo $I_D > 0$, quindi $V_D = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-2.svg" alt="Circuito modellizzato nel caso 2, ipotesi 1" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato nel caso 2, ipotesi 1 (BJT in RND, D acceso).
+</FiguraLato>
+$$
+V_{R_B} = V_{in} - V_{BE_{ON}} = 5\,\text{V} - 0{,}7\,\text{V} = 4{,}3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = \frac{4{,}3\,\text{V}}{4{,}3\,\text{k}\Omega} = 1\,\text{mA}
+$$
+ 
+$$
+I_C = \beta_F \cdot I_B = 100\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 101\,\text{mA}
+$$
+ 
+$$
+V_{R_C} = R_C \cdot I_D = R_C \cdot I_C = 150\,\Omega \cdot 100\,\text{mA} = 15\,\text{V}
+$$
+ 
+Ma su $R_C$ cadrebbero $15\,\text{V}$ con un'alimentazione di soli $5\,\text{V}$: è impossibile. **✗ Ipotesi non valida.**
+ 
+**Ipotesi 2: BJT in saturazione e D ON.**
+ 
+Per il BJT $V_{BE} > 0$ e $V_{BC} > 0$, quindi $V_{BE} = V_{BE_{ON}}$ e $V_{CE} = V_{CE_{SAT}}$, e dobbiamo verificare che $I_B > \dfrac{I_C}{\beta_F}$. Per il diodo $I_D > 0$, quindi $V_D = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-3.svg" alt="Circuito modellizzato nel caso 2, ipotesi 2" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato nel caso 2, ipotesi 2 (BJT in saturazione, D acceso).
+</FiguraLato>
+Corrente di base:
+ 
+$$
+V_{R_B} = V_{in} - V_{BE_{ON}} = 4{,}3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = 1\,\text{mA}
+$$
+ 
+Corrente di collettore: il potenziale nel nodo A è dato dal diodo e dal BJT in serie.
+ 
+$$
+V_A = V_{CE_{SAT}} + V_\gamma = 0{,}2\,\text{V} + 2\,\text{V} = 2{,}2\,\text{V}
+$$
+ 
+$$
+V_{R_C} = V_{CC} - V_A = 5\,\text{V} - 2{,}2\,\text{V} = 2{,}8\,\text{V}
+$$
+ 
+$$
+I_C = \frac{V_{R_C}}{R_C} = \frac{2{,}8\,\text{V}}{150\,\Omega} \simeq 18{,}7\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 19{,}7\,\text{mA}
+$$
+ 
+Verifichiamo le condizioni:
+ 
+$$
+V_{BC} = V_{BE_{ON}} - V_{CE_{SAT}} = 0{,}5\,\text{V} > 0 \quad \checkmark
+$$
+ 
+$$
+I_B > \frac{I_C}{\beta_F} \;?\qquad 1\,\text{mA} > \frac{18{,}7\,\text{mA}}{100} = 0{,}187\,\text{mA} \quad \checkmark
+$$
+ 
+Le ipotesi sono verificate: **con $V_{in} = 5\,\text{V}$ il BJT è in saturazione e il diodo è acceso.**
+ 
+#### Perché usare un BJT?
+ 
+In saturazione il BJT si comporta quasi come un cortocircuito, ma ai suoi capi cadono comunque $0{,}2\,\text{V}$.
+ 
+Perché allora non pilotare direttamente il LED con $V_{in}$, come nel circuito qui sotto?
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-diretto.svg" alt="LED pilotato direttamente, senza BJT" larghezza='15rem' posizione='testo'>
+    LED pilotato direttamente, senza BJT.
+</FiguraLato>
+Per la **potenza dissipata**. Con il BJT:
+ 
+1. $V_{in} = 0\,\text{V}$: $P = 0$ (tutto spento).
+2. $V_{in} = 5\,\text{V}$ (BJT in saturazione, D acceso):
+$$
+P_{R_B} = V_{R_B} \cdot I_B = 4{,}3\,\text{V} \cdot 1\,\text{mA} = 4{,}3\,\text{mW}
+$$
+ 
+$$
+P_{R_C} = V_{R_C} \cdot I_C = 2{,}8\,\text{V} \cdot 18{,}7\,\text{mA} = 52{,}4\,\text{mW}
+$$
+ 
+$$
+P_D = V_D \cdot I_D = 2\,\text{V} \cdot 18{,}7\,\text{mA} = 37{,}4\,\text{mW}
+$$
+ 
+Per il BJT (non abbiamo ancora visto la formula, per ora la usiamo come approssimazione):
+ 
+$$
+P_{BJT} \simeq V_{CE} \cdot I_C = 0{,}2\,\text{V} \cdot 18{,}7\,\text{mA} = 3{,}74\,\text{mW} \qquad (+\, V_{BE} \cdot I_B = 0{,}7\,\text{mW})
+$$
+ 
+</div>
+</details>
+
+ 
+## Esercizio 5.7
+
+<FiguraLato src="/images/circuiti/bjt-es7.svg" alt="Circuito dell'esercizio 5.7" larghezza='15rem' posizione='testo'>
+    Esercizio 5.7.
+</FiguraLato>
+**Dati**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $I_{R_1} = 1\,\text{mA}$
+- $R_E = 70\,\Omega$
+- $V_{CE_2} = 5\,\text{V}$
+- BJT: $\begin{cases} \beta_F = 99\\ V_{BE_{ON}} = 0{,}7\,\text{V} \end{cases}$<br />
+- $V_\gamma = 0{,}7\,\text{V}$ (diodo $D_1$)<br />
+
+**Richiesta**: calcolare $R_1$ e $R_C$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+$D_1$ e $T_1$ sono in serie: o sono entrambi accesi o sono entrambi spenti. Ipotizziamo quindi che siano tutti accesi.
+ 
+#### Ipotesi: $T_1$ ON, $T_2$ ON, $D_1$ ON
+ 
+Ipotizziamo $T_1$ e $T_2$ in RND e $D_1$ acceso. In $T_1$ base e collettore sono in corto, quindi $V_{BE_1} > 0$ e $V_{CB_1} = 0$.
+ 
+$$
+\begin{cases}
+V_{BE_1} > 0 & \Rightarrow\; I_{C_1} = \beta_F \cdot I_{B_1} \\[4pt]
+V_{BE_2} > 0,\; V_{BC_2} < 0 & \Rightarrow\; I_{C_2} = \beta_F \cdot I_{B_2} \\[4pt]
+I_{D_1} > 0 & \Rightarrow\; V_{D_1} = V_\gamma
+\end{cases}
+$$
+ 
+Così conosciamo tutti i potenziali. Nel nodo A ci sono la tensione di $D_1$ e la tensione base-emettitore di $T_1$:
+ 
+$$
+V_A = V_{D_1} + V_{BE_1} = V_\gamma + V_{BE_{ON}} = 1{,}4\,\text{V}
+$$
+ 
+Il nodo A è anche la base di $T_2$, quindi l'emettitore e il collettore di $T_2$ sono:
+ 
+$$
+V_{E_2} = V_A - V_{BE_{ON}} = 0{,}7\,\text{V}
+$$
+ 
+$$
+V_{C_2} = V_{CE_2} + V_{E_2} = 5\,\text{V} + 0{,}7\,\text{V} = 5{,}7\,\text{V}
+$$
+ 
+**Calcolo di $R_1$.**
+ 
+$$
+V_{R_1} = V_{CC} - V_A = 15\,\text{V} - 1{,}4\,\text{V} = 13{,}6\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{13{,}6\,\text{V}}{1\,\text{mA}} = 13{,}6\,\text{k}\Omega
+$$
+ 
+**Calcolo di $R_C$.** Partiamo dal ramo di $R_E$:
+ 
+$$
+I_{E_2} = \frac{V_{R_E}}{R_E} = \frac{0{,}7\,\text{V}}{70\,\Omega} = 10\,\text{mA}
+$$
+ 
+$$
+I_{B_2} = \frac{I_{E_2}}{\beta_F + 1} = \frac{10\,\text{mA}}{100} = 100\,\mu\text{A}
+$$
+ 
+$$
+I_{C_2} = I_{E_2} - I_{B_2} = 9{,}9\,\text{mA}
+$$
+ 
+$$
+V_{R_C} = V_{CC} - V_{C_2} = 15\,\text{V} - 5{,}7\,\text{V} = 9{,}3\,\text{V}
+$$
+ 
+$$
+R_C = \frac{V_{R_C}}{I_{C_2}} = \frac{9{,}3\,\text{V}}{9{,}9\,\text{mA}} \simeq 939\,\Omega
+$$
+ 
+**Verifica delle ipotesi.** LKC al nodo A:
+ 
+$$
+I_{D_1} = I_{R_1} - I_{B_2} = 1\,\text{mA} - 100\,\mu\text{A} = 0{,}9\,\text{mA} > 0 \quad \checkmark
+$$
+ 
+$$
+V_{BC_2} = V_{B_2} - V_{C_2} = 1{,}4\,\text{V} - 5{,}7\,\text{V} = -4{,}3\,\text{V} < 0 \quad \checkmark
+$$
+ 
+Tutte le ipotesi sono verificate:
+ 
+$$
+R_1 = 13{,}6\,\text{k}\Omega \qquad\qquad R_C \simeq 939\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+## Esercizio 5.8
+ 
+<FiguraLato src="/images/circuiti/bjt-es8.svg" alt="Circuito dell'esercizio 5.8" larghezza='15rem' posizione='testo'>
+    Esercizio 5.8 (*polarizzazione a 4 resistori con PNP*).
+</FiguraLato>
+**Dati**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_E = 14\,\text{V}$
+- $I_C = 100\,\text{mA}$
+- $I_{R_1} = 10\,\text{mA}$
+- $R_C = 100\,\Omega$
+- BJT (PNP): $\begin{cases} \beta_F = 100\\ V_{EB_{ON}} = 0{,}7\,\text{V} \end{cases}$<br />
+
+**Richiesta**: calcolare $R_E$, $R_1$ e $R_2$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Ipotesi: BJT in RND
+ 
+Per un PNP in RND $V_{EB} > 0$ e $V_{CB} < 0$, da cui $I_C = \beta_F \cdot I_B$ e $V_{EB} = V_{EB_{ON}}$.
+ 
+Correnti nel transistor:
+ 
+$$
+I_B = \frac{I_C}{\beta_F} = \frac{100\,\text{mA}}{100} = 1\,\text{mA}
+$$
+ 
+$$
+I_E = I_C + I_B = 101\,\text{mA}
+$$
+ 
+Tensioni sui resistori del collettore e dell'emettitore. Il collettore è collegato a massa tramite $R_C$, quindi $V_C = V_{R_C}$:
+ 
+$$
+V_{R_C} = R_C \cdot I_C = 100\,\Omega \cdot 100\,\text{mA} = 10\,\text{V}
+$$
+ 
+$$
+V_{R_E} = V_{CC} - V_E = 15\,\text{V} - 14\,\text{V} = 1\,\text{V}
+$$
+ 
+$$
+V_{EC} = V_E - V_C = 14\,\text{V} - 10\,\text{V} = 4\,\text{V}
+$$
+ 
+**Calcolo di $R_E$.**
+ 
+$$
+R_E = \frac{V_{R_E}}{I_E} = \frac{1\,\text{V}}{101\,\text{mA}} \simeq 9{,}9\,\Omega
+$$
+ 
+**Calcolo di $R_1$ e $R_2$.** Il potenziale di base è:
+ 
+$$
+V_B = V_E - V_{EB_{ON}} = 14\,\text{V} - 0{,}7\,\text{V} = 13{,}3\,\text{V}
+$$
+ 
+$$
+V_{R_1} = V_{CC} - V_B = 15\,\text{V} - 13{,}3\,\text{V} = 1{,}7\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{1{,}7\,\text{V}}{10\,\text{mA}} = 170\,\Omega
+$$
+ 
+In un PNP la corrente di base **esce** dal transistor e arriva al nodo B, quindi la LKC al nodo B è:
+ 
+$$
+I_{R_1} + I_B = I_{R_2} \quad\Rightarrow\quad I_{R_2} = 10\,\text{mA} + 1\,\text{mA} = 11\,\text{mA}
+$$
+ 
+$$
+R_2 = \frac{V_B}{I_{R_2}} = \frac{13{,}3\,\text{V}}{11\,\text{mA}} \simeq 1{,}21\,\text{k}\Omega
+$$
+ 
+**Verifica dell'ipotesi.**
+ 
+$$
+V_{CB} = V_C - V_B = 10\,\text{V} - 13{,}3\,\text{V} = -3{,}3\,\text{V} < 0 \quad \checkmark
+$$
+ 
+L'ipotesi è corretta:
+ 
+$$
+R_E \simeq 9{,}9\,\Omega \qquad R_1 = 170\,\Omega \qquad R_2 \simeq 1{,}21\,\text{k}\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+## Esercizio 5.9
+
+<FiguraLato src="/images/circuiti/bjt-es9.svg" alt="Circuito dell'esercizio 5.9" larghezza='15rem' posizione='testo'>
+    Esercizio 5.9 (*polarizzazione a 4 resistori con NPN*).
+</FiguraLato>
+**Dati**:
+ 
+- $V_{CC} = 5\,\text{V}$
+- $V_E = 1\,\text{V}$
+- $I_{R_1} = 1\,\text{mA}$
+- $R_L = R_C$
+- BJT: $\begin{cases} \beta_F = 200\\ V_{BE_{ON}} = 0{,}7\,\text{V} \end{cases}$<br />
+- Punto di lavoro: $Q(V_{CE},\, I_C) = Q(2{,}5\,\text{V},\; 1\,\text{mA})$<br />
+
+**Richiesta**: dimensionare $R_C$, $R_E$, $R_1$ e $R_2$ in modo da ottenere il punto di lavoro $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Il BJT lavora in RND, quindi $I_C = \beta_F \cdot I_B$.
+ 
+**Calcolo di $R_C$.** La tensione di alimentazione si ripartisce tra $R_C$, il BJT ($V_{CE}$) e $R_E$ ($V_E$):
+ 
+$$
+V_{R_C} = V_{CC} - V_{CE} - V_E = 5\,\text{V} - 2{,}5\,\text{V} - 1\,\text{V} = 1{,}5\,\text{V}
+$$
+ 
+$$
+R_C = \frac{V_{R_C}}{I_C} = \frac{1{,}5\,\text{V}}{1\,\text{mA}} = 1{,}5\,\text{k}\Omega
+$$
+ 
+**Correnti nel transistor.**
+ 
+$$
+I_B = \frac{I_C}{\beta_F} = \frac{1\,\text{mA}}{200} = 5\,\mu\text{A}
+$$
+ 
+$$
+I_E \simeq I_C = 1\,\text{mA}
+$$
+ 
+**Calcolo di $R_E$.**
+ 
+$$
+R_E = \frac{V_{R_E}}{I_E} = \frac{V_E}{I_E} = \frac{1\,\text{V}}{1\,\text{mA}} = 1\,\text{k}\Omega
+$$
+ 
+**Calcolo di $R_1$ e $R_2$.** Il potenziale di base è:
+ 
+$$
+V_B = V_E + V_{BE_{ON}} = 1\,\text{V} + 0{,}7\,\text{V} = 1{,}7\,\text{V}
+$$
+ 
+$$
+V_{R_1} = V_{CC} - V_B = 5\,\text{V} - 1{,}7\,\text{V} = 3{,}3\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{3{,}3\,\text{V}}{1\,\text{mA}} = 3{,}3\,\text{k}\Omega
+$$
+ 
+La corrente in $R_2$ si ottiene con la LKC al nodo di base, e $I_B$ è trascurabile rispetto a $I_{R_1}$:
+ 
+$$
+I_{R_2} = I_{R_1} - I_B \simeq 1\,\text{mA}
+$$
+ 
+$$
+R_2 = \frac{V_B}{I_{R_2}} = \frac{1{,}7\,\text{V}}{1\,\text{mA}} = 1{,}7\,\text{k}\Omega
+$$
+ 
+Risultato:
+ 
+$$
+R_C = 1{,}5\,\text{k}\Omega \qquad R_E = 1\,\text{k}\Omega \qquad R_1 = 3{,}3\,\text{k}\Omega \qquad R_2 = 1{,}7\,\text{k}\Omega
+$$
+ 
+</div>
+</details>
 

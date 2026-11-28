@@ -1,0 +1,23 @@
+% bjt-es6-1.svg: caso 1, Vin = 0 V (BJT OFF, D OFF)
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \draw (14, 8.4) to[american resistor, l_={$R_C$}, label distance=-0.05cm, v^<=$V_{R_C}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (14, 6.4);
+    \draw (14, 6.4) to[short] (14, 6);
+    \draw (14, 6) to[open, v^<=$V_D$, voltage/distance from node=0.4, voltage/bump b=0, voltage/shift=-0.5] (14, 4.4);
+    \draw (14, 4.4) to[short] (14, 4);
+    \draw (11, 6) to[american resistor, l={$R_B$}, v<=$V_{R_B}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (11, 4);
+    \node[ground, rotate=180] at (11, 6){};
+    \draw (11, 4) to[short] (11, 3.6);
+    \draw (11, 3.6) to[open, v<=$V_{BE}$, voltage/distance from node=0, voltage/bump b=0.1, voltage/shift=-0.5] (11, 2.2);
+    \draw (11, 2.2) to[short] (11, 1.8);
+    \node[ground] at (11, 1.8){};
+    \draw (11, 4) to[short] (11.4, 4);
+    \draw (11.4, 4) to[open, v^<=$V_{BC}$, voltage/distance from node=0.4, voltage/bump b=0, voltage/shift=-0.5] (13.6, 4);
+    \draw (13.6, 4) to[short] (14, 4);
+    \node[circ](N1) at (14, 8.4){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (14, 6.4){};
+    \node[circ] at (11, 4){};
+    \node[circ] at (14, 4){};
+    \node[anchor=east] at (13.85, 6.4){$V_A$};
+    \node[anchor=west] at (14.15, 4){$V_C$};
+\end{tikzpicture}

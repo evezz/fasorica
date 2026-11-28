@@ -1,0 +1,21 @@
+% bjt-es8.svg: circuito dell'esercizio 5.8 (PNP)
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[pnp] (Q) at (13, 4) {};
+    \draw (10, 8) to[short] (13, 8);
+    \draw (13, 8) to[american resistor, l_={$R_E$}, label distance=-0.05cm, v^<=$V_{R_E}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (13, 6.2);
+    \draw (13, 6.2) to[short, i>^=$I_E$] (Q.E);
+    \draw (10, 8) to[american resistor, l={$R_1$}, v<=$V_{R_1}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (10, 6);
+    \draw (10, 6) to[short, i>^=$I_{R_1}$] (10, 4);
+    \draw (Q.B) to[short, i>_=$I_B$] (10, 4);
+    \draw (10, 4) to[short, i>^=$I_{R_2}$] (10, 2.9);
+    \draw (10, 2.9) to[american resistor, l={$R_2$}, v<=$V_{R_2}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (10, 0.9);
+    \draw (10, 0.9) to[short] (10, 0.4);
+    \draw (Q.C) to[short, i>^=$I_C$] (13, 2.6);
+    \draw (13, 2.6) to[american resistor, l_={$R_C$}, label distance=-0.05cm, v^<=$V_{R_C}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (13, 0.6);
+    \draw (13, 0.6) to[short] (13, 0.4);
+    \draw (10, 0.4) to[short] (13, 0.4);
+    \node[ground] at (13, 0.4){};
+    \node[circ](N1) at (11.5, 8){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (10, 4){};
+\end{tikzpicture}

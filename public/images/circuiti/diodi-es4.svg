@@ -81,54 +81,6 @@
 </g>
 </g>
 </g>
-<path d='M358.50473 113.81097V79.09846M358.50473 63.16524V28.45274' fill='none'/>
-<g stroke-width='0.79999'>
-<path d='M358.50473 63.16524L368.46315 79.09846H348.54631Z' fill='none'/>
-<g stroke-width='0.4'>
-</g>
-<path d='M348.54631 63.16524H368.46315V66.35184' fill='none'/>
-<g stroke-width='0.4'>
-</g>
-</g>
-<g transform='matrix(0.0,-1.0,1.0,0.0,358.50473,71.13185)'>
-<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
-<g fill='#000'>
-<g stroke='none'/>
-</g>
-</g>
-</g>
-<g transform='translate(371.07362,68.97908)'>
-<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
-<g fill='#000'>
-<g stroke='none'>
-<use x='-315.673783' y='65.113126' xlink:href='#g1-68'/>
-</g>
-</g>
-</g>
-</g>
-<g fill='#000'>
-<path d='M358.50473 98.19742H356.51306L358.50473 93.96512L360.4964 98.19742Z'/>
-</g>
-<g transform='matrix(0.0,-1.0,1.0,0.0,358.50473,96.45471)'>
-<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
-<g fill='#000'>
-<g stroke='none'/>
-</g>
-</g>
-</g>
-<g transform='translate(332.88396,93.95471)'>
-<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
-<g fill='#000'>
-<g stroke='none'>
-<use x='-315.673783' y='65.113126' xlink:href='#g1-105'/>
-<use x='-312.241524' y='66.607506' xlink:href='#g2-68'/>
-<use x='-305.014855' y='65.113126' xlink:href='#g3-40'/>
-<use x='-301.140481' y='65.113126' xlink:href='#g1-116'/>
-<use x='-297.542847' y='65.113126' xlink:href='#g3-41'/>
-</g>
-</g>
-</g>
-</g>
 <path d='M358.50473 28.45274L321.51608 28.45273M321.51608 28.45273L284.52744 28.45274' fill='none'/>
 <g stroke-width='0.4'>
 </g>
@@ -237,6 +189,54 @@
 <g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
 <g fill='#000'>
 <g stroke='none'/>
+</g>
+</g>
+</g>
+<path d='M358.50473 113.81097V79.09846M358.50473 63.16524V28.45274' fill='none'/>
+<g stroke-width='0.79999'>
+<path d='M358.50473 63.16524L368.46315 79.09846H348.54631Z' fill='none'/>
+<g stroke-width='0.4'>
+</g>
+<path d='M343.56711 56.79193L348.54631 63.16524H368.46315L373.44235 69.53856' fill='none'/>
+<g stroke-width='0.4'>
+</g>
+</g>
+<g transform='matrix(0.0,-1.0,1.0,0.0,358.50473,71.13185)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'/>
+</g>
+</g>
+</g>
+<g transform='translate(374.35994,68.97908)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-315.673783' y='65.113126' xlink:href='#g1-68'/>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M358.50473 98.19742H356.51306L358.50473 93.96512L360.4964 98.19742Z'/>
+</g>
+<g transform='matrix(0.0,-1.0,1.0,0.0,358.50473,96.45471)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'/>
+</g>
+</g>
+</g>
+<g transform='translate(332.88396,93.95471)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-315.673783,65.113126)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-315.673783' y='65.113126' xlink:href='#g1-105'/>
+<use x='-312.241524' y='66.607506' xlink:href='#g2-68'/>
+<use x='-305.014855' y='65.113126' xlink:href='#g3-40'/>
+<use x='-301.140481' y='65.113126' xlink:href='#g1-116'/>
+<use x='-297.542847' y='65.113126' xlink:href='#g3-41'/>
+</g>
 </g>
 </g>
 </g>

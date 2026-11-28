@@ -1,0 +1,22 @@
+% bjt-es6-3.svg: caso 2, Vin = 5 V, ipotesi BJT SAT e D ON
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \draw (14, 8.4) to[american resistor, l_={$R_C$}, label distance=-0.05cm, v^<=$V_{R_C}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (14, 6.4);
+    \draw (14, 6.4) to[battery1, l_={$V_\gamma$}, v^<=$V_D$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (14, 4.4);
+    \draw (14, 4.4) to[battery1, l={$V_{CE_{SAT}}$}] (14, 2.2);
+    \draw (8, 4.4) to[battery1, l_={$V_{in}$}] (8, 2.2);
+    \draw (8, 4.4) to[american resistor, l_={$R_B$}, v^<=$V_{R_B}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (10, 4.4);
+    \draw (10, 4.4) to[short, i>^=$I_B$] (11, 4.4);
+    \draw (11, 4.4) to[battery1, l_={$V_{BE_{ON}}$}] (11, 2.2);
+    \draw (8, 2.2) to[short] (14, 2.2);
+    \node[ground] at (12.5, 2.2){};
+    \draw (11, 4.4) to[short] (11.4, 4.4);
+    \draw (11.4, 4.4) to[open, v^<=$V_{BC}$, voltage/distance from node=0.4, voltage/bump b=0, voltage/shift=-0.5] (13.6, 4.4);
+    \draw (13.6, 4.4) to[short] (14, 4.4);
+    \node[circ](N1) at (14, 8.4){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (14, 6.4){};
+    \node[circ] at (11, 4.4){};
+    \node[circ] at (14, 4.4){};
+    \node[circ] at (12.5, 2.2){};
+    \node[anchor=east] at (13.85, 6.4){$V_A$};
+\end{tikzpicture}

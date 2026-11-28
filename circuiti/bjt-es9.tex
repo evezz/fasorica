@@ -1,0 +1,24 @@
+% bjt-es9.svg: circuito dell'esercizio 5.9
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[npn] (Q) at (13, 4.5) {};
+    \draw (10, 8) to[short] (13, 8);
+    \draw (10, 8) to[american resistor, l={$R_1$}] (10, 6.4);
+    \draw (10, 6.4) to[short, i>^=$I_{R_1}$] (10, 4.5);
+    \draw (10, 4.5) to[short, i>^=$I_B$] (Q.B);
+    \draw (10, 4.5) to[short, i>^=$I_{R_2}$] (10, 3.4);
+    \draw (10, 3.4) to[american resistor, l={$R_2$}] (10, 1.2);
+    \draw (10, 1.2) to[short] (10, 0.4);
+    \draw (13, 8) to[american resistor, l={$R_C$}] (13, 6.4);
+    \draw (13, 6.4) to[short, i>^=$I_C$] (Q.C);
+    \draw (Q.C) to[short] (14, 5.27);
+    \draw (14, 5.27) to[open, v^<=$V_{CE}$, voltage/distance from node=0.4, voltage/bump b=0, voltage/shift=-0.5] (14, 3.73);
+    \draw (14, 3.73) to[short] (Q.E);
+    \draw (Q.E) to[short, i>^=$I_E$] (13, 2.9);
+    \draw (13, 2.9) to[american resistor, l_={$R_E$}, label distance=-0.05cm, v^<=$V_E$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (13, 0.9);
+    \draw (13, 0.9) to[short] (13, 0.4);
+    \draw (10, 0.4) to[short] (13, 0.4);
+    \node[ground] at (13, 0.4){};
+    \node[circ](N1) at (11.5, 8){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (10, 4.5){};
+\end{tikzpicture}

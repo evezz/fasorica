@@ -1,0 +1,8 @@
+% bjt-es6-diretto.svg: LED pilotato direttamente (senza BJT)
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \draw (10, 3) to[american resistor, l={$R$}] (12.5, 3);
+    \draw (12.5, 3) to[empty led] (12.5, 1);
+    \node[ground] at (12.5, 1){};
+    \node[circ](N1) at (10, 3){} node[anchor=east] at (N1.west){$V_{in}$};
+\end{tikzpicture}

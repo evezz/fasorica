@@ -1,0 +1,29 @@
+% Modello equivalente del MOSFET a canale N in interdizione
+% Compilazione: pdflatex mosfet-interdizione.tex
+\documentclass[border=8pt]{standalone}
+\usepackage[american]{circuitikz}
+\usepackage{amsmath}
+\definecolor{inchiostro}{HTML}{1F2933}
+
+\begin{document}
+\begin{circuitikz}[color=inchiostro, line width=0.8pt]
+  % Gate: circuito aperto (isolato dall'ossido)
+  \draw (0,3) node[left]{G} to[short, o-, i=$I_G{=}0$] (2.2,3)
+        -- (2.2,2.4) node[ocirc]{};
+  \draw (2.2,0.6) node[ocirc]{} -- (2.2,0);
+  \node at (2.2,2.0) {$+$};
+  \node at (2.2,1.5) {$V_{GS}$};
+  \node at (2.2,1.0) {$-$};
+  % Drain: nessun canale, circuito aperto
+  \draw (8.8,3) node[right]{D} to[short, o-, i_=$I_D{=}0$] (6.6,3)
+        -- (6.6,2.4) node[ocirc]{};
+  \draw (6.6,0.6) node[ocirc]{} -- (6.6,0);
+  \node at (6.6,2.0) {$+$};
+  \node at (6.6,1.5) {$V_{DS}$};
+  \node at (6.6,1.0) {$-$};
+  % Source (terminale comune)
+  \draw (2.2,0) -- (6.6,0);
+  \draw (4.4,0) node[circ]{} to[short, -o, i=$I_S{=}0$] (4.4,-1.6)
+        node[below]{S};
+\end{circuitikz}
+\end{document}

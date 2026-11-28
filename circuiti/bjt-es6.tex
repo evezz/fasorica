@@ -1,0 +1,15 @@
+% bjt-es6.svg: circuito dell'esercizio 5.6
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[npn] (Q) at (14, 2.5) {};
+    \draw (14, 9) to[american resistor, l={$R_C$}] (14, 7.4);
+    \draw (14, 7.4) to[short, i>^=$I_D$] (14, 6.6);
+    \draw (14, 6.6) to[empty led, v<=$V_D$] (14, 4.8);
+    \draw (14, 4.8) to[short, i>^=$I_C$] (Q.C);
+    \draw (10, 2.5) to[american resistor, l={$R_B$}] (12, 2.5);
+    \draw (12, 2.5) to[short, i>^=$I_B$] (Q.B);
+    \draw (Q.E) to[short, i>^=$I_E$] (14, 0.8);
+    \node[ground] at (14, 0.8){};
+    \node[circ](N1) at (14, 9){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ](N2) at (10, 2.5){} node[anchor=east] at (N2.west){$V_{in}$};
+\end{tikzpicture}

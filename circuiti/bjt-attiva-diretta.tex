@@ -1,0 +1,23 @@
+% Modello equivalente del BJT NPN in regione normale (attiva) diretta
+% Compilazione: pdflatex bjt-attiva-diretta.tex
+\documentclass[border=8pt]{standalone}
+\usepackage[american]{circuitikz}
+\usepackage{amsmath}
+\definecolor{inchiostro}{HTML}{1F2933}
+
+\begin{document}
+\begin{circuitikz}[color=inchiostro, line width=0.8pt]
+  % Base
+  \draw (0,3) node[left]{B} to[short, o-, i=$I_B$] (2.2,3);
+  % Giunzione BE: generatore di tensione (polo + verso la base)
+  \draw (2.2,3) to[V, l_=$V_{BE,on}$] (2.2,0);
+  % Collettore
+  \draw (8.8,3) node[right]{C} to[short, o-, i_=$I_C$] (6.6,3);
+  % Generatore di corrente controllato (verso da C a E)
+  \draw (6.6,3) to[cI, l=$\beta_F I_B$] (6.6,0);
+  % Emettitore (terminale comune)
+  \draw (2.2,0) -- (6.6,0);
+  \draw (4.4,0) node[circ]{} to[short, -o, i=$I_E$] (4.4,-1.6)
+        node[below]{E};
+\end{circuitikz}
+\end{document}

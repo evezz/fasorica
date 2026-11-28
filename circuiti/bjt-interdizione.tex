@@ -1,0 +1,30 @@
+% Modello equivalente del BJT NPN in interdizione
+% Compilazione: pdflatex bjt-interdizione.tex
+\documentclass[border=8pt]{standalone}
+\usepackage[american]{circuitikz}
+\usepackage{amsmath}
+\definecolor{inchiostro}{HTML}{1F2933}
+
+\begin{document}
+\begin{circuitikz}[color=inchiostro, line width=0.8pt]
+  % Base
+  \draw (0,3) node[left]{B} to[short, o-, i=$I_B{=}0$] (2.2,3)
+        -- (2.2,2.4) node[ocirc]{};
+  \draw (2.2,0.6) node[ocirc]{} -- (2.2,0);
+  % Collettore
+  \draw (8.8,3) node[right]{C} to[short, o-, i_=$I_C{=}0$] (6.6,3)
+        -- (6.6,2.4) node[ocirc]{};
+  \draw (6.6,0.6) node[ocirc]{} -- (6.6,0);
+  % Tensioni ai capi dei rami aperti
+  \node at (2.2,2.0) {$+$};
+  \node at (2.2,1.5) {$V_{BE}$};
+  \node at (2.2,1.0) {$-$};
+  \node at (6.6,2.0) {$+$};
+  \node at (6.6,1.5) {$V_{CE}$};
+  \node at (6.6,1.0) {$-$};
+  % Emettitore (terminale comune)
+  \draw (2.2,0) -- (6.6,0);
+  \draw (4.4,0) node[circ]{} to[short, -o, i=$I_E{=}0$] (4.4,-1.6)
+        node[below]{E};
+\end{circuitikz}
+\end{document}
