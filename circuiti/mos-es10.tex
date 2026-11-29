@@ -1,0 +1,23 @@
+% mos-es10.svg: circuito dell'esercizio 5.10
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[nmos] (M) at (13, 2.5) {};
+    \draw (13, 7) to[american resistor, l={$R_D$}] (13, 5.2);
+    \draw (13, 5.2) to[short] (M.D);
+    \draw (13, 4.2) to[short] (15, 4.2);
+    \draw (15, 4.2) to[open, v^<=$V_o$] (15, 0.4);
+    \draw (M.S) to[short] (13, 0.4);
+    \draw (13, 0.4) to[short] (15, 0.4);
+    \node[ground] at (13, 0.4){};
+    \draw (M.D) to[short] (13.5, 3.27);
+    \draw (13.5, 3.27) to[open, v^<=$V_{DS}$] (13.5, 1.73);
+    \draw (13.5, 1.73) to[short] (M.S);
+    \draw (M.G) to[short] (10.8, 2.5);
+    \draw (10.8, 2.5) to[open, v<=$V_i$] (10.8, 0.4);
+    \draw (10.8, 0.4) to[short] (13, 0.4);
+    \draw[-{Stealth[length=1.6mm]}, line width=0.4pt] (12.65, 1.45) .. controls (11.9, 1.5) and (11.6, 1.9) .. (11.7, 2.4);
+    \node[anchor=east, inner sep=1pt] at (11.7, 1.8){$V_{GS}$};
+    \node[circ](N1) at (13, 7){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (13, 4.2){};
+    \node[circ] at (13, 0.4){};
+\end{tikzpicture}

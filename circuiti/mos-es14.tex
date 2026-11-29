@@ -1,0 +1,28 @@
+% mos-es14.svg: circuito dell'esercizio 5.14
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[nmos] (M) at (13, 3.6) {};
+    \draw (13, 8.4) to[american resistor, l_={$R_1$}, label distance=-0.05cm, v^<=$V_{R_1}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (13, 6.7);
+    \draw (13, 6.7) to[short, i>^=$I_{R_1}$] (13, 5.4);
+    \draw (13, 5.4) to[short] (M.D);
+    \draw (13, 5.4) to[short, i>^=$I_{R_2}$] (12.3, 5.4);
+    \draw (12.3, 5.4) to[american resistor, l={$R_2$}, v_<=$V_{R_2}$] (10.4, 5.4);
+    \draw (10.4, 5.4) to[short] (10.4, 3.6);
+    \draw (10.4, 3.6) to[short] (M.G);
+    \draw (10.4, 3.6) to[short] (10.4, 2.7);
+    \draw (10.4, 0.6) to[empty ZZener diode, l_={$D_z$}, i>_=$I_{D_z}$, v^<=$V_{D_z}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=1.3] (10.4, 2.7);
+    \draw (M.D) to[short] (13.9, 4.37);
+    \draw (13.9, 4.37) to[open, v^<=$V_{DS}$] (13.9, 2.83);
+    \draw (13.9, 2.83) to[short] (M.S);
+    \draw (M.S) to[short] (13, 2.5);
+    \draw (13, 2.5) to[american resistor, l_={$R_S$}, label distance=-0.05cm] (13, 0.6);
+    \draw (10.4, 0.6) to[short] (13, 0.6);
+    \node[ground] at (11.7, 0.6){};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.4pt] (12.65, 2.65) .. controls (11.9, 2.7) and (11.6, 3.1) .. (11.7, 3.5);
+    \node[anchor=east, inner sep=1pt] at (11.7, 2.75){$V_{GS}$};
+    \draw (13, 8.8) to[short] (13, 8.4);
+    \node[circ](N1) at (13, 8.8){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (13, 5.4){};
+    \node[circ] at (10.4, 3.6){};
+    \node[circ] at (11.7, 0.6){};
+\end{tikzpicture}

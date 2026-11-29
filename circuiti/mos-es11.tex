@@ -1,0 +1,23 @@
+% mos-es11.svg: circuito dell'esercizio 5.11
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[nmos] (M) at (13, 2.5) {};
+    \draw (10.5, 7) to[short] (13, 7);
+    \draw (10.5, 7) to[american resistor, l_={$R_1$}] (10.5, 5.2);
+    \draw (10.5, 5.2) to[short, i>^=$I_{R_1}$] (10.5, 2.5);
+    \draw (10.5, 2.5) to[short] (M.G);
+    \draw (10.5, 2.5) to[american resistor, l_={$R_2$}] (10.5, 0.4);
+    \draw (13, 7) to[american resistor, l_={$R_D$}, label distance=-0.05cm, v^<=$V_{R_D}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (13, 5.2);
+    \draw (13, 5.2) to[short, i>^=$I_{DS}$] (M.D);
+    \draw (M.D) to[short] (13.9, 3.27);
+    \draw (13.9, 3.27) to[open, v^<=$V_{DS}$] (13.9, 1.73);
+    \draw (13.9, 1.73) to[short] (M.S);
+    \draw (M.S) to[short] (13, 0.4);
+    \draw (10.5, 0.4) to[short] (13, 0.4);
+    \node[ground] at (11.75, 0.4){};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.4pt] (12.65, 1.45) .. controls (11.9, 1.5) and (11.6, 1.9) .. (11.7, 2.4);
+    \node[anchor=east, inner sep=1pt] at (11.75, 1.65){$V_{GS}$};
+    \node[circ](N1) at (11.75, 7){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (10.5, 2.5){};
+    \node[circ] at (11.75, 0.4){};
+\end{tikzpicture}
