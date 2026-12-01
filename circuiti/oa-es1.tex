@@ -1,0 +1,36 @@
+% oa-es1.svg: circuito dell'esercizio 6.1
+\begin{tikzpicture}[transform shape, x=0.75cm]
+    % Paths, nodes and wires:
+    \node[op amp] (A) at (8, 3) {};
+    % resistore R1 verso il generatore V1
+    \draw (4.6, 3.49) to[short] (4.6, 5.5);
+    \draw (4.6, 5.5) to[american resistor, l^={$R_1$}, v_<=$v_{R_1}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (2.4, 5.5);
+    \draw (2.4, 5.5) to[short, i>_=$i_{R_1}$] (1.2, 5.5);
+    % resistore R2 verso massa
+    \draw (4.6, 3.49) to[american resistor, l_={$R_2$}, v^<=$v_{R_2}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (2.4, 3.49);
+    \draw (2.4, 3.49) to[short, i>_=$i_{R_2}$] (1.2, 3.49);
+    \draw (1.2, 3.49) to[short] (1.2, 3.1);
+    \node[ground] at (1.2, 3.1){};
+    \draw (4.6, 3.49) to[short] (A.-);
+    % retroazione
+    \draw (5.8, 3.49) to[short] (5.8, 5.5);
+    \draw (10, 5.5) to[american resistor, l_={$R_3$}, v^<=$v_{R_3}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (7.4, 5.5);
+    \draw (7.4, 5.5) to[short, i>_=$i_{R_3}$] (5.8, 5.5);
+    \draw (10, 5.5) to[short] (10, 3);
+    % uscita
+    \draw (A.out) to[short] (11, 3);
+    \draw (11, 3) to[open, v^<=$v_o$] (11, 0.9);
+    \node[ground] at (11, 0.9){};
+    % ingresso non invertente
+    \draw (A.+) to[short] (5.8, 2.51);
+    \draw (5.8, 2.51) to[short] (5.8, 2.3);
+    \draw (5.8, 2.3) to[american voltage source, l_={$v_i$}] (5.8, 0.5);
+    \node[ground] at (5.8, 0.5){};
+    \node[anchor=south, inner sep=2pt] at (6.45, 3.52){$v_-$};
+    \node[anchor=north, inner sep=3pt] at (6.45, 2.49){$v_+$};
+    \node[circ](N1) at (1.2, 5.5){} node[anchor=east] at (N1.west){$V_1$};
+    \node[circ] at (4.6, 3.49){};
+    \node[circ] at (5.8, 3.49){};
+    \node[circ] at (10, 3){};
+    \node[circ] at (11, 3){};
+\end{tikzpicture}

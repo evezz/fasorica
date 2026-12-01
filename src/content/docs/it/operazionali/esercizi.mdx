@@ -1,0 +1,716 @@
+---
+title: Esercizi - Amplificatori operazionali
+description: Esercizi
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+In questa pagina sono presentati e svolti alcuni esercizi sugli amplificatori operazionali. Si rimanda alle lezioni teoriche per le formule e le spiegazioni ([amplificatore operazionale ideale](/it/operazionali/ideale), [integratore, derivatore e filtri attivi](/it/operazionali/filtri)).
+
+> **✐ Regole pratiche importanti per gli operazionali**
+>    * Prima di tutto si controlla che ci sia una **retroazione negativa**, e che prevalga su un'eventuale retroazione positiva.
+>    * In questo caso, con l'OA ideale in zona lineare, valgono due regole:
+>        - le correnti d'ingresso sono nulle: $I_+ = I_- = 0$;
+>        - i due ingressi sono alla stessa tensione (**cortocircuito virtuale**): $V_+ = V_-$.
+>    * Con queste due regole il circuito si risolve usando la legge di Ohm e le leggi di Kirchhoff.
+
+In tutti gli esercizi gli operazionali sono ideali e lavorano in zona lineare. Le alimentazioni non sono disegnate.
+
+## Esercizi sui circuiti con operazionali
+
+### Esercizio 6.1
+
+<FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuito dell'esercizio 6.1" larghezza='30rem' posizione='testo'>
+    Esercizio 6.1.
+</FiguraLato>
+
+**Dati**:
+
+- $R_1 = 30\,\text{k}\Omega$
+- $R_2 = 10\,\text{k}\Omega$
+- $R_3 = 15\,\text{k}\Omega$
+- $V_1 = 12\,\text{V}$
+
+**Richiesta**: determinare $v_o$ in funzione di $v_i$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+C'è una retroazione negativa ($R_3$ riporta l'uscita sull'ingresso invertente) e l'ingresso non invertente è collegato direttamente al generatore $v_i$. Per il cortocircuito virtuale:
+
+$$
+v_- = v_+ = v_i
+$$
+
+#### Metodo 1: legge di Ohm e LKC
+
+Conoscendo il potenziale dell'ingresso invertente, conosciamo le tensioni ai capi di $R_1$ e $R_2$:
+
+$$
+\begin{aligned}
+v_{R_1} &= v_i - V_1 \\[6pt]
+v_{R_2} &= v_i - 0 = v_i
+\end{aligned}
+$$
+
+Con la legge di Ohm ricaviamo le correnti:
+
+$$
+i_{R_1} = \frac{v_{R_1}}{R_1} = \frac{v_i - V_1}{R_1}
+$$
+
+$$
+i_{R_2} = \frac{v_{R_2}}{R_2} = \frac{v_i}{R_2}
+$$
+
+Nell'ingresso invertente non entra corrente, quindi la LKC al nodo è:
+
+$$
+i_{R_3} = i_{R_1} + i_{R_2} = \frac{v_i - V_1}{R_1} + \frac{v_i}{R_2}
+$$
+
+La tensione di uscita è il potenziale dell'ingresso invertente più la tensione su $R_3$:
+
+$$
+v_o = v_i + v_{R_3} = v_i + R_3 \cdot i_{R_3}
+$$
+
+$$
+v_o = v_i + R_3 \left( \frac{v_i - V_1}{R_1} + \frac{v_i}{R_2} \right)
+$$
+
+Con i valori del problema $\dfrac{R_3}{R_1} = \dfrac{1}{2}$ e $\dfrac{R_3}{R_2} = \dfrac{3}{2}$:
+
+$$
+v_o = v_i + \frac{v_i - V_1}{2} + \frac{3}{2}\,v_i = 3\,v_i - \frac{V_1}{2}
+$$
+
+$$
+\boxed{v_o = 3\,v_i - 6\,\text{V}}
+$$
+
+#### Metodo 2: sovrapposizione degli effetti
+
+Ci sono due generatori, $v_i$ e $V_1$, quindi si può applicare il [PSE](/it/fondamenti/pse): si accende un generatore alla volta e si sommano i contributi. Spegnere un generatore di tensione significa sostituirlo con un cortocircuito.
+
+##### Solo $v_i$ acceso ($V_1$ spento)
+
+<Figura src="/images/circuiti/oa-es1-1.svg" alt="Circuito dell'esercizio 6.1 con il solo generatore vi acceso" larghezza='24rem'>
+    Solo $v_i$ acceso.
+</Figura>
+
+$R_1$ ora è collegata a massa, quindi è in parallelo a $R_2$:
+
+$$
+\begin{aligned}
+R_1 \parallel R_2 &= \frac{R_1 \cdot R_2}{R_1 + R_2} \\[6pt]
+&= \frac{30\,\text{k}\Omega \cdot 10\,\text{k}\Omega}{40\,\text{k}\Omega} = 7{,}5\,\text{k}\Omega
+\end{aligned}
+$$
+
+Il circuito è un [amplificatore non invertente](/it/operazionali/ideale#amplificatore-non-invertente):
+
+$$
+\begin{aligned}
+v_o' &= \left(1 + \frac{R_3}{R_1 \parallel R_2}\right) v_i \\[6pt]
+&= \left(1 + \frac{15\,\text{k}\Omega}{7{,}5\,\text{k}\Omega}\right) v_i = 3\,v_i
+\end{aligned}
+$$
+
+##### Solo $V_1$ acceso ($v_i$ spento)
+
+<Figura src="/images/circuiti/oa-es1-2.svg" alt="Circuito dell'esercizio 6.1 con il solo generatore V1 acceso" larghezza='24rem'>
+    Solo $V_1$ acceso.
+</Figura>
+
+L'ingresso non invertente è a massa, quindi anche quello invertente si trova a $0\,\text{V}$ (massa virtuale). $R_2$ ha entrambi i terminali a $0\,\text{V}$: non è attraversata da corrente e non influisce sul risultato. Resta un [amplificatore invertente](/it/operazionali/ideale#amplificatore-invertente):
+
+$$
+\begin{aligned}
+v_o'' &= -\frac{R_3}{R_1}\, V_1 \\[6pt]
+&= -\frac{15\,\text{k}\Omega}{30\,\text{k}\Omega} \cdot 12\,\text{V} = -6\,\text{V}
+\end{aligned}
+$$
+
+##### Somma dei contributi
+
+$$
+v_o = v_o' + v_o'' = 3\,v_i - 6\,\text{V}
+$$
+
+I due metodi portano allo stesso risultato.
+
+</div>
+</details>
+
+### Esercizio 6.2
+
+<FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuito dell'esercizio 6.2" larghezza='30rem' posizione='testo'>
+    Esercizio 6.2.
+</FiguraLato>
+
+**Dati**:
+
+- $V_1 = 4\,\text{V}$
+- $R_1 = 10\,\text{k}\Omega$
+- $R_2 = 30\,\text{k}\Omega$
+- $R_3 = 20\,\text{k}\Omega$
+
+**Richiesta**: calcolare $V_o$ e le potenze in gioco nei componenti. Da dove arriva questa potenza?
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Quale retroazione prevale?
+
+L'uscita è riportata su entrambi gli ingressi. Per le variazioni del segnale un generatore di tensione costante equivale a un cortocircuito, quindi attraverso $V_1$ all'ingresso invertente torna *tutta* la variazione dell'uscita. All'ingresso non invertente ne torna solo una parte, data dal partitore formato da $R_3$ e $R_2$:
+
+$$
+\frac{R_2}{R_2 + R_3} = \frac{30\,\text{k}\Omega}{50\,\text{k}\Omega} = 0{,}6 < 1
+$$
+
+Prevale la retroazione negativa, quindi vale il cortocircuito virtuale: $V_+ = V_-$.
+
+#### Tensione di uscita
+
+I due ingressi sono allo stesso potenziale, quindi la tensione tra l'uscita e l'ingresso invertente ($V_1$) è uguale a quella tra l'uscita e l'ingresso non invertente ($V_{R_3}$):
+
+$$
+V_{R_3} = V_1 = 4\,\text{V}
+$$
+
+$$
+I_{R_3} = \frac{V_{R_3}}{R_3} = \frac{4\,\text{V}}{20\,\text{k}\Omega} = 200\,\mu\text{A}
+$$
+
+Nell'OA non entra corrente, quindi tutta $I_{R_3}$ prosegue in $R_2$:
+
+$$
+I_{R_2} = I_{R_3} = 200\,\mu\text{A}
+$$
+
+$$
+V_{R_2} = R_2 \cdot I_{R_2} = 30\,\text{k}\Omega \cdot 200\,\mu\text{A} = 6\,\text{V}
+$$
+
+$$
+\boxed{V_o = V_{R_3} + V_{R_2} = 4\,\text{V} + 6\,\text{V} = 10\,\text{V}}
+$$
+
+#### Corrente nel ramo superiore
+
+$R_1$ e $R_2$ sono collegate ciascuna tra un ingresso e massa. Per il cortocircuito virtuale hanno quindi la stessa tensione:
+
+$$
+V_{R_1} = V_{R_2} = 6\,\text{V}
+$$
+
+$$
+I_{R_1} = \frac{V_{R_1}}{R_1} = \frac{6\,\text{V}}{10\,\text{k}\Omega} = 600\,\mu\text{A}
+$$
+
+Anche qui nell'OA non entra corrente, perciò $I_1 = I_{R_1} = 600\,\mu\text{A}$.
+
+#### Potenze
+
+I tre resistori dissipano:
+
+$$
+\begin{aligned}
+P_{R_1} &= V_{R_1} \cdot I_{R_1} \\[6pt]
+&= 6\,\text{V} \cdot 600\,\mu\text{A} = 3{,}6\,\text{mW}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P_{R_2} &= V_{R_2} \cdot I_{R_2} \\[6pt]
+&= 6\,\text{V} \cdot 200\,\mu\text{A} = 1{,}2\,\text{mW}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P_{R_3} &= V_{R_3} \cdot I_{R_3} \\[6pt]
+&= 4\,\text{V} \cdot 200\,\mu\text{A} = 0{,}8\,\text{mW}
+\end{aligned}
+$$
+
+La corrente $I_1$ entra nel morsetto positivo di $V_1$, quindi anche il generatore **assorbe** potenza:
+
+$$
+\begin{aligned}
+P_{V_1} &= V_1 \cdot I_1 \\[6pt]
+&= 4\,\text{V} \cdot 600\,\mu\text{A} = 2{,}4\,\text{mW}
+\end{aligned}
+$$
+
+#### Da dove arriva la potenza?
+
+Dall'operazionale, che la preleva dalle sue alimentazioni e la fornisce dall'uscita. La corrente erogata si divide tra il ramo di $V_1$ e quello di $R_3$:
+
+$$
+\begin{aligned}
+I_o &= I_1 + I_{R_3} \\[6pt]
+&= 600\,\mu\text{A} + 200\,\mu\text{A} = 800\,\mu\text{A}
+\end{aligned}
+$$
+
+$$
+P_{OA} = V_o \cdot I_o = 10\,\text{V} \cdot 800\,\mu\text{A} = 8\,\text{mW}
+$$
+
+Il bilancio torna: la potenza erogata è la somma di quelle assorbite.
+
+$$
+\begin{aligned}
+P_{OA} &= P_{R_1} + P_{R_2} + P_{R_3} + P_{V_1} \\
+&= (3{,}6 + 1{,}2 + 0{,}8 + 2{,}4)\,\text{mW} \\
+&= 8\,\text{mW} \quad \checkmark
+\end{aligned}
+$$
+
+</div>
+</details>
+
+### Esercizio 6.3
+
+<FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuito dell'esercizio 6.3" larghezza='30rem' posizione='testo'>
+    Esercizio 6.3.
+</FiguraLato>
+
+**Dati**:
+
+- $I_1 = 1\,\text{mA}$
+- $R_1 = 3\,\text{k}\Omega$
+- $R_2 = 2\,\text{k}\Omega$
+- $R_3 = 4\,\text{k}\Omega$
+- $R_4 = 1\,\text{k}\Omega$
+
+**Richiesta**: calcolare $V_o$ e $V_1$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+La retroazione è negativa, perché l'uscita è riportata solo sull'ingresso invertente tramite $R_3$. Negli ingressi dell'OA non entra corrente (le $\times$ in figura), quindi $I_1$ **scorre in tutte le resistenze**:
+
+$$
+\begin{aligned}
+V_{R_1} &= R_1 \cdot I_1 = 3\,\text{k}\Omega \cdot 1\,\text{mA} = 3\,\text{V} \\
+V_{R_2} &= R_2 \cdot I_1 = 2\,\text{k}\Omega \cdot 1\,\text{mA} = 2\,\text{V} \\
+V_{R_3} &= R_3 \cdot I_1 = 4\,\text{k}\Omega \cdot 1\,\text{mA} = 4\,\text{V} \\
+V_{R_4} &= R_4 \cdot I_1 = 1\,\text{k}\Omega \cdot 1\,\text{mA} = 1\,\text{V}
+\end{aligned}
+$$
+
+#### Calcolo di $V_o$
+
+La corrente in $R_4$ va da massa verso l'ingresso non invertente, che si trova quindi a un potenziale negativo. Per il cortocircuito virtuale l'ingresso invertente è allo stesso potenziale:
+
+$$
+V_- = V_+ = -V_{R_4} = -1\,\text{V}
+$$
+
+Scendendo di $V_{R_3}$ si arriva all'uscita:
+
+$$
+\boxed{V_o = V_- - V_{R_3} = -V_{R_4} - V_{R_3} = -5\,\text{V}}
+$$
+
+#### Calcolo di $V_1$
+
+Scriviamo la LKT lungo il percorso che parte da massa e passa per l'uscita, $R_3$, $R_1$, il generatore, $R_2$ e $R_4$, tornando a massa:
+
+$$
+V_o + V_{R_3} + V_{R_1} - V_1 + V_{R_2} + V_{R_4} = 0
+$$
+
+$$
+V_1 = V_o + V_{R_3} + V_{R_1} + V_{R_2} + V_{R_4}
+$$
+
+$$
+V_1 = (-5 + 4 + 3 + 2 + 1)\,\text{V}
+$$
+
+$$
+\boxed{V_1 = 5\,\text{V}}
+$$
+
+</div>
+</details>
+
+### Esercizio 6.4
+
+<FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuito dell'esercizio 6.4" larghezza='30rem' posizione='testo'>
+    Esercizio 6.4.
+</FiguraLato>
+
+**Dati**:
+
+- $V_1 = 9\,\text{V}$
+- $R_1 = 50\,\text{k}\Omega$
+- $R_2 = 10\,\text{k}\Omega$
+- $R_3 = 20\,\text{k}\Omega$
+- $R_4 = 40\,\text{k}\Omega$
+
+**Richiesta**: calcolare $V_o$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Quale retroazione prevale?
+
+L'uscita è riportata su entrambi gli ingressi, tramite due partitori (per le variazioni del segnale $V_1$ equivale a un cortocircuito). La parte di uscita che torna all'ingresso invertente e quella che torna al non invertente sono:
+
+$$
+\begin{aligned}
+\text{invertente:} \quad & \frac{R_1}{R_1 + R_3} = \frac{50}{70} \simeq 0{,}71 \\[6pt]
+\text{non inv.:} \quad & \frac{R_2}{R_2 + R_4} = \frac{10}{50} = 0{,}2
+\end{aligned}
+$$
+
+Prevale la retroazione negativa, quindi $V_- = V_+$. Chiamiamo $V_+$ il potenziale di entrambi gli ingressi, riferito al morsetto negativo di $V_1$.
+
+#### Tensioni e correnti
+
+$$
+\begin{aligned}
+V_{R_1} &= V_1 - V_+ \\[6pt]
+I_{R_1} &= \frac{V_1 - V_+}{R_1}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_3} &= V_+ - V_o \\[6pt]
+I_{R_3} &= \frac{V_+ - V_o}{R_3}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_2} &= -V_+ \\[6pt]
+I_{R_2} &= -\frac{V_+}{R_2}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_4} &= V_+ - V_o \\[6pt]
+I_{R_4} &= \frac{V_+ - V_o}{R_4}
+\end{aligned}
+$$
+
+#### Sistema risolutivo
+
+Negli ingressi dell'OA non entra corrente, quindi $I_{R_1} = I_{R_3}$ e $I_{R_2} = I_{R_4}$. Otteniamo due equazioni nelle due incognite $V_+$ e $V_o$:
+
+$$
+\begin{cases}
+\dfrac{V_1 - V_+}{R_1} = \dfrac{V_+ - V_o}{R_3} & \quad (1) \\[10pt]
+-\dfrac{V_+}{R_2} = \dfrac{V_+ - V_o}{R_4} & \quad (2)
+\end{cases}
+$$
+
+Dalla $(1)$:
+
+$$
+V_+ - V_o = \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+$$
+V_o = V_+ - \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+Sostituiamo l'espressione di $V_+ - V_o$ nella $(2)$ e moltiplichiamo entrambi i membri per $R_4$:
+
+$$
+-\frac{R_4}{R_2}\, V_+ = \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+Con i valori del problema $\dfrac{R_4}{R_2} = 4$ e $\dfrac{R_3}{R_1} = \dfrac{2}{5}$:
+
+$$
+-4\,V_+ = \frac{2}{5}\left(9\,\text{V} - V_+\right)
+$$
+
+$$
+-20\,V_+ = 18\,\text{V} - 2\,V_+
+$$
+
+$$
+V_+ = -1\,\text{V}
+$$
+
+Infine:
+
+$$
+\boxed{V_o = -1\,\text{V} - \frac{2}{5}\left(9\,\text{V} + 1\,\text{V}\right) = -5\,\text{V}}
+$$
+
+</div>
+</details>
+
+### Esercizio 6.5
+
+<FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuito dell'esercizio 6.5, con due operazionali" larghezza='30rem' posizione='testo'>
+    Esercizio 6.5.
+</FiguraLato>
+
+**Dati**: $V_1$, $R_1$, $R_2$, $R_3$, $R_4$.
+
+**Richiesta**: determinare $V_o$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Verifica della retroazione
+
+$A_2$ è retroazionato negativamente tramite $R_2$ e, insieme a $R_1$, forma un amplificatore invertente: ha come ingresso $V_o$ e la sua uscita torna all'ingresso non invertente di $A_1$ tramite il partitore formato da $R_3$ e $R_4$. Se $V_o$ aumenta, l'uscita di $A_2$ diminuisce, quindi diminuisce anche $V_+$ di $A_1$, che si oppone all'aumento. $A_1$ ha quindi una **retroazione negativa**, anche se il segnale arriva al morsetto $+$: è $A_2$ che lo inverte.
+
+<Figura src="/images/circuiti/oa-es5-1.svg" alt="Circuito dell'esercizio 6.5 con i potenziali ricavati dai cortocircuiti virtuali" larghezza='24rem'>
+    Potenziali ricavati con i cortocircuiti virtuali.
+</Figura>
+Possiamo quindi usare il cortocircuito virtuale per entrambi gli operazionali:
+
+$$
+\begin{aligned}
+A_1&: \quad V_+ = V_- = V_1 \\
+A_2&: \quad V_- = V_+ = 0\,\text{V}
+\end{aligned}
+$$
+
+#### Resistori $R_4$ e $R_3$
+
+Ai capi di $R_4$ c'è $V_1$. Nell'ingresso di $A_1$ non entra corrente, quindi $R_3$ è percorsa dalla stessa corrente di $R_4$:
+
+$$
+I_{R_3} = I_{R_4} = \frac{V_1}{R_4}
+$$
+
+$$
+V_{R_3} = R_3 \cdot I_{R_3} = \frac{R_3}{R_4}\, V_1
+$$
+
+#### Resistore $R_2$
+
+LKT lungo il percorso che va da massa alla massa virtuale di $A_2$, passando per $R_4$, $R_3$ e $R_2$:
+
+$$
+V_{R_4} + V_{R_3} + V_{R_2} = 0
+$$
+
+$$
+V_{R_2} = -V_{R_4} - V_{R_3} = -\left(1 + \frac{R_3}{R_4}\right) V_1
+$$
+
+$$
+I_{R_2} = \frac{V_{R_2}}{R_2} = -\frac{V_1}{R_2}\left(1 + \frac{R_3}{R_4}\right)
+$$
+
+#### Resistore $R_1$ e tensione di uscita
+
+Nell'ingresso di $A_2$ non entra corrente, quindi $I_{R_1} = I_{R_2}$. Poiché $R_1$ è collegata tra l'uscita e la massa virtuale, $V_o = V_{R_1}$:
+
+$$
+\boxed{V_o = R_1 \cdot I_{R_1} = -\frac{R_1}{R_2}\left(1 + \frac{R_3}{R_4}\right) V_1}
+$$
+
+</div>
+</details>
+
+## Esercizi sulla risposta in frequenza
+
+Quando nel circuito ci sono dei condensatori si lavora con le impedenze, con $Z_C = \dfrac{1}{j\omega C}$: le due regole dell'operazionale ideale restano le stesse. Si rimanda alle lezioni sulla [funzione di trasferimento](/it/frequenza/funzione-di-trasferimento) e sul [diagramma di Bode](/it/frequenza/bode).
+
+### Esercizio 6.6
+
+<FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuito dell'esercizio 6.6" larghezza='30rem' posizione='testo'>
+    Esercizio 6.6.
+</FiguraLato>
+
+**Dati**:
+
+- $R_1 = 160\,\Omega$
+- $R_2 = 16\,\text{k}\Omega$
+- $C_1 = C_2 = 100\,\text{nF}$
+
+**Richiesta**: ricavare la funzione di trasferimento $H(j\omega) = \dfrac{v_o}{v_i}$ e le frequenze di poli e zeri.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Ingresso non invertente
+
+Nell'ingresso dell'OA non entra corrente, quindi $R_1$ e $C_1$ formano un partitore di tensione:
+
+$$
+\begin{aligned}
+v_+ &= v_i \cdot \frac{Z_{C_1}}{R_1 + Z_{C_1}} \\[6pt]
+&= v_i \cdot \frac{1}{1 + j\omega R_1 C_1}
+\end{aligned}
+$$
+
+#### Rete di retroazione
+
+Per il cortocircuito virtuale $v_- = v_+$, quindi la tensione su $R_2$ è $v_+$ e la sua corrente è:
+
+$$
+i_{R_2} = \frac{v_+}{R_2}
+$$
+
+La stessa corrente attraversa $C_2$, arrivando dall'uscita. Quindi:
+
+$$
+v_o - v_+ = Z_{C_2} \cdot \frac{v_+}{R_2}
+$$
+
+$$
+v_o = v_+ \left(1 + \frac{Z_{C_2}}{R_2}\right)
+$$
+
+È la formula dell'amplificatore non invertente, con un'impedenza al posto della resistenza di retroazione.
+
+#### Funzione di trasferimento
+
+Mettendo insieme i due risultati:
+
+$$
+\begin{aligned}
+H(j\omega) &= \frac{v_o}{v_i} \\[6pt]
+&= \frac{1}{1 + j\omega R_1 C_1}\left(1 + \frac{1}{j\omega R_2 C_2}\right)
+\end{aligned}
+$$
+
+$$
+1 + \frac{1}{j\omega R_2 C_2} = \frac{1 + j\omega R_2 C_2}{j\omega R_2 C_2}
+$$
+
+Con i fattori numerati:
+
+<div className="formula-numerata">
+$$
+H(j\omega) = \frac{\overset{\text{①}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega R_2 C_2}}{\underset{\text{②}\rule[-0.35em]{0pt}{1.25em}}{j\omega R_2 C_2}\ \underset{\text{③}\rule[-0.35em]{0pt}{1.25em}}{\left(1 + j\omega R_1 C_1\right)}}
+$$
+</div>
+
+#### Poli e zeri
+
+**① Zero**:
+
+$$
+\omega_z = \frac{1}{R_2 C_2}
+$$
+
+$$
+f_z = \frac{1}{2\pi R_2 C_2} \simeq 100\,\text{Hz}
+$$
+
+**② Polo nell'origine**: si trova a $\omega = 0$, quindi non c'è una frequenza di polo da calcolare, ma va sempre considerato nel diagramma. Il suo contributo vale $0\,\text{dB}$ quando $\omega R_2 C_2 = 1$, cioè in questo caso alla stessa frequenza dello zero ($100\,\text{Hz}$).
+
+**③ Polo**:
+
+$$
+\omega_p = \frac{1}{R_1 C_1}
+$$
+
+$$
+f_p = \frac{1}{2\pi R_1 C_1} \simeq 10\,\text{kHz}
+$$
+
+{/* TODO Bode esercizio 6.6. Modulo (dB), f in Hz in scala logaritmica: 40 dB a 1 Hz, scende di 20 dB/dec fino a 0 dB in 100 Hz, piatto a 0 dB fino a 10 kHz, poi scende di 20 dB/dec. Fase: -90° fino a 10 Hz, sale di 45°/dec fino a 0° in 1 kHz, poi da 1 kHz scende di 45°/dec fino a -90° in 100 kHz */}
+
+</div>
+</details>
+
+### Esercizio 6.7
+
+<FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuito dell'esercizio 6.7" larghezza='30rem' posizione='testo'>
+    Esercizio 6.7.
+</FiguraLato>
+
+**Dati**:
+
+- $R_1 = R_3 = 144\,\text{k}\Omega$
+- $R_2 = 16\,\text{k}\Omega$
+- $C_1 = 1\,\text{nF}$
+
+**Richiesta**: ricavare la funzione di trasferimento $H(j\omega) = \dfrac{v_o}{v_i}$ e le frequenze di poli e zeri.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Il circuito è un amplificatore invertente in cui la retroazione è un'impedenza: la serie di $R_2$ e $C_1$, in parallelo a $R_3$.
+
+#### Impedenza di retroazione
+
+Per la serie:
+
+$$
+Z_s = R_2 + \frac{1}{j\omega C_1} = \frac{1 + j\omega R_2 C_1}{j\omega C_1}
+$$
+
+Per il parallelo con $R_3$:
+
+$$
+Z_p = Z_s \parallel R_3 = \frac{R_3 \cdot \dfrac{1 + j\omega R_2 C_1}{j\omega C_1}}{R_3 + \dfrac{1 + j\omega R_2 C_1}{j\omega C_1}}
+$$
+
+Moltiplichiamo numeratore e denominatore per $j\omega C_1$:
+
+$$
+Z_p = \frac{R_3 \left(1 + j\omega R_2 C_1\right)}{1 + j\omega \left(R_2 + R_3\right) C_1}
+$$
+
+#### Funzione di trasferimento
+
+$$
+H(j\omega) = \frac{v_o}{v_i} = -\frac{Z_p}{R_1}
+$$
+
+Con i fattori numerati:
+
+<div className="formula-numerata">
+$$
+H(j\omega) = \overset{\text{①}\rule[-0.35em]{0pt}{1.25em}}{-\frac{R_3}{R_1}}\ \frac{\overset{\text{②}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega R_2 C_1}}{\underset{\text{③}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega \left(R_2 + R_3\right) C_1}}
+$$
+</div>
+
+#### Costante, zero e polo
+
+**① Costante**: $k = -\dfrac{R_3}{R_1} = -1$. Il modulo vale $0\,\text{dB}$ e il segno meno corrisponde a una fase di $180^\circ$.
+
+**② Zero**:
+
+$$
+f_z = \frac{1}{2\pi R_2 C_1} \simeq 10\,\text{kHz}
+$$
+
+**③ Polo**:
+
+$$
+f_p = \frac{1}{2\pi \left(R_2 + R_3\right) C_1} \simeq 1\,\text{kHz}
+$$
+
+> **Verifica sul circuito**: a bassa frequenza $C_1$ è un circuito aperto, resta solo $R_3$ e il guadagno è $-\dfrac{R_3}{R_1} = -1$ ($0\,\text{dB}$). Ad alta frequenza $C_1$ è un cortocircuito, la retroazione diventa $R_2 \parallel R_3 = 14{,}4\,\text{k}\Omega$ e il guadagno è $-\dfrac{R_2 \parallel R_3}{R_1} = -0{,}1$, cioè in modulo $-20\,\text{dB}$.
+
+{/* TODO Bode esercizio 6.7. Modulo (dB), f in Hz in scala logaritmica: 0 dB fino a 1 kHz, scende di 20 dB/dec fino a -20 dB in 10 kHz, poi piatto. Fase: 180° fino a 100 Hz, scende di 45°/dec fino a 135° in 1 kHz, costante a 135° fino a 10 kHz, risale di 45°/dec fino a 180° in 100 kHz */}
+
+</div>
+</details>

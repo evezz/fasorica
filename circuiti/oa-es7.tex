@@ -1,0 +1,25 @@
+% oa-es7.svg: circuito dell'esercizio 6.7
+\begin{tikzpicture}[transform shape, x=0.75cm]
+    % Paths, nodes and wires:
+    \node[op amp] (A) at (7.2, 3) {};
+    \draw (1.8, 3.49) to[american resistor, l={$R_1$}] (4.8, 3.49);
+    \draw (4.8, 3.49) to[short] (A.-);
+    % retroazione: R3 in parallelo alla serie R2 - C1
+    \draw (4.8, 3.49) to[short] (4.8, 6.8);
+    \draw (4.8, 5) to[american resistor, l={$R_3$}] (9.4, 5);
+    \draw (4.8, 6.8) to[american resistor, l={$R_2$}] (7.2, 6.8);
+    \draw (7.2, 6.8) to[capacitor, l={$C_1$}] (9.4, 6.8);
+    \draw (9.4, 6.8) to[short] (9.4, 3);
+    % ingresso non invertente a massa
+    \draw (A.+) to[short] (5.4, 2.51);
+    \draw (5.4, 2.51) to[short] (5.4, 1.5);
+    \node[ground] at (5.4, 1.5){};
+    % uscita
+    \draw (A.out) to[short] (10.6, 3);
+    \node[circ](N1) at (1.8, 3.49){} node[anchor=east] at (N1.west){$v_i$};
+    \node[circ](N2) at (10.6, 3){} node[anchor=west] at (N2.east){$v_o$};
+    \node[circ] at (4.8, 3.49){};
+    \node[circ] at (4.8, 5){};
+    \node[circ] at (9.4, 5){};
+    \node[circ] at (9.4, 3){};
+\end{tikzpicture}

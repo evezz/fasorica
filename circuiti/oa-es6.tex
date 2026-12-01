@@ -1,0 +1,28 @@
+% oa-es6.svg: circuito dell'esercizio 6.6
+\begin{tikzpicture}[transform shape, x=0.75cm]
+    % Paths, nodes and wires:
+    \node[op amp] (A) at (6.6, 3) {};
+    % R2 tra massa e ingresso invertente
+    \draw (1.4, 3.49) to[american resistor, l={$R_2$}] (4.4, 3.49);
+    \draw (1.4, 3.49) to[short] (1.4, 3.1);
+    \node[ground] at (1.4, 3.1){};
+    \draw (4.4, 3.49) to[short] (A.-);
+    % retroazione con C2
+    \draw (4.4, 3.49) to[short] (4.4, 5.2);
+    \draw (4.4, 5.2) to[capacitor, l={$C_2$}] (8.6, 5.2);
+    \draw (8.6, 5.2) to[short] (8.6, 3);
+    % rete R1 - C1 sull'ingresso non invertente
+    \draw (A.+) to[short] (4.4, 2.51);
+    \draw (4.4, 2.51) to[short] (4.4, 1.4);
+    \draw (1.4, 1.4) to[american resistor, l_={$R_1$}] (4.4, 1.4);
+    \draw (4.4, 1.4) to[capacitor, l={$C_1$}] (4.4, -0.4);
+    \node[ground] at (4.4, -0.4){};
+    \node[anchor=south west, inner sep=2pt] at (4.45, 1.45){$v_+$};
+    % uscita
+    \draw (A.out) to[short] (9.8, 3);
+    \node[circ](N1) at (1.4, 1.4){} node[anchor=east] at (N1.west){$v_i$};
+    \node[circ](N2) at (9.8, 3){} node[anchor=west] at (N2.east){$v_o$};
+    \node[circ] at (4.4, 3.49){};
+    \node[circ] at (4.4, 1.4){};
+    \node[circ] at (8.6, 3){};
+\end{tikzpicture}

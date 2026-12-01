@@ -1,0 +1,45 @@
+% oa-es5-1.svg: esercizio 6.5 con i potenziali ricavati dai cortocircuiti virtuali
+\begin{tikzpicture}[transform shape, x=0.75cm]
+    % Paths, nodes and wires:
+    \node[op amp] (A1) at (4.6, 6.5) {};
+    \node[op amp, xscale=-1] (A2) at (8.4, 1.6) {};
+    \node at (4.3, 6.5){$A_1$};
+    \node at (8.7, 1.6){$A_2$};
+    % generatore V1 sull'ingresso invertente di A1
+    \draw (A1.-) to[short] (1, 6.99);
+    \draw (1, 6.99) to[battery1, l_={$V_1$}] (1, 5.2);
+    \node[ground] at (1, 5.2){};
+    % uscita di A1 e resistore R1
+    \draw (A1.out) to[short] (11.4, 6.5);
+    \draw (10.4, 6.5) to[short, i>^=$I_{R_1}$] (10.4, 5.6);
+    \draw (10.4, 5.6) to[american resistor, l^={$R_1$}] (10.4, 3.8);
+    \node[circ](N1) at (11.4, 6.5){} node[anchor=west] at (N1.east){$V_o$};
+    % R2 e R3
+    \draw (10.4, 3.8) to[american resistor, l^={$R_2$}, v_<=$V_{R_2}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (8.2, 3.8);
+    \draw (8.2, 3.8) to[short, i>_=$I_{R_2}$] (6.8, 3.8);
+    \draw (6.8, 3.8) to[american resistor, l_={$R_3$}, v^<=$V_{R_3}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (4.6, 3.8);
+    \draw (4.6, 3.8) to[short, i>_=$I_{R_3}$] (2.6, 3.8);
+    % ingresso non invertente di A1 e resistore R4
+    \draw (A1.+) to[short] (2.6, 6.01);
+    \draw (2.6, 6.01) to[short] (2.6, 3.8);
+    \node at (2.6, 4.9){$\times$};
+    \draw (2.6, 3.8) to[short, i>_=$I_{R_4}$] (2.6, 2.8);
+    \draw (2.6, 2.8) to[american resistor, l_={$R_4$}, v^<=$V_{R_4}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (2.6, 0.5);
+    \node[ground] at (2.6, 0.5){};
+    % amplificatore A2
+    \draw (10.4, 3.8) to[short] (10.4, 2.09);
+    \draw (10.4, 2.09) to[short] (A2.-);
+    \node at (10.4, 2.85){$\times$};
+    \draw (A2.out) to[short] (6.8, 1.6);
+    \draw (6.8, 1.6) to[short] (6.8, 3.8);
+    \draw (A2.+) to[short] (10.4, 1.11);
+    \draw (10.4, 1.11) to[short] (10.4, 0.6);
+    \node[ground] at (10.4, 0.6){};
+    \node[circ] at (10.4, 6.5){};
+    \node[circ] at (10.4, 3.8){};
+    \node[circ] at (6.8, 3.8){};
+    \node[circ] at (2.6, 3.8){};
+    % potenziali ricavati con i cortocircuiti virtuali
+    \node[anchor=south east, inner sep=3pt] at (2.55, 3.82){$V_1$};
+    \node[anchor=south west, inner sep=3pt] at (10.45, 3.82){$0\,\text{V}$};
+\end{tikzpicture}

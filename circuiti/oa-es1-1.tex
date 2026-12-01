@@ -1,0 +1,27 @@
+% oa-es1-1.svg: esercizio 6.1, PSE con il solo v_i acceso (V1 spento)
+\begin{tikzpicture}[transform shape, x=0.75cm]
+    % Paths, nodes and wires:
+    \node[op amp] (A) at (8, 3) {};
+    \draw (4.6, 3.49) to[short] (4.6, 5.2);
+    \draw (4.6, 5.2) to[american resistor, l_={$R_1$}] (2, 5.2);
+    \draw (2, 5.2) to[short] (2, 4.8);
+    \node[ground] at (2, 4.8){};
+    \draw (4.6, 3.49) to[american resistor, l={$R_2$}] (2, 3.49);
+    \draw (2, 3.49) to[short] (2, 3.1);
+    \node[ground] at (2, 3.1){};
+    \draw (4.6, 3.49) to[short] (A.-);
+    \draw (5.8, 3.49) to[short] (5.8, 5.2);
+    \draw (5.8, 5.2) to[american resistor, l={$R_3$}] (10, 5.2);
+    \draw (10, 5.2) to[short] (10, 3);
+    \draw (A.out) to[short] (11, 3);
+    \draw (11, 3) to[open, v^<=$v_o'$] (11, 0.9);
+    \node[ground] at (11, 0.9){};
+    \draw (A.+) to[short] (5.8, 2.51);
+    \draw (5.8, 2.51) to[short] (5.8, 2.3);
+    \draw (5.8, 2.3) to[american voltage source, l_={$v_i$}] (5.8, 0.5);
+    \node[ground] at (5.8, 0.5){};
+    \node[circ] at (4.6, 3.49){};
+    \node[circ] at (5.8, 3.49){};
+    \node[circ] at (10, 3){};
+    \node[circ] at (11, 3){};
+\end{tikzpicture}
