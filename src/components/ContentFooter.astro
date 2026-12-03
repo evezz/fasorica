@@ -1,0 +1,26 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import Autoria from './Autoria.astro';
+
+const { id } = Astro.locals.starlightRoute;
+
+const sezioniDidattiche = [
+  'digitale',
+  'fasori',
+  'fondamenti',
+  'frequenza',
+  'operazionali',
+  'semiconduttori',
+  'transitori',
+];
+
+const isLesson = sezioniDidattiche.some((sezione) =>
+  id.includes(`/${sezione}/`)
+);
+---
+
+{isLesson && <Autoria />}
+
+<Default>
+  <slot />
+</Default>

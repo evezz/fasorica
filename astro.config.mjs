@@ -36,6 +36,7 @@ export default defineConfig({
                 Sidebar: './src/components/starlight/Sidebar.astro',
                 PageSidebar: './src/components/starlight/PageSidebar.astro',
                 PageTitle: './src/components/starlight/PageTitle.astro',
+                Footer: './src/components/ContentFooter.astro',
             },
 
             customCss: [

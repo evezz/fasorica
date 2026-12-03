@@ -21,7 +21,7 @@ In tutti gli esercizi gli operazionali sono ideali e lavorano in zona lineare. L
 
 ### Esercizio 6.1
 
-<FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuito dell'esercizio 6.1" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuito dell'esercizio 6.1" larghezza='20rem' posizione='testo'>
     Esercizio 6.1.
 </FiguraLato>
 
@@ -148,7 +148,7 @@ I due metodi portano allo stesso risultato.
 
 ### Esercizio 6.2
 
-<FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuito dell'esercizio 6.2" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuito dell'esercizio 6.2" larghezza='20rem' posizione='testo'>
     Esercizio 6.2.
 </FiguraLato>
 
@@ -280,7 +280,7 @@ $$
 
 ### Esercizio 6.3
 
-<FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuito dell'esercizio 6.3" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuito dell'esercizio 6.3" larghezza='20rem' posizione='testo'>
     Esercizio 6.3.
 </FiguraLato>
 
@@ -349,7 +349,7 @@ $$
 
 ### Esercizio 6.4
 
-<FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuito dell'esercizio 6.4" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuito dell'esercizio 6.4" larghezza='20rem' posizione='testo'>
     Esercizio 6.4.
 </FiguraLato>
 
@@ -463,7 +463,7 @@ $$
 
 ### Esercizio 6.5
 
-<FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuito dell'esercizio 6.5, con due operazionali" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuito dell'esercizio 6.5, con due operazionali" larghezza='20rem' posizione='testo'>
     Esercizio 6.5.
 </FiguraLato>
 
@@ -537,7 +537,7 @@ Quando nel circuito ci sono dei condensatori si lavora con le impedenze, con $Z_
 
 ### Esercizio 6.6
 
-<FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuito dell'esercizio 6.6" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuito dell'esercizio 6.6" larghezza='20rem' posizione='testo'>
     Esercizio 6.6.
 </FiguraLato>
 
@@ -590,17 +590,10 @@ $$
 Mettendo insieme i due risultati:
 
 $$
-\begin{aligned}
-H(j\omega) &= \frac{v_o}{v_i} \\[6pt]
-&= \frac{1}{1 + j\omega R_1 C_1}\left(1 + \frac{1}{j\omega R_2 C_2}\right)
-\end{aligned}
+H(j\omega) = \frac{v_o}{v_i} = \frac{1}{1 + j\omega R_1 C_1}\left(1 + \frac{1}{j\omega R_2 C_2}\right)
 $$
 
-$$
-1 + \frac{1}{j\omega R_2 C_2} = \frac{1 + j\omega R_2 C_2}{j\omega R_2 C_2}
-$$
-
-Con i fattori numerati:
+Riordinando e numerando i fattori:
 
 <div className="formula-numerata">
 $$
@@ -632,14 +625,30 @@ $$
 f_p = \frac{1}{2\pi R_1 C_1} \simeq 10\,\text{kHz}
 $$
 
-{/* TODO Bode esercizio 6.6. Modulo (dB), f in Hz in scala logaritmica: 40 dB a 1 Hz, scende di 20 dB/dec fino a 0 dB in 100 Hz, piatto a 0 dB fino a 10 kHz, poi scende di 20 dB/dec. Fase: -90° fino a 10 Hz, sale di 45°/dec fino a 0° in 1 kHz, poi da 1 kHz scende di 45°/dec fino a -90° in 100 kHz */}
+#### Diagramma di Bode
+
+Il diagramma è la somma dei contributi dei tre fattori, con la frequenza in scala logaritmica.
+
+* ① **Zero in $f_z \simeq 100\,\text{Hz}$**: il modulo vale $0\,\text{dB}$ fino a $f_z$, poi sale di $20\,\text{dB/dec}$. La fase è $0^\circ$ fino a $f_z/10 = 10\,\text{Hz}$, poi sale di $45^\circ$ per decade fino a $90^\circ$ in $10\,f_z = 1\,\text{kHz}$.
+* ② **Polo nell'origine**: il modulo scende di $20\,\text{dB/dec}$ su tutto l'asse e vale $0\,\text{dB}$ in $100\,\text{Hz}$, quindi $40\,\text{dB}$ in $1\,\text{Hz}$. La fase è costante a $-90^\circ$.
+* ③ **Polo in $f_p \simeq 10\,\text{kHz}$**: il modulo vale $0\,\text{dB}$ fino a $f_p$, poi scende di $20\,\text{dB/dec}$. La fase è $0^\circ$ fino a $f_p/10 = 1\,\text{kHz}$, poi scende di $45^\circ$ per decade fino a $-90^\circ$ in $10\,f_p = 100\,\text{kHz}$.
+
+<Figura src="/images/circuiti/bode-es6-diagrammi.svg" alt="Diagrammi di Bode di modulo e fase dell'esercizio 6.6" larghezza='40rem'>
+    Esercizio 6.6: diagrammi di Bode di $H(j\omega)$. Le linee tratteggiate sono i contributi ①, ② e ③, la linea continua blu è la loro somma, cioè il diagramma finale.
+</Figura>
+
+**Modulo.** Fino a $100\,\text{Hz}$ lo zero ① e il polo ③ valgono $0\,\text{dB}$: conta solo il polo nell'origine ②, e la somma scende di $20\,\text{dB/dec}$ da $40\,\text{dB}$ (in $1\,\text{Hz}$) a $0\,\text{dB}$ (in $100\,\text{Hz}$). Tra $100\,\text{Hz}$ e $10\,\text{kHz}$ lo zero ① sale di $20\,\text{dB/dec}$ e compensa il polo nell'origine ②, che scende di $20\,\text{dB/dec}$: la somma resta piatta a $0\,\text{dB}$. Oltre $10\,\text{kHz}$ interviene anche il polo ③, e la somma scende di $20\,\text{dB/dec}$.
+
+**Fase.** Fino a $10\,\text{Hz}$ vale $-90^\circ$ (solo il polo nell'origine ②). Tra $10\,\text{Hz}$ e $1\,\text{kHz}$ lo zero ① sale di $45^\circ$ per decade e la somma passa da $-90^\circ$ a $0^\circ$ (vale $-45^\circ$ in $100\,\text{Hz}$). Tra $1\,\text{kHz}$ e $100\,\text{kHz}$ lo zero ① è fermo a $90^\circ$ e compensa il $-90^\circ$ di ②, quindi la fase della somma è quella del polo ③: scende di $45^\circ$ per decade da $0^\circ$ a $-90^\circ$. Oltre $100\,\text{kHz}$ vale $-90^\circ$.
+
+> **Verifica sul circuito**: intorno a $1\,\text{kHz}$ si ha $\lvert Z_{C_1} \rvert = \lvert Z_{C_2} \rvert \simeq 1{,}6\,\text{k}\Omega$. Quindi $C_1$ è quasi un circuito aperto ($\lvert Z_{C_1} \rvert \gg R_1 = 160\,\Omega$: su $R_1$ cade poca tensione e $v_+ \simeq v_i$) e $C_2$ è quasi un cortocircuito ($\lvert Z_{C_2} \rvert \ll R_2 = 16\,\text{k}\Omega$: la retroazione è quasi diretta e $v_o \simeq v_+$). L'operazionale si comporta da inseguitore e $\lvert H \rvert \simeq 1 = 0\,\text{dB}$, come nel diagramma.
 
 </div>
 </details>
 
 ### Esercizio 6.7
 
-<FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuito dell'esercizio 6.7" larghezza='30rem' posizione='testo'>
+<FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuito dell'esercizio 6.7" larghezza='20rem' posizione='testo'>
     Esercizio 6.7.
 </FiguraLato>
 
@@ -708,9 +717,23 @@ $$
 f_p = \frac{1}{2\pi \left(R_2 + R_3\right) C_1} \simeq 1\,\text{kHz}
 $$
 
-> **Verifica sul circuito**: a bassa frequenza $C_1$ è un circuito aperto, resta solo $R_3$ e il guadagno è $-\dfrac{R_3}{R_1} = -1$ ($0\,\text{dB}$). Ad alta frequenza $C_1$ è un cortocircuito, la retroazione diventa $R_2 \parallel R_3 = 14{,}4\,\text{k}\Omega$ e il guadagno è $-\dfrac{R_2 \parallel R_3}{R_1} = -0{,}1$, cioè in modulo $-20\,\text{dB}$.
+#### Diagramma di Bode
 
-{/* TODO Bode esercizio 6.7. Modulo (dB), f in Hz in scala logaritmica: 0 dB fino a 1 kHz, scende di 20 dB/dec fino a -20 dB in 10 kHz, poi piatto. Fase: 180° fino a 100 Hz, scende di 45°/dec fino a 135° in 1 kHz, costante a 135° fino a 10 kHz, risale di 45°/dec fino a 180° in 100 kHz */}
+Il diagramma è la somma dei contributi dei tre fattori, con la frequenza in scala logaritmica.
+
+* ① **Costante $k = -1$**: il modulo vale $0\,\text{dB}$. La fase è $180^\circ$ (il segno meno inverte la fase, e $-180^\circ$ è lo stesso angolo).
+* ② **Zero in $f_z \simeq 10\,\text{kHz}$**: il modulo vale $0\,\text{dB}$ fino a $f_z$, poi sale di $20\,\text{dB/dec}$. La fase è $0^\circ$ fino a $f_z/10 = 1\,\text{kHz}$, poi sale di $45^\circ$ per decade fino a $90^\circ$ in $10\,f_z = 100\,\text{kHz}$.
+* ③ **Polo in $f_p \simeq 1\,\text{kHz}$**: il modulo vale $0\,\text{dB}$ fino a $f_p$, poi scende di $20\,\text{dB/dec}$. La fase è $0^\circ$ fino a $f_p/10 = 100\,\text{Hz}$, poi scende di $45^\circ$ per decade fino a $-90^\circ$ in $10\,f_p = 10\,\text{kHz}$.
+
+<Figura src="/images/circuiti/bode-es7-diagrammi.svg" alt="Diagrammi di Bode di modulo e fase dell'esercizio 6.7" larghezza='40rem'>
+    Esercizio 6.7: diagrammi di Bode di $H(j\omega)$. Le linee tratteggiate sono i contributi ①, ② e ③, la linea continua blu è la loro somma, cioè il diagramma finale.
+</Figura>
+
+**Modulo.** Fino a $1\,\text{kHz}$ tutti i contributi valgono $0\,\text{dB}$. Tra $1\,\text{kHz}$ e $10\,\text{kHz}$ agisce solo il polo ③ e la somma scende di $20\,\text{dB/dec}$, fino a $-20\,\text{dB}$ in $10\,\text{kHz}$. Oltre $10\,\text{kHz}$ lo zero ② sale di $20\,\text{dB/dec}$ e compensa il polo ③: la somma resta piatta a $-20\,\text{dB}$.
+
+**Fase.** Fino a $100\,\text{Hz}$ vale $180^\circ$. Tra $100\,\text{Hz}$ e $1\,\text{kHz}$ agisce solo il polo ③: la fase scende di $45^\circ$ per decade fino a $135^\circ$. Tra $1\,\text{kHz}$ e $10\,\text{kHz}$ il polo ③ scende e lo zero ② sale, entrambi di $45^\circ$ per decade, quindi la fase resta costante a $135^\circ$. Tra $10\,\text{kHz}$ e $100\,\text{kHz}$ il polo ③ è fermo a $-90^\circ$ e lo zero ② continua a salire: la fase risale di $45^\circ$ per decade fino a $180^\circ$, valore che mantiene oltre $100\,\text{kHz}$.
+
+> **Verifica sul circuito**: a bassa frequenza $C_1$ è un circuito aperto, resta solo $R_3$ e il guadagno è $-\dfrac{R_3}{R_1} = -1$ ($0\,\text{dB}$). Ad alta frequenza $C_1$ è un cortocircuito, la retroazione diventa $R_2 \parallel R_3 = 14{,}4\,\text{k}\Omega$ e il guadagno è $-\dfrac{R_2 \parallel R_3}{R_1} = -0{,}1$, cioè in modulo $-20\,\text{dB}$.
 
 </div>
 </details>

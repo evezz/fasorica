@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="gr" viewBox="0 0 680 690" width="680" height="690" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Esercizio 6.7: diagramma di Bode</title>
+  <desc id="d2">Diagramma di Bode asintotico di H(jω) = -(R3/R1) (1 + jωR2C1) / [1 + jω(R2+R3)C1] con R1 = R3 = 144 kΩ, R2 = 16 kΩ e C1 = 1 nF. Modulo in dB e fase in gradi in funzione di f, in scala logaritmica: i tre contributi (costante -1, cioè 0 dB e fase 180°; zero in 10 kHz; polo in 1 kHz) sono tratteggiati e numerati 1, 2, 3; la loro somma, in blu, è il diagramma finale: il modulo è 0 dB fino a 1 kHz, scende di 20 dB/dec fino a -20 dB in 10 kHz e poi resta piatto; la fase vale 180° fino a 100 Hz, scende a 135° in 1 kHz, resta a 135° fino a 10 kHz e risale a 180° in 100 kHz.</desc>
+
+  <style>
+.gr {
+  /* colori (stessa palette delle altre figure) */
+  --ink: #1f2933;
+  --muted: #6b7785;
+  --b1: #0f766e;     /* contributo 1 (la costante) */
+  --b2: #a16207;     /* contributo 2 */
+  --b3: #d1342b;     /* contributo 3 */
+  --b4: #8a3ea8;     /* contributo 4 (solo es. 4.4) */
+  --us: #1d5fd1;     /* somma = diagramma finale */
+  font-family: Georgia, "Times New Roman", serif;
+}
+.gr text { fill: var(--ink); }
+
+/* assi e riferimenti */
+.gr .axis  { stroke: var(--ink); stroke-width: 1.7; fill: none; }
+.gr .tick  { stroke: var(--ink); stroke-width: 1.7; fill: none; }
+.gr .guide { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .85; fill: none; }
+.gr .grid  { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 5; opacity: .45; fill: none; }
+.gr .mk-ink { fill: var(--ink); }
+
+/* contributi (tratteggiati) e somma (piu' spessa) */
+.gr .comp { fill: none; stroke-width: 2.1; stroke-dasharray: 6.5 5.5; stroke-linecap: butt; }
+/* linee che si sovrappongono: "alt" sfasa il tratteggio, cosi' due linee uguali si vedono a trattini alterni;
+   con tre linee sovrapposte si usa il tratteggio "comp3" e le fasi d1 e d2 */
+.gr .alt   { stroke-dashoffset: 6; }
+.gr .comp3 { stroke-dasharray: 4.5 9; }
+.gr .d1    { stroke-dashoffset: 4.5; }
+.gr .d2    { stroke-dashoffset: 9; }
+.gr .sum  { fill: none; stroke-width: 3.8; stroke-linejoin: round; stroke-linecap: round; }
+
+/* testi */
+.gr .t-num   { font-size: 14px; }
+.gr .t-val   { font-size: 15px; }
+.gr .t-small { font-size: 13.5px; }
+.gr .t-lab   { font-size: 17px; }
+.gr .t-sum   { font-size: 16px; font-weight: 700; }
+.gr .t-wh    { font-size: 13px; font-weight: 700; fill: #fff; }
+.gr .t-mute  { fill: var(--muted); }
+.gr .t-end   { text-anchor: end; }
+.gr .t-mid   { text-anchor: middle; }
+.gr .it  { font-style: italic; }
+.gr .sm  { font-size: .75em; }
+.gr .b   { font-weight: 700; }
+.gr .s-ink { stroke: var(--ink); }
+.gr .f-ink { fill: var(--ink); }
+.gr .t-ink { fill: var(--ink); }
+.gr .mk-ink { fill: var(--ink); }
+.gr .s-b1 { stroke: var(--b1); }
+.gr .f-b1 { fill: var(--b1); }
+.gr .t-b1 { fill: var(--b1); }
+.gr .mk-b1 { fill: var(--b1); }
+.gr .s-b2 { stroke: var(--b2); }
+.gr .f-b2 { fill: var(--b2); }
+.gr .t-b2 { fill: var(--b2); }
+.gr .mk-b2 { fill: var(--b2); }
+.gr .s-b3 { stroke: var(--b3); }
+.gr .f-b3 { fill: var(--b3); }
+.gr .t-b3 { fill: var(--b3); }
+.gr .mk-b3 { fill: var(--b3); }
+.gr .s-b4 { stroke: var(--b4); }
+.gr .f-b4 { fill: var(--b4); }
+.gr .t-b4 { fill: var(--b4); }
+.gr .mk-b4 { fill: var(--b4); }
+.gr .s-us { stroke: var(--us); }
+.gr .f-us { fill: var(--us); }
+.gr .t-us { fill: var(--us); }
+.gr .mk-us { fill: var(--us); }
+
+  </style>
+
+  <defs>
+    <marker id="ah-ax1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mk-ink" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <g id="modulo">
+      <!-- reticolo: una linea per decade, piu' marcate quelle delle frequenze notevoli -->
+      <line class="grid" x1="200.4" y1="290.0" x2="200.4" y2="62.0"/>
+      <line class="guide" x1="310.8" y1="290.0" x2="310.8" y2="62.0"/>
+      <line class="guide" x1="421.2" y1="290.0" x2="421.2" y2="62.0"/>
+      <line class="grid" x1="531.6" y1="290.0" x2="531.6" y2="62.0"/>
+      <line class="grid" x1="642.0" y1="290.0" x2="642.0" y2="62.0"/>
+      <line class="grid" x1="90.0" y1="271.0" x2="642.0" y2="271.0"/>
+      <line class="grid" x1="90.0" y1="233.0" x2="642.0" y2="233.0"/>
+      <line class="grid" x1="90.0" y1="195.0" x2="642.0" y2="195.0"/>
+      <line class="guide" x1="90.0" y1="157.0" x2="642.0" y2="157.0"/>
+      <line class="grid" x1="90.0" y1="119.0" x2="642.0" y2="119.0"/>
+      <line class="grid" x1="90.0" y1="81.0" x2="642.0" y2="81.0"/>
+      <!-- assi -->
+      <line class="axis" x1="90.0" y1="290.0" x2="90.0" y2="48.0" marker-end="url(#ah-ax1)"/>
+      <line class="axis" x1="90.0" y1="290.0" x2="656.0" y2="290.0" marker-end="url(#ah-ax1)"/>
+      <text class="t-lab" x="38.0" y="30.0">|<tspan class="it">H</tspan>| (dB)</text>
+      <text class="t-lab t-end" x="656.0" y="336.0"><tspan class="it">f</tspan> (Hz)</text>
+      <path class="tick" d="M85.0 271.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="276.0">−60</text>
+      <path class="tick" d="M85.0 233.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="238.0">−40</text>
+      <path class="tick" d="M85.0 195.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="200.0">−20</text>
+      <path class="tick" d="M85.0 157.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="162.0">0</text>
+      <path class="tick" d="M85.0 119.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="124.0">20</text>
+      <path class="tick" d="M85.0 81.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="86.0">40</text>
+      <path class="tick" d="M90.0 285.0V295.0"/>
+      <text class="t-num t-mid" x="90.0" y="315.0">10<tspan class="sm" dy="-6.5">1</tspan></text>
+      <path class="tick" d="M200.4 285.0V295.0"/>
+      <text class="t-num t-mid" x="200.4" y="315.0">10<tspan class="sm" dy="-6.5">2</tspan></text>
+      <path class="tick" d="M310.8 285.0V295.0"/>
+      <text class="t-num t-mid" x="310.8" y="315.0">10<tspan class="sm" dy="-6.5">3</tspan></text>
+      <path class="tick" d="M421.2 285.0V295.0"/>
+      <text class="t-num t-mid" x="421.2" y="315.0">10<tspan class="sm" dy="-6.5">4</tspan></text>
+      <path class="tick" d="M531.6 285.0V295.0"/>
+      <text class="t-num t-mid" x="531.6" y="315.0">10<tspan class="sm" dy="-6.5">5</tspan></text>
+      <path class="tick" d="M642.0 285.0V295.0"/>
+      <text class="t-num t-mid" x="642.0" y="315.0">10<tspan class="sm" dy="-6.5">6</tspan></text>
+      <text class="t-small t-mid t-mute" x="310.8" y="50.0"><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">p</tspan><tspan dy="-4.5"> = 10<tspan class="sm" dy="-6.5">3</tspan><tspan dy="6.5"> Hz</tspan></tspan></text>
+      <text class="t-small t-mid t-mute" x="421.2" y="50.0"><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">z</tspan><tspan dy="-4.5"> = 10<tspan class="sm" dy="-6.5">4</tspan><tspan dy="6.5"> Hz</tspan></tspan></text>
+      <clipPath id="cl-m"><rect x="90.0" y="62.0" width="552.0" height="228.0"/></clipPath>
+      <!-- somma -->
+      <path class="sum s-us" d="M90.0 157.0 L310.8 157.0 L421.2 195.0 L642.0 195.0"/>
+      <!-- contributi -->
+      <path class="comp comp3 s-b1" d="M90.0 157.0 L310.8 157.0" clip-path="url(#cl-m)"/>
+      <path class="comp  s-b1" d="M310.8 157.0 L642.0 157.0" clip-path="url(#cl-m)"/>
+      <path class="comp comp3 d1 s-b2" d="M90.0 157.0 L310.8 157.0" clip-path="url(#cl-m)"/>
+      <path class="comp alt s-b2" d="M310.8 157.0 L421.2 157.0" clip-path="url(#cl-m)"/>
+      <path class="comp  s-b2" d="M421.2 157.0 L642.0 81.0" clip-path="url(#cl-m)"/>
+      <path class="comp comp3 d2 s-b3" d="M90.0 157.0 L310.8 157.0" clip-path="url(#cl-m)"/>
+      <path class="comp  s-b3" d="M310.8 157.0 L421.2 195.0 L642.0 271.0" clip-path="url(#cl-m)"/>
+      <!-- punti, numeri ed etichette -->
+      <circle class="f-us" cx="310.8" cy="157.0" r="4.5"/>
+      <circle class="f-us" cx="421.2" cy="195.0" r="4.5"/>
+      <circle class="f-b2" cx="421.2" cy="157.0" r="4.5"/>
+      <circle class="f-b1" cx="564.7" cy="157.0" r="10"/>
+    <text class="t-wh t-mid" x="564.7" y="161.6">1</text>
+      <circle class="f-b2" cx="608.9" cy="92.4" r="10"/>
+    <text class="t-wh t-mid" x="608.9" y="97.0">2</text>
+      <circle class="f-b3" cx="614.4" cy="261.5" r="10"/>
+    <text class="t-wh t-mid" x="614.4" y="266.1">3</text>
+      <text class="t-small t-mid t-us" x="351.6" y="189.0" transform="rotate(18.99 351.6 189.0)">−20 dB/dec</text>
+      <text class="t-small t-mid t-b2" x="506.6" y="118.1" transform="rotate(-18.99 506.6 118.1)">+20 dB/dec</text>
+      <text class="t-small t-mid t-b3" x="504.0" y="241.5" transform="rotate(18.99 504.0 241.5)">−20 dB/dec</text>
+      <text class="t-small t-mid t-us" x="531.6" y="186.0">0 dB/dec</text>
+      <text class="t-val t-end t-us" x="412.2" y="217.0">−20 dB</text>
+      <text class="t-sum t-us" x="117.6" y="114.5">somma</text>
+    <circle class="f-b1" cx="189.6" cy="109.5" r="9.5"/>
+    <text class="t-wh t-mid" x="189.6" y="114.1">1</text>
+    <text class="t-val t-mid t-us" x="207.6" y="114.5">+</text>
+    <circle class="f-b2" cx="225.6" cy="109.5" r="9.5"/>
+    <text class="t-wh t-mid" x="225.6" y="114.1">2</text>
+    <text class="t-val t-mid t-us" x="243.6" y="114.5">+</text>
+    <circle class="f-b3" cx="261.6" cy="109.5" r="9.5"/>
+    <text class="t-wh t-mid" x="261.6" y="114.1">3</text>
+  </g>
+
+  <g id="fase">
+      <!-- reticolo: una linea per decade, piu' marcate quelle delle frequenze notevoli -->
+      <line class="guide" x1="200.4" y1="634.0" x2="200.4" y2="386.0"/>
+      <line class="guide" x1="310.8" y1="634.0" x2="310.8" y2="386.0"/>
+      <line class="guide" x1="421.2" y1="634.0" x2="421.2" y2="386.0"/>
+      <line class="guide" x1="531.6" y1="634.0" x2="531.6" y2="386.0"/>
+      <line class="grid" x1="642.0" y1="634.0" x2="642.0" y2="386.0"/>
+      <line class="grid" x1="90.0" y1="618.0" x2="642.0" y2="618.0"/>
+      <line class="grid" x1="90.0" y1="582.0" x2="642.0" y2="582.0"/>
+      <line class="guide" x1="90.0" y1="546.0" x2="642.0" y2="546.0"/>
+      <line class="grid" x1="90.0" y1="510.0" x2="642.0" y2="510.0"/>
+      <line class="grid" x1="90.0" y1="474.0" x2="642.0" y2="474.0"/>
+      <line class="grid" x1="90.0" y1="438.0" x2="642.0" y2="438.0"/>
+      <line class="grid" x1="90.0" y1="402.0" x2="642.0" y2="402.0"/>
+      <!-- assi -->
+      <line class="axis" x1="90.0" y1="634.0" x2="90.0" y2="372.0" marker-end="url(#ah-ax1)"/>
+      <line class="axis" x1="90.0" y1="634.0" x2="656.0" y2="634.0" marker-end="url(#ah-ax1)"/>
+      <text class="t-lab" x="38.0" y="354.0"><tspan class="it">φ</tspan> (°)</text>
+      <text class="t-lab t-end" x="656.0" y="680.0"><tspan class="it">f</tspan> (Hz)</text>
+      <path class="tick" d="M85.0 618.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="623.0">−90</text>
+      <path class="tick" d="M85.0 582.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="587.0">−45</text>
+      <path class="tick" d="M85.0 546.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="551.0">0</text>
+      <path class="tick" d="M85.0 510.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="515.0">45</text>
+      <path class="tick" d="M85.0 474.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="479.0">90</text>
+      <path class="tick" d="M85.0 438.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="443.0">135</text>
+      <path class="tick" d="M85.0 402.0H95.0"/>
+      <text class="t-num t-end" x="80.0" y="407.0">180</text>
+      <path class="tick" d="M90.0 629.0V639.0"/>
+      <text class="t-num t-mid" x="90.0" y="659.0">10<tspan class="sm" dy="-6.5">1</tspan></text>
+      <path class="tick" d="M200.4 629.0V639.0"/>
+      <text class="t-num t-mid" x="200.4" y="659.0">10<tspan class="sm" dy="-6.5">2</tspan></text>
+      <path class="tick" d="M310.8 629.0V639.0"/>
+      <text class="t-num t-mid" x="310.8" y="659.0">10<tspan class="sm" dy="-6.5">3</tspan></text>
+      <path class="tick" d="M421.2 629.0V639.0"/>
+      <text class="t-num t-mid" x="421.2" y="659.0">10<tspan class="sm" dy="-6.5">4</tspan></text>
+      <path class="tick" d="M531.6 629.0V639.0"/>
+      <text class="t-num t-mid" x="531.6" y="659.0">10<tspan class="sm" dy="-6.5">5</tspan></text>
+      <path class="tick" d="M642.0 629.0V639.0"/>
+      <text class="t-num t-mid" x="642.0" y="659.0">10<tspan class="sm" dy="-6.5">6</tspan></text>
+      <text class="t-small t-mid t-mute" x="200.4" y="374.0"><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">p</tspan><tspan dy="-4.5">/10</tspan></text>
+      <text class="t-small t-mid t-mute" x="310.8" y="374.0"><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">p</tspan><tspan dy="-4.5"> = </tspan><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">z</tspan><tspan dy="-4.5">/10</tspan></text>
+      <text class="t-small t-mid t-mute" x="421.2" y="374.0">10 <tspan class="it">f</tspan><tspan class="it sm" dy="4.5">p</tspan><tspan dy="-4.5"> = </tspan><tspan class="it">f</tspan><tspan class="it sm" dy="4.5">z</tspan><tspan dy="-4.5"></tspan></text>
+      <text class="t-small t-mid t-mute" x="531.6" y="374.0">10 <tspan class="it">f</tspan><tspan class="it sm" dy="4.5">z</tspan><tspan dy="-4.5"></tspan></text>
+      <clipPath id="cl-p"><rect x="90.0" y="386.0" width="552.0" height="248.0"/></clipPath>
+      <!-- somma -->
+      <path class="sum s-us" d="M90.0 402.0 L200.4 402.0 L310.8 438.0 L421.2 438.0 L531.6 402.0 L642.0 402.0"/>
+      <!-- contributi -->
+      <path class="comp  s-b1" d="M90.0 402.0 L642.0 402.0" clip-path="url(#cl-p)"/>
+      <path class="comp alt s-b2" d="M90.0 546.0 L310.8 546.0 L531.6 474.0 L642.0 474.0" clip-path="url(#cl-p)"/>
+      <path class="comp  s-b3" d="M90.0 546.0 L200.4 546.0 L421.2 618.0 L642.0 618.0" clip-path="url(#cl-p)"/>
+      <!-- punti, numeri ed etichette -->
+      <circle class="f-us" cx="200.4" cy="402.0" r="4.5"/>
+      <circle class="f-us" cx="310.8" cy="438.0" r="4.5"/>
+      <circle class="f-us" cx="421.2" cy="438.0" r="4.5"/>
+      <circle class="f-us" cx="531.6" cy="402.0" r="4.5"/>
+      <circle class="f-b2" cx="421.2" cy="510.0" r="4.5"/>
+      <circle class="f-b3" cx="310.8" cy="582.0" r="4.5"/>
+      <circle class="f-b1" cx="366.0" cy="402.0" r="10"/>
+    <text class="t-wh t-mid" x="366.0" y="406.6">1</text>
+      <circle class="f-b2" cx="586.8" cy="474.0" r="10"/>
+    <text class="t-wh t-mid" x="586.8" y="478.6">2</text>
+      <circle class="f-b3" cx="531.6" cy="618.0" r="10"/>
+    <text class="t-wh t-mid" x="531.6" y="622.6">3</text>
+      <text class="t-small t-mid t-us" x="250.3" y="436.2" transform="rotate(18.06 250.3 436.2)">−45°/dec</text>
+      <text class="t-small t-mid t-us" x="481.7" y="436.2" transform="rotate(-18.06 481.7 436.2)">+45°/dec</text>
+      <text class="t-small t-mid t-b2" x="369.8" y="517.3" transform="rotate(-18.06 369.8 517.3)">+45°/dec</text>
+      <text class="t-small t-mid t-b3" x="257.0" y="582.3" transform="rotate(18.06 257.0 582.3)">−45°/dec</text>
+      <text class="t-val t-mid t-us" x="366.0" y="427.0">135°</text>
+      <text class="t-val t-mid t-us" x="139.7" y="426.0">180°</text>
+  </g>
+</svg>
