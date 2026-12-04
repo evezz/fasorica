@@ -1,0 +1,108 @@
+---
+// Un fasore che ruota e disegna la sua sinusoide. Usato nella pagina "Chi sono".
+const R = 72;
+const CX = 86;
+const CY = 90;
+const X0 = 190;
+const X1 = 410;
+const ANGOLO_FERMO = (40 * Math.PI) / 180;
+
+const punto = (a: number) => ({ x: CX + R * Math.cos(a), y: CY - R * Math.sin(a) });
+const onda = (a: number) =>
+  Array.from({ length: 111 }, (_, i) => {
+    const x = X0 + ((X1 - X0) * i) / 110;
+    const y = CY - R * Math.sin(a - ((x - X0) / (X1 - X0)) * 3 * Math.PI);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join('');
+
+const p = punto(ANGOLO_FERMO);
+---
+
+<figure class="fsn">
+  <svg viewBox="0 0 420 180" role="img" aria-label="Un fasore che ruota: la sua proiezione verticale disegna una sinusoide.">
+    <line class="fsn-asse" x1="6" y1={CY} x2={X1} y2={CY} />
+    <line class="fsn-asse" x1={CX} y1="8" x2={CX} y2="172" />
+    <circle class="fsn-cerchio" cx={CX} cy={CY} r={R} />
+    <path class="fsn-onda" data-fsn="onda" d={onda(ANGOLO_FERMO)} />
+    <line class="fsn-guida" data-fsn="guida" x1={p.x} y1={p.y} x2={X0} y2={p.y} />
+    <line class="fsn-fasore" data-fsn="fasore" x1={CX} y1={CY} x2={p.x} y2={p.y} />
+    <circle class="fsn-punto" data-fsn="punta" cx={p.x} cy={p.y} r="5" />
+    <circle class="fsn-punto" data-fsn="traccia" cx={X0} cy={p.y} r="4" />
+  </svg>
+  <button type="button" class="fsn-pausa" data-fsn="pausa" hidden>Ferma l’animazione</button>
+</figure>
+
+<style>
+  .fsn { width: min(28rem, 100%); margin: 0; }
+  .fsn svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fsn-asse { stroke: var(--pi-rule); stroke-width: 1; }
+  .fsn-cerchio { fill: none; stroke: var(--pi-rule); stroke-width: 1.5; }
+  .fsn-onda { fill: none; stroke: var(--pi-signal); stroke-width: 2.5; stroke-linejoin: round; }
+  .fsn-guida { stroke: var(--pi-signal); stroke-width: 1; stroke-dasharray: 4 4; }
+  .fsn-fasore { stroke: var(--pi-ink); stroke-width: 3; stroke-linecap: round; }
+  .fsn-punto { fill: var(--pi-signal); }
+  .fsn-pausa {
+    display: block;
+    margin: 0.5rem 0 0 auto;
+    padding: 0.4rem 0;
+    color: var(--pi-muted);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .fsn-pausa[hidden] { display: none; }
+</style>
+
+<script define:vars={{ R, CX, CY, X0, X1, ANGOLO_FERMO }}>
+  const q = (n) => document.querySelector(`[data-fsn="${n}"]`);
+  const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!ridotto) {
+    let angolo = ANGOLO_FERMO;
+    let prima = null;
+    let attivo = true;
+
+    const disegna = () => {
+      const x = CX + R * Math.cos(angolo);
+      const y = CY - R * Math.sin(angolo);
+      let d = '';
+      for (let i = 0; i <= 110; i++) {
+        const px = X0 + ((X1 - X0) * i) / 110;
+        const py = CY - R * Math.sin(angolo - ((px - X0) / (X1 - X0)) * 3 * Math.PI);
+        d += `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      q('onda').setAttribute('d', d);
+      q('fasore').setAttribute('x2', x);
+      q('fasore').setAttribute('y2', y);
+      q('punta').setAttribute('cx', x);
+      q('punta').setAttribute('cy', y);
+      q('traccia').setAttribute('cy', y);
+      q('guida').setAttribute('x1', x);
+      q('guida').setAttribute('y1', y);
+      q('guida').setAttribute('y2', y);
+    };
+
+    const passo = (t) => {
+      if (!attivo) return;
+      if (prima !== null) angolo = (angolo + ((t - prima) / 7000) * 2 * Math.PI) % (2 * Math.PI);
+      prima = t;
+      disegna();
+      requestAnimationFrame(passo);
+    };
+
+    const bottone = q('pausa');
+    bottone.hidden = false;
+    bottone.addEventListener('click', () => {
+      attivo = !attivo;
+      bottone.textContent = attivo ? 'Ferma l’animazione' : 'Riprendi l’animazione';
+      prima = null;
+      if (attivo) requestAnimationFrame(passo);
+    });
+
+    requestAnimationFrame(passo);
+  }
+</script>

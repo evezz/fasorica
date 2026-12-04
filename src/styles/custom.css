@@ -41,6 +41,8 @@
 
   --sl-color-hairline: var(--fa-border);
   --sl-color-hairline-light: var(--fa-border-light);
+  /* bordo della barra sinistra: stesso colore del bordo della navbar */
+  --sl-color-hairline-shade: var(--fa-border-light);
 
   --sl-color-accent-low: #e9e6df;
   --sl-color-accent: #55534f;
@@ -195,6 +197,14 @@ body .page nav a {
 }
 
 
+/* menu a comparsa da cellulare (sotto i 50rem la barra sinistra diventa un menu) */
+@media (max-width: 49.99rem) {
+  body .page .sidebar-pane {
+    background: var(--fa-sheet);
+  }
+}
+
+
 /* =========================================================
    RICERCA STARLIGHT
    ========================================================= */
@@ -286,11 +296,7 @@ body .page .lz .lz-filtri button[aria-pressed='true'] {
    ========================================================= */
 
 body .page .lz .lz-controlli input.lz-cerca {
-  width: 1553px !important;
-  min-width: 1553px !important;
-  max-width: 1553px !important;
-
-  box-sizing: border-box !important;
+  flex: 1 0 100%;
 }
 
 

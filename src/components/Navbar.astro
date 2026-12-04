@@ -19,6 +19,12 @@
 
 <style is:global>
 
+/* Lo spazio della barra di scorrimento è sempre riservato: così i link al centro
+   non si spostano passando da una pagina corta a una lunga. */
+html {
+  scrollbar-gutter: stable;
+}
+
 .fasorica-navbar {
   width: 100%;
   height: 72px;
@@ -30,6 +36,9 @@
   border-bottom: 1px solid #e8e5df;
 
   box-sizing: border-box;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .fasorica-navbar-inner {
@@ -155,14 +164,31 @@
   }
 
   .fasorica-navbar-inner {
-    padding: 0 20px;
-    grid-template-columns: 1fr;
+    padding: 0 16px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .fasorica-nav {
-    display: none;
+    gap: 14px;
   }
 
+  .fasorica-nav a {
+    padding: 10px 0;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+}
+
+/* Nelle lezioni, sotto i 50rem, a destra c'è il pulsante del menu:
+   i link del sito si trovano in fondo al menu. */
+@media (max-width: 700px) {
+  html[data-has-sidebar] .fasorica-nav {
+    display: none;
+  }
 }
 
 </style>

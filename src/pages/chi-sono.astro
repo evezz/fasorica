@@ -1,0 +1,81 @@
+---
+import PaginaInfo from '../layouts/PaginaInfo.astro';
+import FasoreSinusoide from '../components/FasoreSinusoide.astro';
+
+// DA COMPLETARE: due o tre frasi su di te, una stringa per paragrafo.
+// Finché l'elenco è vuoto, la sezione "Chi scrive" non compare sul sito.
+const presentazione: string[] = [
+   'Mi chiamo Emanuele e studio Ingegneria Elettronica a Brescia.',
+   'Ho creato Fasorica perché mi piace aiutare gli altri e imparare dai loro dubbi. Inoltre, l\'elettronica è parecchio snobbata dagli studenti italiani, quindi spero di far conoscere questa materia anche per chi non la studia.',
+];
+
+const metodo = [
+  { titolo: 'Prima l’idea', testo: 'Si parte dal significato fisico: che cosa succede nel circuito e perché ci interessa.' },
+  { titolo: 'I passaggi', testo: 'La matematica è svolta in chiaro, un passaggio alla volta, così puoi rifarla per conto tuo.' },
+  { titolo: 'Infine tocca a te', testo: 'Con gli esercizi svolti e le simulazioni interattive verifichi di aver capito.' },
+];
+---
+
+<PaginaInfo titolo="Chi sono" descrizione="Che cos’è Fasorica, a chi si rivolge e come sono pensate le lezioni di elettronica.">
+
+  <header class="pi-testa">
+    <div>
+      <h1>Chi sono</h1>
+      <p class="pi-apertura">
+        Su Fasorica scrivo lezioni ed esercizi di elettronica per studenti delle superiori e dei primi
+        anni di università.
+      </p>
+    </div>
+    <FasoreSinusoide />
+  </header>
+
+  {presentazione.length > 0 && (
+    <section class="pi-sezione">
+      <h2>Chi scrive</h2>
+      <div class="pi-testo">
+        {presentazione.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+  )}
+
+  <section class="pi-sezione">
+    <h2>Perché Fasorica</h2>
+    <div class="pi-testo">
+      <p>
+        L’elettronica sembra difficile quando le formule arrivano prima delle idee, o quando le formule matematiche sembrano provenire dal nulla.
+      </p>
+      <p>
+        Fasorica cerca di evitare entrambe le cose: spiegazioni intuitive e passaggi matematici
+        chiari! (o almeno ci provo)
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Come sono pensate le lezioni</h2>
+    <ul class="pi-voci">
+      {metodo.map((m) => (
+        <li>
+          <h3>{m.titolo}</h3>
+          <p>{m.testo}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Se qualcosa non torna</h2>
+    <div class="pi-testo">
+      <p>
+        Le lezioni sono revisionate, ma un errore può sempre sfuggire (il mio prof non sarebbe d'accordo però).{' '}
+        <a href="/contatti/">Segnalamelo</a>: è il modo più utile per migliorare il sito.
+      </p>
+    </div>
+  </section>
+
+  <div class="pi-azioni">
+    <a class="pi-pulsante pieno" href="/it/lezioni/">Vai alle lezioni</a>
+    <a class="pi-pulsante" href="/contatti/">Scrivimi</a>
+  </div>
+
+</PaginaInfo>

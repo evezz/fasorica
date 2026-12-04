@@ -754,7 +754,7 @@ body .page .content-panel:first-child {
   .sl-markdown-content .grandezze,
   .sl-markdown-content .relazioni,
   .sl-markdown-content .formule {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .unita-tabella {

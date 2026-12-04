@@ -23,6 +23,13 @@ export default defineConfig({
             description: 'Lezioni, appunti e strumenti interattivi per capire l’elettronica e le materie affini.',
             head: [
                 {
+                    tag: 'meta',
+                    attrs: {
+                        name: 'color-scheme',
+                        content: 'light',
+                    },
+                },
+                {
                     tag: 'link',
                     attrs: {
                         rel: 'icon',
@@ -33,6 +40,7 @@ export default defineConfig({
 
             components: {
                 Header: './src/components/CustomHeader.astro',
+                ThemeProvider: './src/components/starlight/ThemeProvider.astro',
                 Sidebar: './src/components/starlight/Sidebar.astro',
                 PageSidebar: './src/components/starlight/PageSidebar.astro',
                 PageTitle: './src/components/starlight/PageTitle.astro',
