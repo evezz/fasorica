@@ -1,0 +1,1099 @@
+---
+title: Esercizi - Elettronica digitale
+description: Esercizi
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+In questa pagina sono presentati e svolti alcuni esercizi di elettronica digitale. Si rimanda alle lezioni teoriche per le definizioni e le spiegazioni ([sistemi di numerazione](/it/digitale/numerazione), [algebra di Boole e porte logiche](/it/digitale/boole-porte), [mappe di Karnaugh](/it/digitale/karnaugh), [flip-flop e contatori](/it/digitale/flip-flop-contatori)).
+
+> **✐ Regole pratiche importanti per l'elettronica digitale**
+>    * **Numerazione:** una cifra in posizione $i$ (da destra, partendo da 0) pesa $b^i$. Da decimale a base $b$ si divide ripetutamente per $b$ e si leggono i resti **dal basso verso l'alto**. Tra binario ed esadecimale si lavora a gruppi di 4 bit.
+>    * **Complemento a due** su $n$ bit: per cambiare segno si **invertono tutti i bit e si somma 1**. Si rappresentano i numeri da $-2^{n-1}$ a $2^{n-1}-1$.
+>    * **Algebra di Boole:** quasi sempre bastano $X + X' = 1$, $X \cdot X' = 0$, $X + X'Y = X + Y$ e le leggi di De Morgan. In caso di dubbio si controlla con la **tabella di verità**.
+>    * **Karnaugh:** intestazioni in **codice Gray** ($00, 01, 11, 10$); gruppi rettangolari di $1, 2, 4, 8$ celle, i più grandi possibili; la mappa è "avvolta" su se stessa. Di ogni gruppo si tengono le variabili che **non cambiano**.
+>    * **Flip-flop:** l'uscita cambia **solo sul fronte attivo del clock** e il nuovo valore dipende dagli ingressi **un istante prima** del fronte. Si usa l'equazione caratteristica.
+
+In tutti gli esercizi i flip-flop sono sensibili al fronte di salita del clock e le porte logiche sono ideali (ritardi trascurabili), salvo diversa indicazione.
+
+## Esercizi sui sistemi di numerazione
+
+### Esercizio 7.1
+
+**Richiesta**: (a) convertire $10110101_2$ in decimale; (b) convertire $203_{10}$ in binario; (c) determinare quanti bit servono per rappresentare tutti i numeri interi da 0 a 1000.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Da binario a decimale
+
+Ogni bit vale il suo peso (una potenza di 2) se è 1, zero se è 0:
+
+| bit | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| peso | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+Si sommano i pesi dei bit a 1:
+
+$$
+128 + 32 + 16 + 4 + 1 = 181
+$$
+
+$$
+\boxed{10110101_2 = 181_{10}}
+$$
+
+#### b) Da decimale a binario
+
+Si divide ripetutamente per 2, annotando i resti:
+
+```
+203 : 2 = 101   resto 1
+101 : 2 =  50   resto 1
+ 50 : 2 =  25   resto 0
+ 25 : 2 =  12   resto 1
+ 12 : 2 =   6   resto 0
+  6 : 2 =   3   resto 0
+  3 : 2 =   1   resto 1
+  1 : 2 =   0   resto 1
+```
+
+Leggendo i resti **dal basso verso l'alto** si ottiene il numero:
+
+$$
+\boxed{203_{10} = 11001011_2}
+$$
+
+Verifica: $128 + 64 + 8 + 2 + 1 = 203$ ✓.
+
+#### c) Numero di bit
+
+Con $n$ bit si rappresentano i numeri da $0$ a $2^n - 1$. Serve quindi $2^n - 1 \ge 1000$:
+
+$$
+\begin{aligned}
+2^9 - 1 &= 511 < 1000 \\
+2^{10} - 1 &= 1023 \ge 1000
+\end{aligned}
+$$
+
+$$
+\boxed{n = 10 \text{ bit}}
+$$
+</div>
+</details>
+
+### Esercizio 7.2
+
+**Richiesta**: (a) convertire $1011101101_2$ in esadecimale; (b) convertire $3A7_{16}$ in binario e in decimale; (c) convertire $1000_{10}$ in esadecimale.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Da binario a esadecimale
+
+Si raggruppano i bit a 4 a 4 **partendo da destra**, completando a sinistra con zeri:
+
+$$
+\underbrace{0010}_{2} \; \underbrace{1110}_{E} \; \underbrace{1101}_{D}
+$$
+
+(infatti $1110_2 = 14 = E$ e $1101_2 = 13 = D$).
+
+$$
+\boxed{1011101101_2 = 2ED_{16}}
+$$
+
+#### b) Da esadecimale a binario e decimale
+
+Ogni cifra esadecimale diventa un gruppo di 4 bit: $3 \to 0011$, $A \to 1010$, $7 \to 0111$.
+
+$$
+\boxed{3A7_{16} = 1110100111_2}
+$$
+
+(gli zeri a sinistra si possono omettere). In decimale, con i pesi $16^2$, $16^1$, $16^0$:
+
+$$
+\begin{aligned}
+3A7_{16} &= 3 \cdot 16^2 + 10 \cdot 16 + 7 \\
+&= 768 + 160 + 7
+\end{aligned}
+$$
+
+$$
+\boxed{3A7_{16} = 935_{10}}
+$$
+
+#### c) Da decimale a esadecimale
+
+Si divide ripetutamente per 16:
+
+```
+1000 : 16 = 62   resto  8
+  62 : 16 =  3   resto 14  (E)
+   3 : 16 =  0   resto  3
+```
+
+Leggendo i resti dal basso verso l'alto:
+
+$$
+\boxed{1000_{10} = 3E8_{16}}
+$$
+
+Verifica: $3 \cdot 256 + 14 \cdot 16 + 8 = 768 + 224 + 8 = 1000$ ✓.
+</div>
+</details>
+
+### Esercizio 7.3
+
+**Dati**:
+
+- $A = 10110110_2$
+- $B = 01101101_2$
+
+(numeri senza segno su 8 bit)
+
+**Richiesta**: (a) calcolare $A + B$ in binario, scrivendo i riporti; (b) verificare il risultato in decimale; (c) dire cosa contiene un registro a 8 bit dopo la somma e quanti bit servirebbero per non perdere informazione.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Somma in colonna
+
+Si procede da destra verso sinistra, con le regole $0+0=0$, $0+1=1$, $1+1=10$ (si scrive 0 e si riporta 1), $1+1+1=11$ (si scrive 1 e si riporta 1):
+
+```
+riporti   1 1 1 1 1 1 0 0 0
+A           1 0 1 1 0 1 1 0
+B           0 1 1 0 1 1 0 1
+          -------------------
+somma     1 0 0 1 0 0 0 1 1
+```
+
+#### b) Verifica in decimale
+
+$$
+\begin{aligned}
+A &= 128 + 32 + 16 + 4 + 2 = 182 \\
+B &= 64 + 32 + 8 + 4 + 1 = 109 \\
+A + B &= 182 + 109 = 291
+\end{aligned}
+$$
+
+$$
+291 = 256 + 32 + 2 + 1 = 100100011_2 \quad ✓
+$$
+
+#### c) Overflow
+
+Il risultato ha **9 bit**, ma un registro a 8 bit conserva solo i bit più a destra:
+
+$$
+\boxed{00100011_2 = 35_{10}}
+$$
+
+Il bit perso (il riporto in uscita, uguale a 1) vale $2^8 = 256$ e infatti $291 - 256 = 35$. Il risultato è sbagliato: si è verificato un **overflow**. In generale, sommando due numeri a $n$ bit servono $n + 1$ bit, quindi qui servono **9 bit**.
+</div>
+</details>
+
+### Esercizio 7.4
+
+**Richiesta**: lavorando in complemento a due su 8 bit, (a) rappresentare $-45$; (b) dire quale numero decimale rappresenta $11010110$; (c) calcolare $23 + (-45)$ sommando le due rappresentazioni.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Con 8 bit in complemento a due si rappresentano i numeri da $-128$ a $+127$; il bit più a sinistra è 1 per i numeri negativi.
+
+#### a) Rappresentazione di $-45$
+
+Si scrive $+45$ in binario, si invertono tutti i bit e si somma 1:
+
+$$
+\begin{aligned}
+45 &= 00101101 \\
+\text{inversione} \quad &\to 11010010 \\
+\text{somma di 1} \quad &\to 11010011
+\end{aligned}
+$$
+
+$$
+\boxed{-45 = 11010011}
+$$
+
+#### b) Interpretazione di $11010110$
+
+Il bit più a sinistra è 1: il numero è negativo. Per trovarne il valore assoluto si ripete la stessa operazione (inversione e somma di 1):
+
+$$
+\begin{aligned}
+11010110 &\to 00101001 \quad \text{(inversione)} \\
+&\to 00101010 \quad \text{(somma di 1)} \\
+&= 32 + 8 + 2 = 42
+\end{aligned}
+$$
+
+$$
+\boxed{11010110 = -42}
+$$
+
+Verifica con i pesi (il primo bit pesa $-128$): $-128 + 64 + 16 + 4 + 2 = -42$ ✓.
+
+#### c) Somma $23 + (-45)$
+
+Si ha $23 = 00010111$. Si sommano le due rappresentazioni come numeri binari qualsiasi:
+
+```
+    0 0 0 1 0 1 1 1    (+23)
+  + 1 1 0 1 0 0 1 1    (-45)
+  -----------------
+    1 1 1 0 1 0 1 0
+```
+
+Non c'è riporto oltre l'ottavo bit (e se ci fosse andrebbe scartato). Il bit più a sinistra è 1, quindi il risultato è negativo; il suo valore assoluto è:
+
+$$
+\begin{aligned}
+11101010 &\to 00010101 \quad \text{(inversione)} \\
+&\to 00010110 \quad \text{(somma di 1)} \\
+&= 16 + 4 + 2 = 22
+\end{aligned}
+$$
+
+$$
+\boxed{23 + (-45) = 11101010 = -22}
+$$
+
+Il risultato è corretto ($23 - 45 = -22$) ed è nell'intervallo rappresentabile, quindi non c'è overflow.
+</div>
+</details>
+
+## Esercizi sull'algebra di Boole e le porte logiche
+
+### Esercizio 7.5
+
+<FiguraLato src="/images/circuiti/dig-es5.svg" alt="Circuito logico dell'esercizio 7.5" larghezza='30rem' posizione='testo'>
+    Esercizio 7.5.
+</FiguraLato>
+
+**Richiesta**: (a) scrivere l'espressione di $F$ in funzione di $A$, $B$, $C$; (b) costruire la tabella di verità; (c) semplificare $F$ e realizzarla con sole tre porte.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Espressione di $F$
+
+Si scrive l'uscita di ogni porta, partendo dagli ingressi:
+
+- la NOR dà $(A + B)'$;
+- il NOT dà $B'$ e la AND successiva dà $B' \cdot C$;
+- la OR finale somma i due termini.
+
+$$
+\boxed{F = (A + B)' + B'C}
+$$
+
+#### b) Tabella di verità
+
+| $A$ | $B$ | $C$ | $(A+B)'$ | $B'$ | $B'C$ | $F$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 1 | 1 | 0 | **1** |
+| 0 | 0 | 1 | 1 | 1 | 1 | **1** |
+| 0 | 1 | 0 | 0 | 0 | 0 | **0** |
+| 0 | 1 | 1 | 0 | 0 | 0 | **0** |
+| 1 | 0 | 0 | 0 | 1 | 0 | **0** |
+| 1 | 0 | 1 | 0 | 1 | 1 | **1** |
+| 1 | 1 | 0 | 0 | 0 | 0 | **0** |
+| 1 | 1 | 1 | 0 | 0 | 0 | **0** |
+
+Quindi $F = \sum m(0, 1, 5)$.
+
+#### c) Semplificazione
+
+Con De Morgan $(A+B)' = A'B'$, poi si raccoglie $B'$:
+
+$$
+F = A'B' + B'C = B'\,(A' + C)
+$$
+
+Il circuito originale usa quattro porte (NOR, NOT, AND, OR). Per ridurle si applica ancora De Morgan: $A' + C = (A\,C')'$, quindi
+
+$$
+F = B' \cdot (A C')' = \bigl( B + A C' \bigr)'
+$$
+
+dove l'ultimo passaggio è De Morgan applicato alla NOR: $(B + X)' = B' X'$ con $X = AC'$. Servono solo un NOT (per $C'$), una AND e una NOR:
+
+<Figura src="/images/circuiti/dig-es5-sol.svg" alt="Realizzazione dell'esercizio 7.5 con tre porte" larghezza='30rem'>
+    $F = (B + AC')'$ con tre porte.
+</Figura>
+
+$$
+\boxed{F = B'\,(A' + C) = \bigl( B + AC' \bigr)'}
+$$
+</div>
+</details>
+
+### Esercizio 7.6
+
+**Richiesta**: semplificare con l'algebra di Boole le espressioni
+
+- (a) $F_1 = AB + AB' + A'B$
+- (b) $F_2 = (A + B)(A + B')(A' + C)$
+- (c) $F_3 = \bigl( (AB)' + C \bigr)'$
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) $F_1$
+
+Si raccoglie $A$ nei primi due termini, poi si usa $X + X'Y = X + Y$:
+
+$$
+\begin{aligned}
+F_1 &= A\,(B + B') + A'B \\[6pt]
+    &= A + A'B \\[6pt]
+    &= (A + A')(A + B) = A + B
+\end{aligned}
+$$
+
+$$
+\boxed{F_1 = A + B}
+$$
+
+#### b) $F_2$
+
+Con la proprietà distributiva $(A + B)(A + B') = A + BB' = A + 0 = A$, quindi:
+
+$$
+\begin{aligned}
+F_2 &= A\,(A' + C) \\[6pt]
+    &= AA' + AC = 0 + AC
+\end{aligned}
+$$
+
+$$
+\boxed{F_2 = AC}
+$$
+
+#### c) $F_3$
+
+Si applica De Morgan alla negazione esterna, $(X + C)' = X'C'$, con $X = (AB)'$; la doppia negazione si elimina:
+
+$$
+F_3 = \bigl( (AB)' \bigr)' \cdot C' = AB\,C'
+$$
+
+$$
+\boxed{F_3 = ABC'}
+$$
+
+Ogni risultato si può controllare con la tabella di verità: per esempio $F_3$ vale 1 solo per $ABC = 110$.
+</div>
+</details>
+
+### Esercizio 7.7
+
+**Richiesta**: (a) realizzare $F = AB + CD$ usando solo porte NAND a due ingressi; (b) confrontare il numero di porte con quello che servirebbe realizzando separatamente ogni AND e ogni OR con porte NAND.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Realizzazione con soli NAND
+
+Si nega due volte l'espressione (una doppia negazione non cambia nulla) e si applica De Morgan alla negazione interna:
+
+$$
+\begin{aligned}
+F &= \bigl( (AB + CD)' \bigr)' \\[6pt]
+  &= \bigl( (AB)'\,(CD)' \bigr)'
+\end{aligned}
+$$
+
+Il risultato è una NAND i cui due ingressi sono $(AB)'$ e $(CD)'$, cioè le uscite di altre due NAND:
+
+<Figura src="/images/circuiti/dig-es7.svg" alt="Realizzazione dell'esercizio 7.7 con tre NAND" larghezza='24rem'>
+    Realizzazione di $F = AB + CD$ con tre NAND.
+</Figura>
+
+$$
+\boxed{F = \bigl( (AB)'\,(CD)' \bigr)' = AB + CD}
+$$
+
+#### b) Confronto
+
+Con le sole NAND:
+
+- un NOT è una NAND con gli ingressi uniti: $A' = (A \cdot A)'$, quindi 1 porta;
+- una AND è una NAND seguita da un NOT: $AB = \bigl( (AB)' \bigr)'$, quindi 2 porte;
+- una OR si ottiene con De Morgan, $A + B = (A'B')'$: serve un NOT per ogni ingresso e una NAND, quindi 3 porte.
+
+Realizzando $AB + CD$ come due AND e una OR servirebbero $2 + 2 + 3 = 7$ porte NAND. La forma trovata ne usa soltanto **3**: nella forma NAND-NAND le negazioni intermedie si compensano a vicenda.
+</div>
+</details>
+
+### Esercizio 7.8
+
+**Richiesta**: un circuito di voto a maggioranza ha tre ingressi $A$, $B$, $C$ e un'uscita $F$ che vale 1 quando **almeno due** ingressi valgono 1. (a) Scrivere la tabella di verità; (b) scrivere $F$ come somma di mintermini; (c) semplificarla; (d) disegnare il circuito.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Tabella di verità
+
+| $A$ | $B$ | $C$ | $F$ |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | **1** |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | **1** |
+| 1 | 1 | 0 | **1** |
+| 1 | 1 | 1 | **1** |
+
+#### b) Forma canonica
+
+La funzione vale 1 nelle righe $3, 5, 6, 7$, quindi $F = \sum m(3, 5, 6, 7)$:
+
+$$
+F = A'BC + AB'C + ABC' + ABC
+$$
+
+#### c) Semplificazione
+
+##### Metodo 1: algebra
+
+Il termine $ABC$ si può ripetere due volte in più ($X = X + X + X$). Si accoppia poi ciascuna copia con uno degli altri tre mintermini e si raccoglie:
+
+$$
+\begin{aligned}
+F &= A'BC + AB'C + ABC' + ABC \\
+  &\quad + ABC + ABC \\[6pt]
+  &= BC\,(A' + A) + AC\,(B' + B) \\
+  &\quad + AB\,(C' + C) \\[6pt]
+  &= BC + AC + AB
+\end{aligned}
+$$
+
+##### Metodo 2: mappa di Karnaugh
+
+| $\downarrow$A \ BC$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 1 | 1 |
+
+Tre gruppi da 2 (tutti contengono $m_7$):
+
+- $m_3, m_7$ (colonna $BC = 11$): $BC$;
+- $m_5, m_7$ (riga $A = 1$, colonne $01$ e $11$): $AC$;
+- $m_6, m_7$ (riga $A = 1$, colonne $11$ e $10$): $AB$.
+
+Lo stesso risultato dell'algebra:
+
+$$
+\boxed{F = AB + AC + BC}
+$$
+
+#### d) Circuito
+
+Si usano tre AND a due ingressi e una OR a tre ingressi:
+
+<Figura src="/images/circuiti/dig-es8.svg" alt="Circuito di voto a maggioranza dell'esercizio 7.8" larghezza='24rem'>
+    $F = AB + AC + BC$.
+</Figura>
+</div>
+</details>
+
+## Esercizi sulle mappe di Karnaugh
+
+### Esercizio 7.9
+
+**Dati**: la funzione $F(A, B, C)$ ha la tabella di verità
+
+| $A$ | $B$ | $C$ | $F$ |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+**Richiesta**: ricavare l'espressione minima di $F$ con una mappa di Karnaugh.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+La funzione vale 1 nelle righe $0, 1, 4, 5, 6$, cioè $F = \sum m(0, 1, 4, 5, 6)$. Si riporta nella mappa (colonne in codice Gray):
+
+| $\downarrow$A \ BC$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 1 |
+
+Gruppi:
+
+- **Gruppo da 4**: $m_0, m_1, m_4, m_5$ (le due colonne di sinistra). Qui $A$ e $C$ cambiano, mentre $B = 0$ sempre: termine $B'$.
+- **Gruppo da 2**: $m_4, m_6$ (riga $A = 1$, colonne $00$ e $10$, adiacenti per l'avvolgimento della mappa). Qui $A = 1$ e $C = 0$ sempre, $B$ cambia: termine $AC'$.
+
+Il gruppo da 2 serve perché $m_6$ è l'unico $1$ non coperto dal gruppo da 4.
+
+$$
+\boxed{F = B' + AC'}
+$$
+
+Verifica su due righe: per $ABC = 110$ si ha $AC' = 1$, quindi $F = 1$ ✓; per $ABC = 111$ si ha $B' = 0$ e $AC' = 0$, quindi $F = 0$ ✓.
+</div>
+</details>
+
+### Esercizio 7.10
+
+**Richiesta**: semplificare $F(A, B, C, D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$ con una mappa di Karnaugh e riconoscere la porta logica che realizza la funzione.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+| $\downarrow$AB \ CD$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | 1 | 0 | 0 | 1 |
+| 01 | 0 | 1 | 1 | 0 |
+| 11 | 0 | 1 | 1 | 0 |
+| 10 | 1 | 0 | 0 | 1 |
+
+Gruppi:
+
+- **I quattro angoli** $m_0, m_2, m_8, m_{10}$: qui $B = 0$ e $D = 0$ sempre: termine $B'D'$.
+- **Il quadrato centrale** $m_5, m_7, m_{13}, m_{15}$: qui $B = 1$ e $D = 1$ sempre: termine $BD$.
+
+$$
+\boxed{F = B'D' + BD}
+$$
+
+La funzione non dipende da $A$ e da $C$: vale 1 quando $B$ e $D$ sono **uguali** (entrambi 0 o entrambi 1). È quindi la porta **XNOR** applicata a $B$ e $D$:
+
+$$
+F = (B \oplus D)'
+$$
+</div>
+</details>
+
+### Esercizio 7.11
+
+**Dati**: un circuito riceve una cifra decimale codificata in BCD su quattro bit $ABCD$ ($A$ è il bit più significativo). Le combinazioni da $1010$ a $1111$ non sono codici BCD validi e non si presentano mai.
+
+**Richiesta**: progettare la funzione $F$ che vale 1 quando la cifra è maggiore o uguale a 5. Scrivere $F$ in forma minima sfruttando le condizioni di indifferenza e confrontarla con quella che si otterrebbe ignorandole.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+La funzione vale 1 per le cifre $5, 6, 7, 8, 9$ e le combinazioni $10, \dots, 15$ sono indifferenti: $F = \sum m(5, 6, 7, 8, 9) + d(10, 11, 12, 13, 14, 15)$.
+
+| $\downarrow$AB \ CD$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 0 | 1 | 1 | 1 |
+| 11 | X | X | X | X |
+| 10 | 1 | 1 | X | X |
+
+#### Con le condizioni di indifferenza
+
+Le `X` si usano come $1$ quando permettono di fare gruppi più grandi:
+
+- **Gruppo da 8**: tutte le celle delle righe $11$ e $10$ ($m_8, \dots, m_{15}$). Qui $A = 1$ sempre: termine $A$.
+- **Gruppo da 4**: $m_5, m_7, m_{13}, m_{15}$ (colonne $01$ e $11$, righe $01$ e $11$). Qui $B = 1$ e $D = 1$: termine $BD$.
+- **Gruppo da 4**: $m_6, m_7, m_{14}, m_{15}$ (colonne $11$ e $10$, righe $01$ e $11$). Qui $B = 1$ e $C = 1$: termine $BC$.
+
+$$
+\boxed{F = A + BC + BD}
+$$
+
+Verifica: per le cifre $0, \dots, 4$ tutti e tre i termini valgono 0 (per esempio $0100$ dà $A = 0$, $BC = 0$, $BD = 0$) ✓.
+
+#### Senza le condizioni di indifferenza
+
+Se le `X` fossero considerate zeri, i gruppi possibili sarebbero soltanto $m_5, m_7$ ($A'BD$), $m_6, m_7$ ($A'BC$) e $m_8, m_9$ ($AB'C'$):
+
+$$
+F = A'BD + A'BC + AB'C'
+$$
+
+Questa espressione ha 9 letterali, contro i 5 di $A + BC + BD$: le condizioni di indifferenza hanno quasi dimezzato il circuito.
+</div>
+</details>
+
+### Esercizio 7.12
+
+**Richiesta**: data $F(A, B, C, D) = \sum m(4, 5, 7, 8, 9, 11, 12, 13, 15)$, (a) ricavare la forma minima come somma di prodotti; (b) ricavare la forma minima come prodotto di somme, raggruppando gli zeri; (c) dire quale delle due richiede meno porte.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+| $\downarrow$AB \ CD$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 1 | 1 | 1 | 0 |
+| 11 | 1 | 1 | 1 | 0 |
+| 10 | 1 | 1 | 1 | 0 |
+
+#### a) Somma di prodotti (gruppi di 1)
+
+Quattro gruppi da 4:
+
+- $m_4, m_5, m_{12}, m_{13}$ (righe $01$ e $11$, colonne $00$ e $01$): $B = 1$, $C = 0$ → $BC'$;
+- $m_8, m_9, m_{12}, m_{13}$ (righe $11$ e $10$, colonne $00$ e $01$): $A = 1$, $C = 0$ → $AC'$;
+- $m_5, m_7, m_{13}, m_{15}$ (righe $01$ e $11$, colonne $01$ e $11$): $B = 1$, $D = 1$ → $BD$;
+- $m_9, m_{11}, m_{13}, m_{15}$ (righe $11$ e $10$, colonne $01$ e $11$): $A = 1$, $D = 1$ → $AD$.
+
+Tutti e quattro sono necessari: per esempio $m_4$ è coperto solo da $BC'$, $m_8$ solo da $AC'$, $m_7$ solo da $BD$ e $m_{11}$ solo da $AD$.
+
+$$
+\boxed{F = BC' + AC' + BD + AD}
+$$
+
+#### b) Prodotto di somme (gruppi di 0)
+
+Gli zeri sono $m_0, m_1, m_2, m_3, m_6, m_{10}, m_{14}$ e bastano due gruppi:
+
+- **Gruppo da 4** $m_0, m_1, m_3, m_2$ (tutta la riga $00$): $A = 0$ e $B = 0$ → $A'B'$;
+- **Gruppo da 4** $m_2, m_6, m_{14}, m_{10}$ (tutta la colonna $10$): $C = 1$ e $D = 0$ → $CD'$.
+
+Si ottiene l'espressione di $F'$, che si nega con De Morgan:
+
+$$
+\begin{aligned}
+F' &= A'B' + CD' \\[6pt]
+F &= (A'B')'\,(CD')' = (A + B)(C' + D)
+\end{aligned}
+$$
+
+$$
+\boxed{F = (A + B)(C' + D)}
+$$
+
+Verifica: sviluppando il prodotto (proprietà distributiva) si ritrova la somma di prodotti del punto (a) ✓:
+
+$$
+\begin{aligned}
+(A + B)(C' + D) &= AC' + AD \\
+&\quad + BC' + BD
+\end{aligned}
+$$
+
+#### c) Confronto
+
+- Somma di prodotti: un NOT ($C'$), quattro AND e una OR a quattro ingressi, in totale 6 porte.
+- Prodotto di somme: un NOT ($C'$), due OR e una AND, in totale **4 porte**.
+
+Conviene la forma prodotto di somme, perché gli zeri sono meno numerosi e più "compatti" degli uni. Le due forme sono la stessa funzione: la seconda si ottiene dalla prima raccogliendo i termini.
+</div>
+</details>
+
+## Esercizi su flip-flop e contatori
+
+### Esercizio 7.13
+
+**Dati**: un flip-flop JK, inizialmente con $Q = 0$, riceve ai fronti di salita del clock, numerati da 1 a 8, i seguenti valori di $J$ e $K$:
+
+| fronte | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $J$ | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 1 |
+| $K$ | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 |
+
+**Richiesta**: determinare il valore di $Q$ dopo ciascun fronte.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Ad ogni fronte di salita si guardano $J$, $K$ e il valore attuale di $Q$:
+
+- $J = 0$, $K = 0$: **memoria**, $Q$ resta com'è;
+- $J = 0$, $K = 1$: **reset**, $Q$ diventa 0;
+- $J = 1$, $K = 0$: **set**, $Q$ diventa 1;
+- $J = 1$, $K = 1$: **commutazione**, $Q$ cambia valore.
+
+| fronte | $J$ | $K$ | $Q$ prima | operazione | $Q$ dopo |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 0 | 0 | set | **1** |
+| 2 | 0 | 0 | 1 | memoria | **1** |
+| 3 | 1 | 1 | 1 | commutazione | **0** |
+| 4 | 0 | 1 | 0 | reset | **0** |
+| 5 | 1 | 1 | 0 | commutazione | **1** |
+| 6 | 1 | 1 | 1 | commutazione | **0** |
+| 7 | 0 | 0 | 0 | memoria | **0** |
+| 8 | 1 | 0 | 0 | set | **1** |
+
+Si può controllare una riga con l'equazione caratteristica $Q(t+1) = J\,Q' + K'\,Q$. Al fronte 3, con $J = K = 1$ e $Q = 1$:
+
+$$
+Q(t+1) = 1 \cdot 0 + 0 \cdot 1 = 0 \quad ✓
+$$
+
+La sequenza di $Q$ dopo gli otto fronti è:
+
+$$
+\boxed{Q = 1,\ 1,\ 0,\ 0,\ 1,\ 0,\ 0,\ 1}
+$$
+</div>
+</details>
+
+### Esercizio 7.14
+
+<FiguraLato src="/images/circuiti/dig-es14.svg" alt="Segnali CLK e D dell'esercizio 7.14" larghezza='22rem' posizione='testo'>
+    Esercizio 7.14. Fronti di salita numerati da 1 a 6.
+</FiguraLato>
+
+**Dati**: un flip-flop D, sensibile al fronte di salita del clock e inizialmente con $Q = 0$, riceve i segnali $\mathrm{CLK}$ e $D$ in figura.
+
+**Richiesta**: (a) disegnare l'andamento di $Q$; (b) contare quante volte $Q$ commuta; (c) dire che effetto ha il breve impulso su $D$ tra i fronti 2 e 3.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Andamento di $Q$
+
+Un flip-flop D ha equazione caratteristica $Q(t+1) = D$: a ogni fronte di salita, $Q$ copia il valore che $D$ aveva **un istante prima** del fronte. In tutto il resto del tempo $Q$ resta fermo, qualunque cosa faccia $D$.
+
+| fronte | $D$ prima del fronte | $Q$ dopo |
+| --- | --- | --- |
+| 1 | 1 | 1 |
+| 2 | 0 | 0 |
+| 3 | 0 | 0 |
+| 4 | 1 | 1 |
+| 5 | 1 | 1 |
+| 6 | 0 | 0 |
+
+<Figura src="/images/circuiti/dig-es14-sol.svg" alt="Andamento di Q nell'esercizio 7.14" larghezza='24rem'>
+    Andamento di $Q$.
+</Figura>
+
+#### b) Numero di commutazioni
+
+$Q$ cambia valore ai fronti 1 (da 0 a 1), 2 (da 1 a 0), 4 (da 0 a 1) e 6 (da 1 a 0):
+
+$$
+\boxed{4 \text{ commutazioni}}
+$$
+
+#### c) L'impulso breve su $D$
+
+Tra i fronti 2 e 3 il segnale $D$ ha un breve impulso a 1, ma si trova tutto **tra due fronti** (con il clock a 0) e al fronte 3 $D$ è già tornato a 0. Il flip-flop non lo vede: $Q$ non cambia. Lo stesso vale per la discesa di $D$ dopo il fronte 5: $Q$ resta a 1 fino al fronte 6, quando legge $D = 0$.
+
+Questa è la differenza con un semplice latch, che segue $D$ per tutto il tempo in cui è abilitato: il flip-flop campiona $D$ **solo** nell'istante del fronte attivo.
+</div>
+</details>
+
+### Esercizio 7.15
+
+**Dati**: una catena di $n$ flip-flop T (con $T = 1$) collegati in cascata, in cui ogni flip-flop riceve il clock dall'uscita del precedente, divide la frequenza del clock per due a ogni stadio, quindi l'uscita dell'ultimo ha frequenza $f_{clk} / 2^n$.
+
+**Richiesta**: (a) quanti flip-flop servono per ottenere 1 Hz da un quarzo a $32768\,\text{Hz}$? (b) Con un clock da $10\,\text{MHz}$, quale uscita della catena ha la frequenza più vicina a $1\,\text{kHz}$? (c) Perché non si ottiene esattamente $1\,\text{kHz}$ e come si può risolvere?
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Orologio al quarzo
+
+Si cerca $n$ tale che:
+
+$$
+\frac{32768}{2^n} = 1 \quad\Longrightarrow\quad 2^n = 32768 = 2^{15}
+$$
+
+$$
+\boxed{n = 15 \text{ flip-flop}}
+$$
+
+#### b) Uscita più vicina a $1\,\text{kHz}$
+
+Si calcolano le frequenze delle uscite vicine a $1\,\text{kHz}$:
+
+| uscita $n$ | $f_n = 10\,\text{MHz} / 2^n$ |
+| --- | --- |
+| 11 | $4882{,}8\,\text{Hz}$ |
+| 12 | $2441{,}4\,\text{Hz}$ |
+| 13 | $1220{,}7\,\text{Hz}$ |
+| 14 | $610{,}4\,\text{Hz}$ |
+
+La più vicina a $1000\,\text{Hz}$ è la $n = 13$ (scarto di circa $221\,\text{Hz}$, contro i $390\,\text{Hz}$ della $n = 14$):
+
+$$
+\boxed{n = 13, \quad f_{13} \simeq 1{,}22\,\text{kHz}}
+$$
+
+#### c) Perché non è esatta
+
+Il rapporto di divisione richiesto è
+
+$$
+\frac{10\,\text{MHz}}{1\,\text{kHz}} = 10000
+$$
+
+che **non è una potenza di 2** ($2^{13} = 8192 < 10000 < 2^{14} = 16384$), mentre la catena divide solo per potenze di 2. Serve un contatore con modulo diverso da $2^n$: per esempio quattro contatori BCD (ognuno divide per 10) in cascata, che dividono per $10^4 = 10000$ e danno esattamente $1\,\text{kHz}$.
+</div>
+</details>
+
+### Esercizio 7.16
+
+<Figura src="/images/circuiti/dig-es16.svg" alt="Contatore asincrono a 4 bit dell'esercizio 7.16" larghezza='36rem'>
+    Esercizio 7.16.
+</Figura>
+
+**Dati**: il circuito in figura è un contatore asincrono a 4 bit con flip-flop T ($T = 1$): il clock di ogni flip-flop è l'uscita $Q'$ del precedente.
+
+- $f_{clk} = 16\,\text{kHz}$
+- ritardo di propagazione di ogni flip-flop: $t_p = 20\,\text{ns}$
+
+**Richiesta**: (a) calcolare la frequenza di $Q_0$, $Q_1$, $Q_2$, $Q_3$; (b) determinare lo stato del contatore dopo 37 impulsi di clock, partendo da $0000$; (c) calcolare la massima frequenza di clock per cui la lettura del contatore è corretta; (d) spiegare come ottenere un contatore modulo 12.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Frequenze delle uscite
+
+Ogni flip-flop T con $T = 1$ commuta a ogni fronte di salita del proprio clock, quindi divide la frequenza per 2:
+
+$$
+\begin{aligned}
+f_{Q_0} &= \frac{16\,\text{kHz}}{2} = 8\,\text{kHz} \\[8pt]
+f_{Q_1} &= \frac{16\,\text{kHz}}{4} = 4\,\text{kHz} \\[8pt]
+f_{Q_2} &= \frac{16\,\text{kHz}}{8} = 2\,\text{kHz} \\[8pt]
+f_{Q_3} &= \frac{16\,\text{kHz}}{16} = 1\,\text{kHz}
+\end{aligned}
+$$
+
+#### b) Stato dopo 37 impulsi
+
+Il contatore a 4 bit conta modulo 16 e ricomincia da $0000$ dopo 16 impulsi:
+
+$$
+37 = 2 \cdot 16 + 5 \quad\Longrightarrow\quad 37 \bmod 16 = 5
+$$
+
+$$
+\boxed{Q_3 Q_2 Q_1 Q_0 = 0101}
+$$
+
+#### c) Frequenza massima
+
+Nel contatore asincrono i flip-flop non commutano insieme: ognuno aspetta il precedente. Nel caso peggiore, la transizione $0111 \to 1000$, cambiano tutte e quattro le uscite una dopo l'altra:
+
+- $Q_0$ commuta dopo $20\,\text{ns}$;
+- $Q_1$ dopo $40\,\text{ns}$;
+- $Q_2$ dopo $60\,\text{ns}$;
+- $Q_3$ dopo $80\,\text{ns}$.
+
+Il conteggio è corretto solo dopo $4\,t_p = 80\,\text{ns}$, e il periodo del clock non può essere più breve:
+
+$$
+f_{max} = \frac{1}{4\,t_p} = \frac{1}{80\,\text{ns}}
+$$
+
+$$
+\boxed{f_{max} = 12{,}5\,\text{MHz}}
+$$
+
+Più bit ha il contatore, più si allunga il ritardo e più si abbassa la frequenza massima: per questo ad alta velocità si usano i contatori sincroni.
+
+#### d) Contatore modulo 12
+
+Si vuole contare $0, 1, \dots, 11$ e tornare a 0 al posto del 12. Il numero $12 = 1100_2$ è il primo stato in cui $Q_3 = 1$ e $Q_2 = 1$ **contemporaneamente** (gli stati da $8$ a $11$ sono $10xx$, con $Q_2 = 0$). Si collega allora una porta AND con ingressi $Q_3$ e $Q_2$ agli ingressi di azzeramento asincrono (CLEAR) di tutti i flip-flop: quando il contatore raggiunge $1100$ viene subito riportato a $0000$.
+
+Gli stati sono così 12 (da $0000$ a $1011$). Lo stato $1100$ dura solo il tempo di propagazione della AND e dell'azzeramento: è un breve impulso indesiderato (*glitch*) che di solito si tollera. È lo stesso metodo del contatore BCD della lezione, dove si azzera quando compare $1010 = 10$.
+</div>
+</details>
+
+### Esercizio 7.17
+
+<Figura src="/images/circuiti/dig-es17.svg" alt="Contatore sincrono con due flip-flop JK dell'esercizio 7.17" larghezza='30rem'>
+    Esercizio 7.17.
+</Figura>
+
+**Dati**: nel contatore sincrono in figura i due flip-flop JK ricevono lo stesso clock e hanno
+
+$$
+\begin{aligned}
+J_0 &= Q_1' & \qquad K_0 &= 1 \\
+J_1 &= Q_0 & \qquad K_1 &= 1
+\end{aligned}
+$$
+
+**Richiesta**: (a) ricavare la tabella di stato; (b) dire qual è il modulo del contatore e disegnare la sequenza degli stati; (c) cosa succede se all'accensione il contatore si trova nello stato $Q_1 Q_0 = 11$?
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### a) Tabella di stato
+
+L'equazione caratteristica del JK è $Q(t+1) = J\,Q' + K'\,Q$. Con $K = 1$ si ha $K' = 0$ e resta soltanto $Q(t+1) = J\,Q'$. Quindi:
+
+$$
+\begin{aligned}
+Q_0(t+1) &= J_0\,Q_0' = Q_1'\,Q_0' \\[6pt]
+Q_1(t+1) &= J_1\,Q_1' = Q_0\,Q_1'
+\end{aligned}
+$$
+
+Si calcolano i nuovi valori per ogni stato:
+
+| $Q_1$ | $Q_0$ | $Q_1(t+1) = Q_0 Q_1'$ | $Q_0(t+1) = Q_1' Q_0'$ | stato successivo |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 1 | 01 |
+| 0 | 1 | 1 | 0 | 10 |
+| 1 | 0 | 0 | 0 | 00 |
+| 1 | 1 | 0 | 0 | 00 |
+
+#### b) Modulo e sequenza
+
+A partire da $00$ la sequenza è
+
+```
+00 → 01 → 10 → 00 → ...
+```
+
+e lo stato $11$ non viene mai raggiunto: è un contatore **modulo 3**.
+
+$$
+\boxed{\text{contatore modulo 3: } 00 \to 01 \to 10 \to 00}
+$$
+
+#### c) Stato $11$ all'accensione
+
+Dalla tabella, da $11$ si passa a $00$ al primo fronte di clock. Il contatore rientra da solo nella sequenza normale: è **autocorrettivo**.
+</div>
+</details>
+
+### Esercizio 7.18
+
+**Richiesta**: progettare con flip-flop D un contatore sincrono modulo 5 che conti $0 \to 1 \to 2 \to 3 \to 4 \to 0$ in binario naturale su tre bit $Q_2 Q_1 Q_0$. Gli stati $5, 6, 7$ non devono mai presentarsi (condizioni di indifferenza). Disegnare il circuito e verificare che sia autocorrettivo.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Tabella di stato
+
+Per tre bit servono tre flip-flop. Un flip-flop D ha $Q(t+1) = D$: l'ingresso $D$ di ogni flip-flop deve valere **il bit corrispondente dello stato successivo**.
+
+| stato | $Q_2 Q_1 Q_0$ | successivo | $D_2 D_1 D_0$ |
+| --- | --- | --- | --- |
+| 0 | 000 | 001 | 001 |
+| 1 | 001 | 010 | 010 |
+| 2 | 010 | 011 | 011 |
+| 3 | 011 | 100 | 100 |
+| 4 | 100 | 000 | 000 |
+| 5, 6, 7 | 101, 110, 111 | X | XXX |
+
+#### Equazioni degli ingressi
+
+Una mappa di Karnaugh per ogni ingresso (righe: $Q_2$, colonne: $Q_1 Q_0$ in codice Gray):
+
+$D_2$:
+
+| $\downarrow$Q2 \ Q1Q0$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 1 | 0 |
+| 1 | 0 | X | X | X |
+
+Gruppo da 2: $m_3, m_7$ ($Q_1 = 1$, $Q_0 = 1$).
+
+$$
+D_2 = Q_1 Q_0
+$$
+
+$D_1$:
+
+| $\downarrow$Q2 \ Q1Q0$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 0 | 1 |
+| 1 | 0 | X | X | X |
+
+Due gruppi da 2: $m_1, m_5$ ($Q_1' Q_0$) e $m_2, m_6$ ($Q_1 Q_0'$).
+
+$$
+D_1 = Q_1' Q_0 + Q_1 Q_0' = Q_1 \oplus Q_0
+$$
+
+$D_0$:
+
+| $\downarrow$Q2 \ Q1Q0$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 0 | 0 | 1 |
+| 1 | 0 | X | X | X |
+
+Gruppo da 2: $m_0, m_2$ ($Q_2 = 0$, $Q_0 = 0$).
+
+$$
+D_0 = Q_2' Q_0' = (Q_2 + Q_0)'
+$$
+
+$$
+\boxed{
+\begin{aligned}
+D_2 &= Q_1 Q_0 \\
+D_1 &= Q_1 \oplus Q_0 \\
+D_0 &= (Q_2 + Q_0)'
+\end{aligned}
+}
+$$
+
+#### Circuito
+
+Servono tre flip-flop D, una AND, una XOR e una NOR. Nella figura i fili con lo stesso nome sono collegati tra loro e tutti i flip-flop ricevono lo stesso clock:
+
+<Figura src="/images/circuiti/dig-es18.svg" alt="Contatore modulo 5 con flip-flop D dell'esercizio 7.18" larghezza='24rem'>
+    Contatore modulo 5.
+</Figura>
+
+#### Autocorrezione
+
+Si calcola dove vanno a finire gli stati inutilizzati con le equazioni trovate:
+
+| stato | $Q_2 Q_1 Q_0$ | $D_2 = Q_1 Q_0$ | $D_1 = Q_1 \oplus Q_0$ | $D_0 = (Q_2 + Q_0)'$ | successivo |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 101 | 0 | 1 | 0 | 010 = 2 |
+| 6 | 110 | 0 | 1 | 0 | 010 = 2 |
+| 7 | 111 | 1 | 0 | 0 | 100 = 4 |
+
+Da ciascuno stato inutilizzato si rientra nella sequenza normale al primo fronte di clock ($5 \to 2$, $6 \to 2$, $7 \to 4$): il contatore è autocorrettivo, e un disturbo che lo porti in uno stato proibito non lo blocca.
+</div>
+</details>
