@@ -3,12 +3,14 @@
 // Uso in MDX: import SimulatoreRC from '../../../../components/SimulatoreRC.astro';
 // <SimulatoreRC />
 import 'katex/dist/katex.min.css';
+import { traduttore } from '../i18n';
+const t = traduttore(Astro.url.pathname);
 ---
 
 <div class="sim-rc-container" data-sim-rc>
   <div class="sim-rc-header">
-    <h3>Simulatore Transitorio Circuito RC</h3>
-    <p>Osserva il flusso di carica e l'andamento temporale di tensione v<sub>C</sub>(t) e corrente i(t).</p>
+    <h3>{t('Simulatore Transitorio Circuito RC', 'RC circuit transient simulator')}</h3>
+    <p>{t('Osserva il flusso di carica e l’andamento temporale di tensione', 'Watch the flow of charge and how, over time, the voltage')} v<sub>C</sub>(t) {t('e corrente', 'and the current')} i(t){t('.', ' evolve.')}</p>
   </div>
 
   <div class="sim-rc-grid">
@@ -26,57 +28,57 @@ import 'katex/dist/katex.min.css';
         width="700"
         height="420"
         role="img"
-        aria-label="Schema del circuito RC e grafico di tensione e corrente nel tempo"
+        aria-label={t('Schema del circuito RC e grafico di tensione e corrente nel tempo', 'RC circuit diagram and plot of voltage and current over time')}
       ></canvas>
 
-      <div class="sim-rc-formulas" aria-label="Formule del transitorio">
+      <div class="sim-rc-formulas" aria-label={t('Formule del transitorio', 'Transient formulas')}>
         <span class="formula formula-v" data-el="f-vc"></span>
         <span class="formula formula-i" data-el="f-i"></span>
         <span class="formula formula-tau" data-el="f-tau"></span>
       </div>
 
       <div class="sim-rc-status">
-        <span>Stato: <strong data-el="stato" class="fixed-val">In attesa</strong></span>
-        <span>Velocità sim.: <strong data-el="speed" class="fixed-val">&times;0.39</strong></span>
-        <span>Tempo: <strong data-el="tempo" class="fixed-val">0.00 s</strong></span>
+        <span>{t('Stato: ', 'Status: ')}<strong data-el="stato" class="fixed-val">{t('In attesa', 'Ready')}</strong></span>
+        <span>{t('Velocità sim.: ', 'Sim. speed: ')}<strong data-el="speed" class="fixed-val">&times;0.39</strong></span>
+        <span>{t('Tempo: ', 'Time: ')}<strong data-el="tempo" class="fixed-val">0.00 s</strong></span>
       </div>
     </div>
 
     <!-- Pannello di Controllo -->
     <div class="sim-rc-controls-card">
-      <h4>Parametri Circuito</h4>
+      <h4>{t('Parametri Circuito', 'Circuit parameters')}</h4>
 
-      <div class="control-group" role="group" aria-label="Modalità interruttore">
-        <span class="control-label">Modalità Interruttore</span>
+      <div class="control-group" role="group" aria-label={t('Modalità interruttore', 'Switch mode')}>
+        <span class="control-label">{t('Modalità Interruttore', 'Switch mode')}</span>
         <div class="btn-toggle-group">
-          <button data-el="btn-carica" class="btn-toggle active" type="button" aria-pressed="true">Carica</button>
-          <button data-el="btn-scarica" class="btn-toggle" type="button" aria-pressed="false">Scarica</button>
+          <button data-el="btn-carica" class="btn-toggle active" type="button" aria-pressed="true">{t('Carica', 'Charge')}</button>
+          <button data-el="btn-scarica" class="btn-toggle" type="button" aria-pressed="false">{t('Scarica', 'Discharge')}</button>
         </div>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Tensione Generatore V<sub>g</sub>: <span data-el="lbl-vg">5 V</span></span>
+          <span>{t('Tensione Generatore V', 'Source voltage V')}<sub>g</sub>: <span data-el="lbl-vg">5 V</span></span>
           <input type="range" data-el="range-vg" min="1" max="12" step="0.5" value="5" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Resistenza R: <span data-el="lbl-r">10 k&Omega;</span></span>
+          <span>{t('Resistenza R: ', 'Resistance R: ')}<span data-el="lbl-r">10 k&Omega;</span></span>
           <input type="range" data-el="range-r" min="1" max="100" step="1" value="10" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Capacità C: <span data-el="lbl-c">47 &mu;F</span></span>
+          <span>{t('Capacità C: ', 'Capacitance C: ')}<span data-el="lbl-c">47 &mu;F</span></span>
           <input type="range" data-el="range-c" min="1" max="100" step="1" value="47" />
         </label>
       </div>
 
       <div class="actions">
-        <button data-el="btn-run" class="btn-primary" type="button">Avvia Transitorio</button>
+        <button data-el="btn-run" class="btn-primary" type="button">{t('Avvia Transitorio', 'Start transient')}</button>
         <button data-el="btn-reset" class="btn-secondary" type="button">Reset</button>
       </div>
     </div>
@@ -324,6 +326,9 @@ import 'katex/dist/katex.min.css';
 
 <script>
   import katex from 'katex';
+
+  const EN = document.documentElement.lang === 'en';
+  const tr = (it: string, en: string) => (EN ? en : it);
 
   type Modalita = 'carica' | 'scarica';
 
@@ -608,7 +613,7 @@ import 'katex/dist/katex.min.css';
       for (let k = 1; k <= 5; k++) ctx.fillText(`${k}τ`, gx + (gw / 5) * k, gy + gh + 14);
       ctx.fillStyle = '#666';
       ctx.font = `bold 11px ${FONT}`;
-      ctx.fillText('Tempo t (multipli di τ)', gx + gw / 2, gy + gh + 30);
+      ctx.fillText(tr('Tempo t (multipli di τ)', 'Time t (multiples of τ)'), gx + gw / 2, gy + gh + 30);
 
       ctx.fillStyle = RED;
       ctx.textAlign = 'right';
@@ -695,7 +700,7 @@ import 'katex/dist/katex.min.css';
       running = false;
       cancelAnimationFrame(animId);
       progress = 0;
-      txtStato.textContent = 'In attesa';
+      txtStato.textContent = tr('In attesa', 'Ready');
       draw();
     }
 
@@ -728,7 +733,7 @@ import 'katex/dist/katex.min.css';
 
       if (progress >= 1) {
         running = false;
-        txtStato.textContent = 'Transitorio completato';
+        txtStato.textContent = tr('Transitorio completato', 'Transient complete');
       }
       draw();
       if (running) animId = requestAnimationFrame(loop);
@@ -744,7 +749,7 @@ import 'katex/dist/katex.min.css';
     btnRun.addEventListener('click', () => {
       resetSim();
       running = true;
-      txtStato.textContent = modalita === 'carica' ? 'Carica in corso...' : 'Scarica in corso...';
+      txtStato.textContent = modalita === 'carica' ? tr('Carica in corso...', 'Charging...') : tr('Scarica in corso...', 'Discharging...');
       lastTs = performance.now();
       animId = requestAnimationFrame(loop);
     });
