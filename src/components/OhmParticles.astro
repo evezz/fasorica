@@ -1,21 +1,25 @@
+---
+import { traduttore } from '../i18n';
+const t = traduttore(Astro.url.pathname);
+---
 <div class="ohm-widget ohm-circuit">
-  <h3 class="ohm-widget-title">La legge di Ohm nel circuito</h3>
+  <h3 class="ohm-widget-title">{t('La legge di Ohm nel circuito', 'Ohm’s law in a circuit')}</h3>
   <p class="ohm-widget-description">
-    Modifica tensione e resistenza per osservare la variazione proporzionale della corrente e della velocità di carica.
+    {t('Modifica tensione e resistenza per osservare la variazione proporzionale della corrente e della velocità di carica.', 'Change voltage and resistance and watch the current, and the speed of the charges, change in proportion.')}
   </p>
 
   <!-- Display delle grandezze -->
   <div class="grandezze fasorica-hud">
     <div class="grandezza metric-v">
-      <h3>Tensione (<i>V</i>)</h3>
+      <h3>{t('Tensione', 'Voltage')} (<i>V</i>)</h3>
       <p><span class="particle-voltage">5.0</span> <small>V</small></p>
     </div>
     <div class="grandezza metric-r">
-      <h3>Resistenza (<i>R</i>)</h3>
+      <h3>{t('Resistenza', 'Resistance')} (<i>R</i>)</h3>
       <p><span class="particle-resistance">1.0</span> <small>kΩ</small></p>
     </div>
     <div class="grandezza metric-i">
-      <h3>Corrente (<i>I</i>)</h3>
+      <h3>{t('Corrente', 'Current')} (<i>I</i>)</h3>
       <p><span class="particle-current">5.00</span> <small>mA</small></p>
     </div>
   </div>
@@ -26,7 +30,7 @@
       class="circuit-svg"
       viewBox="0 0 800 320"
       role="img"
-      aria-label="Circuito elettrico interattivo con batteria, resistore e carica in movimento"
+      aria-label={t('Circuito elettrico interattivo con batteria, resistore e carica in movimento', 'Interactive circuit with a battery, a resistor and moving charges')}
     >
       <defs>
         <pattern id="fa-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -112,7 +116,7 @@
   <div class="ohm-controls-group">
     <div class="ohm-control">
       <label for="v-range">
-        <span>Tensione (<i>V</i>)</span>
+        <span>{t('Tensione', 'Voltage')} (<i>V</i>)</span>
         <strong><span class="particle-voltage">5.0</span> V</strong>
       </label>
       <input
@@ -128,7 +132,7 @@
 
     <div class="ohm-control">
       <label for="r-range">
-        <span>Resistenza (<i>R</i>)</span>
+        <span>{t('Resistenza', 'Resistance')} (<i>R</i>)</span>
         <strong><span class="particle-resistance">1.0</span> kΩ</strong>
       </label>
       <input
@@ -144,7 +148,7 @@
   </div>
 
   <p class="particle-note">
-    <strong>Nota:</strong> L'animazione rappresenta qualitativamente l'intensità di corrente <i>I</i> = <i>V</i> / <i>R</i>. La velocità del movimento delle cariche cresce proporzionalmente alla corrente calcolata.
+    <strong>{t('Nota:', 'Note:')}</strong> {t('L’animazione rappresenta qualitativamente l’intensità di corrente', 'The animation shows the current qualitatively:')} <i>I</i> = <i>V</i> / <i>R</i>. {t('La velocità del movimento delle cariche cresce proporzionalmente alla corrente calcolata.', 'The speed of the charges grows in proportion to the computed current.')}
   </p>
 </div>
 

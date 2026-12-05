@@ -1,0 +1,207 @@
+---
+title: Resistors in series and parallel
+description: How to compute the equivalent resistance of series and parallel connections.
+---
+
+When a circuit contains several resistors, it is often useful to simplify the network by replacing them with a single **equivalent resistance** ($R_{eq}$).
+The two basic ways of connecting components are the **series** connection and the **parallel** connection.
+
+## Resistors in series
+
+Two or more resistors are **in series** when they are connected one after the other along the same branch of the circuit.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>Properties of the series connection</h3>
+    <p>
+      - <strong>Current ($I$):</strong> it is the same for all the resistors.
+    </p>
+    <p>
+      - <strong>Voltage ($V$):</strong> the total voltage **is shared** among the resistors <br /> ($V = V_1 + V_2$).
+    </p>
+    <p>
+      Using [Ohm's law](/en/fondamenti/legge-di-ohm/) we can find $V_1$ and $V_2$:
+      - $V_1 = R_1 \cdot I$
+      - $V_2 = R_2 \cdot I$
+
+      From this we deduce that the larger resistance gets the higher voltage. If the resistances are equal, the total voltage **splits** equally between them ($V_1 = V_2 = \frac{V}{2}$).
+    </p>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 190px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/Rserie.png" 
+        alt="Resistors in series"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Resistors in series</strong><br /></p><p>The same current $I$ flows through $R_1$ and $R_2$. <br />The voltage $V$ is the sum of the drops across the two resistors. ([Why?](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl))</p>
+  </div>
+</div>
+
+### Equivalent resistance in series
+
+The equivalent resistance of several resistors in series is simply the **sum of the individual resistances**. This means that the _n_ resistors in series can be replaced in the circuit by a single resistance of value:
+
+<div class="lezione-hero">
+<div class="lezione-hero-text">
+
+$$
+R_{eq} = R_1 + R_2 + \dots + R_n
+$$
+
+</div>
+</div>
+
+> **✐ Rule of thumb:** connecting resistors in series always **increases** the total resistance of the circuit ($R_{eq} > R_{single}$), since there are no resistors with negative resistance.
+
+## Resistors in parallel
+
+Two or more resistors are **in parallel** when their terminals are connected to each other.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>Properties of the parallel connection</h3>
+    <p>
+      - <strong>Voltage ($V$):</strong> it is the same across each resistor.
+    </p>
+    <p>
+      - <strong>Current ($I$):</strong> the total current **divides** among the parallel branches <br/> ($I = I_1 + I_2$).
+    </p>
+    <p>
+      Using [Ohm's law](/en/fondamenti/legge-di-ohm/) we can find $I_1$ and $I_2$:
+      - $I_1 = \frac{V}{R_1}$
+      - $I_2 = \frac{V}{R_2}$
+
+      From this we deduce that the smaller resistance carries the higher current. If the resistances are equal, the total current **splits** equally between them ($I_1 = I_2 = \frac{I}{2}$).
+    </p>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 220px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/Rparallelo.png" 
+        alt="Resistors in parallel"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Parallel circuit</strong><br />$R_1$ and $R_2$ are subject to the same voltage $V$. The total current $I$ divides into the branch currents $I_1$ and $I_2$.</p>
+  </div>
+</div>
+
+### Equivalent resistance in parallel
+
+In parallel, you add the _reciprocals_ of the individual resistances. This means that the _n_ resistors in parallel can be replaced in the circuit by a single resistance of value:
+
+$$
+\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}
+$$
+
+> - **⚠︎ Common mistake**: treating the result of this formula as $R_{eq}$. The formula actually gives $\frac{1}{R_{eq}}$, which is not a resistance but a **conductance** (the inverse of resistance, measured in **siemens (S)**).
+
+In the frequent case of **just two** resistors in parallel, the formula simplifies to:
+
+<div class="lezione-hero">
+<div class="lezione-hero-text">
+
+$$
+R_{eq} = \frac{R_1 \cdot R_2}{R_1 + R_2}
+$$
+
+</div>
+</div>
+
+> - **⚠︎ Common mistake**: forgetting whether the formula is product over sum or sum over product. Instead of memorising it, a very handy tool is **dimensional analysis**. We need a resistance, so the resulting unit must be the ohm ($\Omega$). In a product the units multiply, in a sum the unit stays the same. If we wrote sum over product, we would get $\frac{\Omega + \Omega}{\Omega \cdot \Omega} = \frac{\Omega}{\Omega^2} = \frac{1}{\Omega}$, which is a conductance. So the correct formula is product over sum, which gives $\frac{\Omega \cdot \Omega}{\Omega + \Omega} = \frac{\Omega^2}{\Omega} = \Omega$.
+> - **✐ Rule of thumb**: connecting resistors in parallel always **reduces** the total resistance ($R_{eq} < R_{min}$). If the two resistors are equal ($R_1 = R_2 = R$), their equivalent resistance is exactly half ($R_{eq} = \frac{R}{2}$).
+> - **✐ Rule of thumb**: two resistors in series are denoted with the plus sign ($R_1 + R_2$), while two resistors in parallel are denoted with the symbol '$\parallel$' ($R_1 \parallel R_2$).
+
+## Voltage divider
+
+The **voltage divider** rule gives directly the voltage across one particular resistor connected in series with others, knowing the total applied voltage $V$.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>The voltage divider rule</h3>
+    <p>
+      The total voltage $V$ is shared among series resistors in <strong>direct proportion</strong> to their resistance:
+    </p>
+
+    <div style="text-align: center; margin: 1.25rem 0;">
+
+$$
+V_1 = V \cdot \frac{R_1}{R_1 + R_2} \qquad V_2 = V \cdot \frac{R_2}{R_1 + R_2}
+$$
+
+    </div>
+    So the voltage is larger across the larger resistance.
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/part_tens.png" 
+        alt="Voltage divider"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Voltage divider</strong><br />$V_1$ and $V_2$ are fractions of the total voltage $V$.</p>
+  </div>
+</div>
+
+<div class="esempio">
+  <h3>Proof (voltage divider)</h3>
+  <p>
+    1. The current $I$ flowing in the single loop is:$$\ \ I = \frac{V}{R_{eq}} = \frac{V}{R_1 + R_2}$$
+  </p>
+
+  <p>
+    2. Applying Ohm's law to resistor $R_2$ alone, the voltage across it is $V_2 = R_2 \cdot I$. Substituting the expression for $I$:  $$\ \ V_2 = R_2 \cdot \left(\frac{V}{R_1 + R_2}\right) = V \cdot \frac{R_2}{R_1 + R_2}$$
+  </p>
+
+</div>
+
+## Current divider
+
+The **current divider** rule gives the share of current flowing in a particular branch of a parallel connection, knowing the total current $I$ entering the node.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>The current divider rule</h3>
+    <p>
+      The total current $I$ divides among the parallel branches in <strong>inverse proportion</strong> to the branch resistance (the numerator contains the resistance of the other branch):
+    </p>
+
+    <div style="text-align: center; margin: 1.25rem 0;">
+
+$$
+I_1 = I \cdot \frac{R_2}{R_1 + R_2} \qquad I_2 = I \cdot \frac{R_1}{R_1 + R_2}
+$$
+
+    </div>
+
+    So the current is larger in the smaller resistance. This is how current behaves: it favours the path of least resistance to close the circuit.
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/part_corr.png" 
+        alt="Current divider"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Current divider</strong><br />$I_1$ and $I_2$ split at the node.</p>
+  </div>
+</div>
+
+<div class="esempio">
+  <h3>Proof (current divider)</h3>
+  <p>
+    1. The voltage $V$ across the parallel connection equals the total current times the equivalent resistance:  $$\ \ V = I \cdot R_{eq} = I \cdot \frac{R_1 \cdot R_2}{R_1 + R_2}$$
+  </p>
+  <p>
+    2. The current in the branch with $R_2$ is $I_2 = \frac{V}{R_2}$. Substituting the voltage $V$:    $$\ \ I_2 = \frac{1}{R_2} \cdot \left( I \cdot \frac{R_1 \cdot R_2}{R_1 + R_2} \right) = I \cdot \frac{R_1}{R_1 + R_2}$$
+  </p>
+</div>
+

@@ -1,0 +1,114 @@
+---
+title: Kirchhoff's laws
+description: Basic principles for the analysis of electric circuits.
+---
+
+When a complex circuit contains many components, [Ohm's law](/en/fondamenti/legge-di-ohm/) alone is not always enough to find all the electrical quantities. To analyse networks with several branches and loops we use **Kirchhoff's two laws**, which express in circuit form the physical principles of conservation of charge and energy.
+
+## Kirchhoff's current law (KCL)
+
+Kirchhoff's first law (also known as **KCL**, *Kirchhoff's Current Law*) states that the algebraic sum of the currents meeting at any node of a circuit is zero. It is much simpler than it sounds: the current entering a node must equal the current leaving it.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>Properties of a node (KCL)</h3>
+    <p>
+      - <strong>Conservation of charge:</strong> electric charge can neither pile up nor be created inside a node.
+    </p>
+    <p>
+      - <strong>Current balance:</strong> the sum of the currents entering a node equals the sum of the currents leaving it:
+      $$I_{entranti} = I_{uscenti}$$
+    </p>
+    <p>
+      Once a sign convention is fixed (for example, incoming currents positive and outgoing currents negative), the law reads:
+    </p>
+
+    <div style="text-align: center; margin: 1.25rem 0;">
+
+$$
+\sum I_k = 0
+$$
+
+    </div>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 250px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/kcl.png" 
+        alt="Kirchhoff's current law"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Electrical node</strong><br />The incoming current $I_1$ splits into the outgoing currents $I_2$ and $I_3$.</p>
+  </div>
+</div>
+
+<div class="esempio">
+  <h3>Worked proof (KCL at a node)</h3>
+  <p>
+    1. For the node in the figure, taking currents entering the node as positive and currents leaving it as negative, we have: $$\ \ I_1 - I_2 - I_3 = 0$$
+  </p>
+  <p>
+    2. Moving the negative terms to the right-hand side gives the equality between incoming and outgoing currents:  $$\ \ I_1 = I_2 + I_3$$
+  </p>
+</div>
+
+> - **✐ Rule of thumb**: the current directions are arbitrary, as long as they are consistent with each other. In the figure, for example, $I_1$ cannot be outgoing, otherwise all the current would leave the node without ever entering it.
+
+## Kirchhoff's voltage law (KVL)
+
+Kirchhoff's second law (also known as **KVL**, *Kirchhoff's Voltage Law*) states that the algebraic sum of the voltages met along any closed loop of a circuit is zero. Here too, it sounds harder than it is: if you start at a point of the circuit and come back to the same point, the potential difference must be zero.
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>Properties of a loop (KVL)</h3>
+    <p>
+      - <strong>Conservation of energy:</strong> the work done by the electric field to move a charge along a closed path is zero.
+    </p>
+    <p>
+      - <strong>Voltage balance:</strong> the sum of the voltages supplied by the sources equals the sum of the voltage drops across the components of the loop:
+    </p>
+    <p>
+      Once a direction around the loop is chosen (clockwise or counterclockwise), the law reads:
+    </p>
+
+    <div style="text-align: center; margin: 1.25rem 0;">
+
+$$
+\sum V_k = 0
+$$
+
+    </div>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 300px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/kvl.png" 
+        alt="Kirchhoff's voltage law"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p><strong>Closed loop</strong><br />The battery voltage produces $V_1$ and $V_2$.</p>
+  </div>
+</div>
+
+<div class="esempio">
+  <h3>Worked proof (KVL around a loop)</h3>
+  <p>
+    1. Going around the loop clockwise starting from the "-" of the source, we add the voltage arrows we meet in the same direction and subtract those we meet in the opposite direction. When we are back at the starting point we set the sum equal to zero. We get:
+    $$\ \ V - V_1 - V_2 = 0$$
+  </p>
+  <p>
+    2. Solving for the source voltage: $$\ \ V = V_1 + V_2$$
+  </p>
+  <p>
+    3. For example, if we start between the two resistances and go around counterclockwise, we get:
+    $$\ \ V_1 - V + V_2 = 0 \ \ \rightarrow \ \ V = V_1 + V_2$$ (it must be the same, because the starting point and direction do not change the result ☺)
+  </p>
+  
+</div>
+
+> - **✐ Rule of thumb**: after choosing the current directions, draw each component's voltage arrow **opposite** to its current, so that you can apply Ohm's law without forgetting the minus sign. ([Sign convention in Ohm's law](/en/fondamenti/legge-di-ohm/#sign-convention-for-voltage))
+

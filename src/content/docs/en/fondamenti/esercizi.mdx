@@ -1,0 +1,413 @@
+---
+title: Exercises - Fundamentals
+description: Worked exercises
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects worked exercises on the fundamentals of electronics, from equivalent resistance, Ohm's law and Kirchhoff's laws up to superposition, Thévenin and Norton.
+
+## Exercise 1.0
+  <Figura src="/images/circuiti/fondamenti-es0.svg" alt="Fundamentals - Exercise 0" larghezza='30rem'>
+    Exercise 1.0.
+  </Figura>
+For the circuit in the figure, compute the equivalent resistance seen from the left ($R_S$) and from the right ($R_D$).
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+  <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+  </summary>
+  <div style={{ marginTop: '1rem' }}>
+    * **Computing $R_S$**:
+        $R_2$ and $R_3$ are in series, because no current flows in the top right terminal. The series of $R_2$ and $R_3$ is in parallel with $R_1$. The resulting resistance is then in series with $R_4$.
+        $$
+        R_S = R_1 \parallel (R_2 + R_3) + R_4 = 4.22\, \text{k}\Omega
+        $$
+    * **Computing $R_D$**:
+        The calculation is identical, but this time it is the series of $R_1$ and $R_3$ that is in parallel with $R_2$.
+        $$
+        R_D = R_2 \parallel (R_1 + R_3) + R_4 = 2.89\, \text{k}\Omega
+        $$
+
+  </div>
+</details>
+
+
+## Exercise 1.1
+  <Figura src="/images/circuiti/fondamenti-es1.svg" alt="Fundamentals - Exercise 1" larghezza='30rem'>
+    Exercise 1.1.
+  </Figura>
+For the circuit in the figure, compute the voltage at node A and the current in resistor $R_3$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+  <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+  </summary>
+  <div style={{ marginTop: '1rem' }}>
+    * **Computing $V_A$**:
+        To find $V_A$ we can use the [voltage divider](/en/fondamenti/serie-parallelo/#voltage-divider). Here the lower resistance is the parallel combination of $R_2$ and $R_3$. So:
+        $$
+        \boxed{V_A = V_g \cdot \frac{R_2 \parallel R_3}{R_2 \parallel R_3 + R_1} = 2.94\, \text{V}}
+        $$
+    * **Computing $I_3$**:
+        To find $I_3$, we can first compute the total current (the one leaving the source) and then use the [current divider](/en/fondamenti/serie-parallelo/#current-divider) between $R_2$ and $R_3$. The total current follows from Ohm's law:
+        $$
+        I_{tot} = \frac{V_g}{R_{eq}} = \frac{V_g}{R_1 + R_2 \parallel R_3} = 2.06\, \text{mA}
+        $$
+        We apply the current divider to get $I_3$:
+        $$
+        \boxed{I_3 = I_{tot} \cdot \frac{R_2}{R_2 + R_3} = 0.588\, \text{mA}}
+        $$
+        Alternatively, since we know the voltage across $R_3$ (which is $V_A$), we can find $I_3$ with Ohm's law: $I_3 = \frac{V_A}{R_3} = 0.588\, \text{mA}$
+
+    > **Checks with Kirchhoff's laws**:
+        * Since $2.94\, \text{V}$ drop across the parallel $R_2 \parallel R_3$, the remaining $5-2.94=2.06\, \text{V}$ *must* drop across $R_1$ to satisfy [Kirchhoff's voltage law](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl).
+        * Since $0.588\, \text{mA}$ flow in $R_3$, the remaining $2.06-0.588=1.472\, \text{mA}$ *must* flow in $R_2$ to satisfy [Kirchhoff's current law](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl).
+
+  </div>
+</details>
+
+## Exercise 1.2
+  <Figura src="/images/circuiti/fondamenti-es2.svg" alt="Fundamentals - Exercise 2" larghezza='40rem'>
+    Exercise 1.2.
+  </Figura>
+For the circuit in the figure, compute:
+1. the voltages $V_A$ and $V_B$ at nodes A and B;
+2. the currents $I_1$, $I_2$, $I_3$ and $I_V$, with the directions shown in the figure;
+3. the power of each element, establishing which sources deliver power and which absorb it, and finally check the power balance.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Computing $V_A$**:
+        The voltage source is connected directly between node A and ground, so it sets the node voltage:
+        $$
+        \boxed{V_A = V_g = 8\, \text{V}}
+        $$
+    * **Computing $V_B$**:
+        Here the divider is not enough, because the current of source $I_g$ also enters node B. We write [Kirchhoff's current law](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl) at node B: $I_2$ and $I_g$ enter, $I_3$ leaves.
+        $$
+        I_2 + I_g = I_3
+        $$
+        We express the currents with Ohm's law, in terms of the single unknown $V_B$:
+        $$
+        \frac{V_A - V_B}{R_2} + I_g = \frac{V_B}{R_3}
+        $$
+        Collecting $V_B$ and recalling that $\frac{1}{R_2} + \frac{1}{R_3} = \frac{1}{R_2 \parallel R_3}$:
+        $$
+        \boxed{V_B = (R_2 \parallel R_3) \cdot \left(\frac{V_A}{R_2} + I_g\right) = 1.2\, \text{k}\Omega \cdot (4 + 6)\, \text{mA} = 12\, \text{V}}
+        $$
+    * **Computing the currents**:
+        Now that we know the node voltages, we use Ohm's law:
+        $$
+        \boxed{I_1 = \frac{V_A}{R_1} = \frac{8\, \text{V}}{8\, \text{k}\Omega} = 1\, \text{mA}}
+        \qquad
+        \boxed{I_3 = \frac{V_B}{R_3} = \frac{12\, \text{V}}{3\, \text{k}\Omega} = 4\, \text{mA}}
+        $$
+        For $R_2$, with the direction from A to B shown in the figure:
+        $$
+        \boxed{I_2 = \frac{V_A - V_B}{R_2} = \frac{8 - 12}{2} = -2\, \text{mA}}
+        $$
+        The minus sign means that the current in $R_2$ actually flows **from B to A**, opposite to the chosen direction. Finally, $I_V$ follows from KCL at node A ($I_V$ enters, $I_1$ and $I_2$ leave):
+        $$
+        \boxed{I_V = I_1 + I_2 = 1 + (-2) = -1\, \text{mA}}
+        $$
+        $I_V$ is negative too: the current enters the positive terminal of the voltage source instead of leaving it. It simply means that our initial choice of current direction was wrong, but solving the circuit gives the true direction without any ambiguity.
+    * **Computing the powers**:
+        Resistors always dissipate power:
+        $$
+        \begin{aligned}
+        P_{R_1} &= \frac{V_A^2}{R_1} = \frac{8^2}{8} = 8\, \text{mW} \\
+        P_{R_2} &= R_2 \cdot I_2^2 = 2 \cdot (-2)^2 = 8\, \text{mW} \\
+        P_{R_3} &= \frac{V_B^2}{R_3} = \frac{12^2}{3} = 48\, \text{mW}
+        \end{aligned}
+        $$
+        For the sources we compute the **delivered** power as the product of the voltage and the current leaving the positive terminal.
+        Voltage source:
+        $$
+        \boxed{P_{V_g,\text{del}} = V_g \cdot I_V = 8 \cdot (-1) = -8\, \text{mW}}
+        $$
+        The delivered power is negative, so the voltage source **absorbs** $8\, \text{mW}$ (it behaves like a load, like a battery being charged).
+        The current source has $V_B = 12\, \text{V}$ across it, so the power it delivers is:
+        $$
+        \boxed{P_{I_g,\text{del}} = V_B \cdot I_g = 12 \cdot 6 = 72\, \text{mW}}
+        $$
+        The current source **delivers** $72\, \text{mW}$.
+        Power balance: the delivered power must equal the absorbed power.
+        $$
+        P_{\text{del}} = 72\, \text{mW}
+        \qquad
+        P_{\text{abs}} = P_{R_1} + P_{R_2} + P_{R_3} + P_{V_g,\text{abs}} = 8 + 8 + 48 + 8 = 72\, \text{mW}
+        $$
+        The two powers coincide, so the balance checks out.
+
+    > **A note on the direction of the voltage across $R_2$**:
+    > * In the loop $V_g$, $R_2$, $R_3$ we have $V_g = R_2 \cdot I_2 + V_B$, that is $8 + 4 - 12 = 0\, \text{V}$: the voltage across $R_2$ is positive, because the potential *rises* from A to B.
+
+</div>
+</details>
+
+## Exercise 1.3
+Solve the circuit of exercise 1.2 using the superposition principle.
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    Recall that to apply superposition we turn off the sources one at a time:
+    - a voltage source becomes a **short circuit** (zero voltage);
+    - a current source becomes an **open circuit** (zero current).
+
+    * **Contribution of $V_g$ ($I_g$ off)**:
+
+        <FiguraLato src="/images/circuiti/fondamenti-es3-2.svg" alt="Circuit of exercise 1.3 with only $V_g$ on" larghezza='25rem'>
+            Circuit of exercise 1.3 with only $V_g$ on.
+        </FiguraLato>
+
+        With $I_g$ replaced by an open circuit, only $R_2$ and $R_3$ remain connected to node B, so they are in series between node A (at $8\, \text{V}$) and ground. Resistor $R_1$ is in parallel with the source and does not affect the other voltages. Using the [voltage divider](/en/fondamenti/serie-parallelo/#voltage-divider):
+        $$
+        V_A' = V_g = 8\, \text{V}
+        \qquad
+        V_B' = V_g \cdot \frac{R_3}{R_2 + R_3} = 8 \cdot \frac{3}{2 + 3} = 4.8\, \text{V}
+        $$
+        The currents are:
+        $$
+        I_1' = \frac{V_g}{R_1} = 1\, \text{mA}
+        \qquad
+        I_2' = I_3' = \frac{V_g}{R_2 + R_3} = \frac{8}{5} = 1.6\, \text{mA}
+        $$
+        With KCL at node A ($I_V$ enters, $I_1$ and $I_2$ leave):
+        $$
+        I_V' = I_1' + I_2' = 1 + 1.6 = 2.6\, \text{mA}
+        $$
+        ⚠︎ We cannot compute the power now, only at the end!
+    * **Contribution of $I_g$ ($V_g$ off)**:
+
+        <FiguraLato src="/images/circuiti/fondamenti-es3-1.svg" alt="Circuit of exercise 1.3 with only $I_g$ on" larghezza='25rem'>
+            Circuit of exercise 1.3 with only $I_g$ on.
+        </FiguraLato>
+
+        With $V_g$ replaced by a short circuit, node A is connected directly to ground, so $V_A'' = 0$. As a result $R_1$ has both terminals at ground and carries no current: $I_1'' = 0$. Moreover, $R_2$ and $R_3$ are both between node B and ground, so they are in parallel:
+        $$
+        V_B'' = I_g \cdot (R_2 \parallel R_3) = 6\, \text{mA} \cdot 1.2\, \text{k}\Omega = 7.2\, \text{V}
+        $$
+        The currents are:
+        $$
+        I_3'' = \frac{V_B''}{R_3} = \frac{7.2}{3} = 2.4\, \text{mA}
+        \qquad
+        I_2'' = \frac{V_A'' - V_B''}{R_2} = \frac{0 - 7.2}{2} = -3.6\, \text{mA}
+        $$
+        The minus sign shows that the current in $R_2$ flows from B to A, opposite to the direction in the figure. The same result follows from the [current divider](/en/fondamenti/serie-parallelo/#current-divider): $I_g \cdot \frac{R_3}{R_2 + R_3} = 3.6\, \text{mA}$ go through $R_2$ and $I_g \cdot \frac{R_2}{R_2 + R_3} = 2.4\, \text{mA}$ through $R_3$. The current of $R_2$ enters the short circuit that replaced $V_g$:
+        $$
+        I_V'' = I_1'' + I_2'' = 0 + (-3.6) = -3.6\, \text{mA}
+        $$
+    * **Adding the contributions**:
+        $$
+        \boxed{
+        \begin{aligned}
+        V_A &= V_A' + V_A'' = 8 + 0 = 8\, \text{V} \\
+        V_B &= V_B' + V_B'' = 4.8 + 7.2 = 12\, \text{V} \\
+        I_1 &= I_1' + I_1'' = 1 + 0 = 1\, \text{mA} \\
+        I_2 &= I_2' + I_2'' = 1.6 - 3.6 = -2\, \text{mA} \\
+        I_3 &= I_3' + I_3'' = 1.6 + 2.4 = 4\, \text{mA} \\
+        I_V &= I_V' + I_V'' = 2.6 - 3.6 = -1\, \text{mA}
+        \end{aligned}
+        }
+        $$
+        The results match those of exercise 1.2.
+    * **Computing the powers**:
+        Superposition holds for voltages and currents, but **not for powers**, because they depend on the square of the current (or voltage). For $R_3$, for instance, adding the contributions would give a wrong result:
+        $$
+        R_3 \cdot I_3'^2 + R_3 \cdot I_3''^2 = 3 \cdot 1.6^2 + 3 \cdot 2.4^2 = 24.96\, \text{mW} \neq 48\, \text{mW} = R_3 \cdot I_3^2
+        $$
+        The difference is the cross term $2 R_3 I_3' I_3'' = 23.04\, \text{mW}$. Powers must therefore be computed with the **total** values of voltages and currents:
+        $$
+        \boxed{
+        \begin{aligned}
+        P_{R_1} &= R_1 \cdot I_1^2 = 8 \cdot 1^2 = 8\, \text{mW} \\
+        P_{R_2} &= R_2 \cdot I_2^2 = 2 \cdot (-2)^2 = 8\, \text{mW} \\
+        P_{R_3} &= R_3 \cdot I_3^2 = 3 \cdot 4^2 = 48\, \text{mW} \\
+        P_{V_g,\text{del}} &= V_g \cdot I_V = 8 \cdot (-1) = -8\, \text{mW} \\
+        P_{I_g,\text{del}} &= V_B \cdot I_g = 12 \cdot 6 = 72\, \text{mW}
+        \end{aligned}}
+        $$
+        The voltage source **absorbs** $8\, \text{mW}$, the current source **delivers** $72\, \text{mW}$, and the balance checks out: $(8 + 8 + 48 + 8)\, \text{mW} = 72\, \text{mW}$.
+
+</div>
+</details>
+
+## Exercise 1.4
+  <Figura src="/images/circuiti/fondamenti-es4.svg" alt="Fundamentals - Exercise 4" larghezza='35rem'>
+    Exercise 1.4.
+  </Figura>
+For the circuit in the figure, compute $I_L$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    We use the superposition principle.
+
+    * **Contribution of $V_g$ ($I_g$ off)**:
+        <FiguraLato src="/images/circuiti/fondamenti-es4-1.svg" alt="Circuit of exercise 1.4 with only $V_g$ on" larghezza='25rem'>
+            Circuit of exercise 1.4 with only $V_g$ on.
+        </FiguraLato>
+        
+        The circuit left after turning off $I_g$ is simply a voltage source in parallel with two series pairs of resistors. To find $I_L$ we only need Ohm's law:
+        $$
+        I_L' = -\frac{V_g}{R_3 + R_L} =-\frac{10\, \text{V}}{3\, \text{k}\Omega + 1\, \text{k}\Omega} = -2.5\, \text{mA}
+        $$
+        ⚠︎ Watch the sign: the current due to $V_g$ flows upwards in resistor $R_L$.
+    <br />
+    <br />
+    <br />
+    <br />
+    * **Contribution of $I_g$ ($V_g$ off)**:
+        <FiguraLato src="/images/circuiti/fondamenti-es4-2.svg" alt="Circuit of exercise 1.4 with only $I_g$ on" larghezza='25rem'>
+            Circuit of exercise 1.4 with only $I_g$ on.
+        </FiguraLato>
+        
+        Nodes A and B now coincide and offer the current a path with no resistance. Once again we can ignore resistors $R_1$ and $R_2$. What remains is a current divider:
+        $$
+        I_L''=I_g \cdot \frac{R_3}{R_3+R_L}=5\, \text{mA} \cdot \frac{3\, \text{k}\Omega}{3\, \text{k}\Omega + 1\, \text{k}\Omega} = 3.75\, \text{mA}
+        $$
+
+    The total current $I_L$ is:
+    $$
+    \boxed{I_L = I_L'+I_L''=-2.5\, \text{mA}+3.75\, \text{mA} = 1.25\, \text{mA}}
+    $$
+</div>
+</details>
+
+## Exercise 1.5
+  <Figura src="/images/circuiti/fondamenti-es5.svg" alt="Fundamentals - Exercise 5" larghezza='30rem'>
+    Exercise 1.5.
+  </Figura>
+For the circuit in the figure, find the Thévenin and Norton equivalent circuits. Then compute $V_{R_L}$ (symbolically).
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+
+    #### Thévenin
+    <FiguraLato src="/images/circuiti/fondamenti-es5-1.svg" alt="Circuit of exercise 1.5 with no load" larghezza='15rem'>
+        Circuit of exercise 1.5 with no load.
+    </FiguraLato>
+
+    First we disconnect $R_L$ and call $A$ (top) and $B$ (bottom, at ground) the open terminals. The network to be replaced consists of the two series branches $V_{g_1}/R_1$ and $V_{g_2}/R_2$ connected in parallel between $A$ and $B$.
+
+    - **Thévenin voltage (superposition)**: $V_{th}$ is the open-circuit voltage $V_{AB}$, obtained by adding the contributions of the two sources, each time turning off the other one (short circuit).
+    - *Contribution of $V_{g_1}$* ($V_{g_2}$ off): $R_1$ and $R_2$ form a voltage divider and $V_{AB}'$ is read across $R_2$.
+        $$
+        V_{AB}' = V_{g_1}\,\frac{R_2}{R_1 + R_2}
+        $$
+
+    - *Contribution of $V_{g_2}$* ($V_{g_1}$ off): likewise, $V_{AB}''$ is read across $R_1$.
+        $$
+        V_{AB}'' = V_{g_2}\,\frac{R_1}{R_1 + R_2}
+        $$
+
+    - *Superposition:*
+        $$
+        V_{th} = V_{AB}' + V_{AB}'' = \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{R_1 + R_2}
+        $$
+
+    - **Thévenin resistance**: turn off the independent voltage sources (replaced by a short circuit): $R_1$ and $R_2$ are in parallel at terminals $A$–$B$.
+    $$
+    R_{th} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}
+    $$
+
+    <FiguraLato src="/images/circuiti/fondamenti-es5-3.svg" alt="Thévenin equivalent circuit of exercise 1.5." larghezza='20rem'>
+        Thévenin equivalent circuit of exercise 1.5.
+    </FiguraLato>
+
+    - **Thévenin equivalent**
+
+    $$
+    V_{th} = \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{R_1 + R_2}
+    \qquad
+    R_{th} = \frac{R_1 R_2}{R_1 + R_2}
+    $$
+
+    #### Norton
+    <FiguraLato src="/images/circuiti/fondamenti-es5-4.svg" alt="Circuit of exercise 1.5 with the load short-circuited." larghezza='15rem'>
+        Circuit of exercise 1.5 with the load short-circuited.
+    </FiguraLato>
+
+    - **Norton current (superposition)**: $I_n$ is the short-circuit current between $A$ and $B$, obtained by adding the contributions of the two sources, each time turning off the other one.
+    - *Contribution of $V_{g_1}$* ($V_{g_2}$ off): the short circuit between $A$ and $B$ also shorts $R_2$, so all the current flows in $R_1$.
+        $$
+        I_n' = \frac{V_{g_1}}{R_1}
+        $$
+
+    - *Contribution of $V_{g_2}$* ($V_{g_1}$ off): likewise, all the current flows in $R_2$.
+        $$
+        I_n'' = \frac{V_{g_2}}{R_2}
+        $$
+
+    - *Superposition:*
+        $$
+        I_n = I_n' + I_n'' = \frac{V_{g_1}}{R_1} + \frac{V_{g_2}}{R_2} = \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{R_1 R_2}
+        $$
+
+    <FiguraLato src="/images/circuiti/fondamenti-es5-5.svg" alt="Norton equivalent circuit of exercise 1.5." larghezza='20rem'>
+        Norton equivalent circuit of exercise 1.5.
+    </FiguraLato>
+    - **Norton equivalent**: the Norton resistance equals the Thévenin resistance:
+    $$
+    R_N = R_{Th} = \frac{R_1 R_2}{R_1 + R_2}
+    $$
+
+        > Check: $I_n = \dfrac{V_{th}}{R_{th}}$.
+
+    #### Computing $V_{R_L}$
+    From the Thévenin equivalent, with the voltage divider:
+
+    $$
+    V_{R_L} = V_{th}\,\frac{R_L}{R_L + R_{th}}
+    = \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{R_1 + R_2}\cdot\frac{R_L}{R_L + \dfrac{R_1 R_2}{R_1 + R_2}}
+    $$
+
+    Simplifying:
+
+    $$
+    \boxed{V_{R_L} = \frac{\left(R_2\,V_{g_1} + R_1\,V_{g_2}\right) R_L}{R_1 R_2 + R_L\left(R_1 + R_2\right)}}
+    $$
+
+    From the Norton equivalent, $R_n$ and $R_L$ are in parallel and $V_{R_L}$ is the voltage across the pair, which carries $I_n$:
+
+    $$
+    V_{R_L} = I_n\,\big(R_n \parallel R_L\big) = I_n\,\frac{R_n R_L}{R_n + R_L}
+    $$
+
+    Substituting the expressions for $I_n$ and $R_n$:
+
+    $$
+    V_{R_L} = \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{R_1 R_2}\cdot
+    \frac{\dfrac{R_1 R_2}{R_1 + R_2}\,R_L}{\dfrac{R_1 R_2}{R_1 + R_2} + R_L}
+    $$
+
+    We simplify the parallel by multiplying numerator and denominator of the second fraction by $R_1 + R_2$:
+
+    $$
+    \frac{\dfrac{R_1 R_2}{R_1 + R_2}\,R_L}{\dfrac{R_1 R_2}{R_1 + R_2} + R_L}
+    = \frac{R_1 R_2\,R_L}{R_1 R_2 + R_L\left(R_1 + R_2\right)}
+    $$
+
+    Substituting into the expression for $V_{R_L}$, the factor $R_1 R_2$ cancels:
+
+    $$
+    \begin{aligned}
+    V_{R_L} &= \frac{R_2\,V_{g_1} + R_1\,V_{g_2}}{\cancel{R_1 R_2}}\cdot\frac{\cancel{R_1 R_2}\,R_L}{R_1 R_2 + R_L\left(R_1 + R_2\right)} = \frac{\left(R_2\,V_{g_1} + R_1\,V_{g_2}\right) R_L}{R_1 R_2 + R_L\left(R_1 + R_2\right)}
+    \end{aligned}
+    $$
+
+    which matches the expression obtained from the Thévenin equivalent.
+</div>
+</details>

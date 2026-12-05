@@ -1,0 +1,198 @@
+---
+title: Thévenin and Norton theorems
+description: How to simplify complex electric networks with the Thévenin and Norton equivalent circuits.
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+**Thévenin's and Norton's theorems** are two fundamental tools of circuit theory: they reduce any linear electric network, however complex, to an extremely simple equivalent circuit as seen from two terminals of interest.
+
+This is especially useful when you want to study how the circuit behaves as a load $R_L$ changes, without solving the whole network again every time.
+
+## Thévenin's theorem
+
+Thévenin's theorem states that any **linear** circuit, however complex, seen from its terminals (here called $A$ and $B$) can be reduced to a voltage source ($V_{th}$) in series with a resistor ($R_{th}$). It lets us take a very complicated network and turn it into one that is very easy to solve.
+
+<div class="relazione" style="text-align: center; margin: 1.5rem 0;">
+  <div style="height: 300px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+    <img
+      src="/images/th_thevenin.png"
+      alt="The idea behind Thévenin's theorem"
+      style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;"
+    />
+  </div>
+  <p><strong>The idea behind Thévenin's theorem</strong></p>
+</div>
+
+### Finding the Thévenin parameters
+
+Three basic steps give the values of $V_{th}$ and $R_{th}$:
+
+1. **Isolate the terminals:** disconnect the load $R_L$ placed between terminals $A$ and $B$.
+
+2. **Compute** $V_{th}$**:** it is the open-circuit voltage (without the load) between terminal $A$ and terminal $B$.
+
+   You can find it with several circuit techniques ([dividers](/en/fondamenti/serie-parallelo/#voltage-divider), [KCL](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl), [KVL](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl), [superposition](/en/fondamenti/pse)).
+
+3. **Compute** $R_{th}$**:** turn off the **independent** sources (short circuit for voltage sources, open circuit for current sources) and compute the equivalent resistance seen from $A$ and $B$ (using the series and parallel formulas).
+
+## Norton's theorem
+
+Norton's theorem is the dual of Thévenin's and has the same goal. It states that any **linear** circuit, however complex, seen from its terminals (here called $A$ and $B$) can be reduced to a current source ($I_n$) in parallel with a resistor ($R_n$).
+
+<div class="relazione" style="text-align: center; margin: 1.5rem 0;">
+  <div style="height: 300px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+    <img
+      src="/images/th_norton.png"
+      alt="The idea behind Norton's theorem"
+      style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;"
+    />
+  </div>
+  <p><strong>The idea behind Norton's theorem</strong></p>
+</div>
+
+### Finding the Norton parameters
+
+Three basic steps give the values of $I_n$ and $R_n$:
+
+1. **Isolate the terminals:** disconnect the load $R_L$ placed between terminals $A$ and $B$.
+
+2. **Compute** $I_n$**:** it is the current flowing from terminal $A$ to terminal $B$ when they are short-circuited (join $A$ and $B$ with a wire). You can find it with several circuit techniques ([dividers](/en/fondamenti/serie-parallelo/#voltage-divider), [KCL](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl), [KVL](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl), [superposition](/en/fondamenti/pse)).
+
+3. **Compute** $R_n$**:** turn off the **independent** sources (short circuit for voltage sources, open circuit for current sources) and compute the equivalent resistance seen from $A$ and $B$ (using the series and parallel formulas). <br /> The Norton resistance is always equal to the Thévenin resistance ($R_n = R_{th}$).
+
+## Converting between Thévenin and Norton
+
+The two equivalent circuits are fully interchangeable and linked by [Ohm's law](/en/fondamenti/legge-di-ohm/). Keeping in mind that the equivalent resistances are identical, you can always go from one to the other with these relations:
+
+<br />
+
+From the Thévenin network to the Norton one:
+
+$$
+I_n = \frac{V_{th}}{R_{th}}
+$$
+
+From the Norton network to the Thévenin one:
+
+$$
+V_{th} = I_n \cdot R_n
+$$
+
+## Worked example
+
+<div class="esempio">
+  Consider a circuit with a voltage source $V_g = 5\, \text{V}$, three resistors $R_1 = 1\, \text{k}\Omega$, $R_2 = 5\, \text{k}\Omega$ and $R_3 = 3\, \text{k}\Omega$, and a load $R_L = 1\, \text{k}\Omega$ connected to terminals $A$ and $B$. We want the current $I_L$ in the load.
+
+  <Figura src="/images/circuiti/thevNort.svg" alt="Circuit of the example" larghezza='40rem'>
+    Circuit of the exercise
+  </Figura>
+
+  <h4>1. Solution with Thévenin</h4>
+
+  <p>
+    We detach the load $R_L$ and find the two parameters $V_{th}$ and $R_{th}$, so that the circuit can be redrawn in a form that is easier to solve. <br /><br />
+  </p>
+
+  <FiguraLato src="/images/circuiti/thevNort_Vth.svg" alt="Circuit for computing Vth, with the load disconnected" larghezza='24rem'>
+    Computing $V_{th}$: load disconnected
+  </FiguraLato>
+
+  - <strong>Open-circuit voltage $V_{th}$:</strong> we find the voltage between terminals $A$ and $B$, which is the voltage across the parallel resistances $R_2$ and $R_3$.
+
+    To find it, notice that this circuit is really a voltage divider.
+
+    The source voltage is shared between $R_1$ and the parallel combination of $R_2$ and $R_3$.
+
+    The latter is:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $R_{23} = \frac{R_2 \cdot R_3}{R_2 + R_3} = \frac{5\, \text{k}\Omega \cdot 3\, \text{k}\Omega}{5\, \text{k}\Omega + 3\, \text{k}\Omega} = 1.875\, \text{k}\Omega$. <br />
+    </div>
+
+    Now we find $V_{th}$ with the voltage divider between $R_1$ and $R_{23}$:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$V_{th} = V_g \cdot \frac{R_{23}}{R_{23} + R_1} = 5\,\text{V} \cdot \frac{1.875\, \text{k}\Omega}{1.875\, \text{k}\Omega + 1\, \text{k}\Omega} = 3.26\,\text{V}$$
+    </div>
+
+  <FiguraLato src="/images/circuiti/thevNort_Rth.svg" alt="Circuit for computing Rth, with the load disconnected and independent sources off" larghezza='24rem'>
+    Computing $R_{th}$: load disconnected and sources off
+  </FiguraLato>
+
+  - <strong>Resistance $R_{th}$:</strong> with $V_g$ turned off (replaced by a short circuit), $R_1$, $R_2$ and $R_3$ are in parallel:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$R_{th} = R_1 \parallel R_2 \parallel R_3 \quad \rightarrow \quad \frac{1}{R_{th}} = \frac{1}{R_{1}} + \frac{1}{R_{2}} + \frac{1}{R_{3}} = 1.53\, \text{mS} \newline \quad \rightarrow \quad R_{th} = \frac{1}{1.53\, \text{mS}} = 652.17\, \Omega$$
+    </div>
+
+    **⚠︎** With more than two resistances in parallel you have to use this formula, or apply the product-over-sum formula more than once.
+
+    Now we have everything we need and can redraw the circuit as in the figure. In this circuit the current is very easy to compute:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$I_L = \frac{V_{th}}{R_{th} + R_L} = \frac{3.26\,\text{V}}{652.17\,\Omega + 1\, \text{k}\Omega} = 1.97 \,\text{mA}$$
+    </div>
+
+  <Figura src="/images/es_thev.png" alt="Thévenin equivalent circuit" larghezza='30rem'>
+    Thévenin equivalent circuit
+  </Figura>
+
+  <h4>2. Solution with Norton</h4>
+
+  <p>
+    With Norton we follow the same steps but find $I_n$ instead of $V_{th}$. We detach $R_L$ as before.
+  </p>
+
+  <FiguraLato src="/images/circuiti/thevNort_In.svg" alt="Circuit for computing In, with the load disconnected" larghezza='25rem'>
+    Computing $I_{n}$: load disconnected and $A$ short-circuited to $B$.
+  </FiguraLato>
+
+  - <strong>Short-circuit current $I_{n}$:</strong> here we short-circuit $A$ and $B$ and compute the current in that wire. In this exercise it is particularly simple, because $R_2$ and $R_3$ are shorted out.
+
+    Only $R_1$ is left, so the current is just:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$I_n = \frac{V_g}{R_1} = \frac{5\,\text{V}}{1\, \text{k}\Omega} = 5 \,\text{mA}$$
+    </div>
+
+  - <strong>Resistance $R_{n}$:</strong> the steps are exactly the same as in the Thévenin solution.
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$R_n =652.17\, \Omega$$
+    </div>
+
+    We have everything we need and can redraw the circuit as in the figure. To compute the current in $R_L$, just notice that this is a current divider:
+
+    <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+      $$I_L = I_n \cdot \frac{R_n}{R_n + R_L} = 5 \,\text{mA} \cdot \frac{652.17\, \Omega}{652.17\, \Omega + 1\, \text{k}\Omega} = 1.97\, \text{mA}$$
+    </div>
+
+  <Figura src="/images/es_nort.png" alt="Norton equivalent circuit" larghezza='30rem'>
+    Norton equivalent circuit
+  </Figura>
+
+  <p>
+    Both theorems lead to exactly the same result ($I_L = 1.97\,\text{mA}$), confirming that the Thévenin and Norton models are fully equivalent.
+  </p>
+
+  <h4>3. Checking the conversion with Ohm's law</h4>
+
+  <p>
+    Given $V_{th}$, we find $I_n$ as:
+  </p>
+
+  <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+    $$I_n = \frac{V_{th}}{R_{th}} = \frac{3.26\,\text{V}}{652.17\,\Omega} = 5\, \text{mA}$$
+  </div>
+
+  <p>
+    Given $I_n$, we find $V_{th}$ as:
+  </p>
+
+  <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+    $$V_{th} = R_{th} \cdot I_n = 652.17\,\Omega \cdot 5\, \text{mA} = 3.26\,\text{V}$$
+  </div>
+
+</div>

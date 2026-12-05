@@ -1,0 +1,216 @@
+---
+title: Ohm's law
+description: The relationship between voltage, current and resistance in an electric circuit.
+---
+import OhmParticles from '../../../../components/OhmParticles.astro';
+
+Ohm's law describes the relationship between **voltage**, **current** and **resistance** in an electric circuit.\
+A **resistor** opposes the flow of current in a circuit. The higher its **resistance**, the _smaller_ the current.\
+**Voltage** is what pushes the current around, so the higher it is, the _larger_ the current.
+
+
+## The fundamental relationship
+
+<div class="lezione-hero">
+
+<div class="lezione-hero-text">
+
+$$
+V = R \cdot I
+$$
+
+where:
+- _V_ is the voltage: the potential difference between the two ends of the resistance. It is measured in **volts (V)**.
+- _R_ is the resistance: the property of resistors, that is, how strongly they oppose the flow of current. It is measured in **ohms (Ω)**.
+- _I_ is the current: the charges flowing through the resistor. It is measured in **amperes (A)**.
+
+</div>
+
+</div>
+
+### Sign convention for voltage
+The reference directions of current and voltage are arbitrary and can be chosen as you like. However, the formula of Ohm's law changes depending on how the chosen directions of current and voltage relate to each other.
+<div class="relazioni">
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 330px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/ohm_std.png" 
+        alt="Passive sign convention - positive voltage"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p>The standard formula applies when the voltage and current arrows point in **opposite directions**.</p>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 330px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <img 
+        src="/images/ohm_neg.png" 
+        alt="Passive sign convention - negative voltage"
+        style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;" 
+      />
+    </div>
+    <p>A minus sign appears in Ohm's law when the voltage and current arrows point in the **same direction**.</p>
+  </div>
+</div>
+
+> - **✐ Rule of thumb**: it is convenient to choose the current directions first, arbitrarily, and then draw the voltage arrows opposite to the currents, so you never have to remember the minus sign.
+
+
+<OhmParticles />
+
+## Inverse formulas and units
+
+From the main relationship we can obtain resistance and current:
+$$
+R = \frac{V}{I}
+\ \ \ \ \text{and} \ \ \ \
+I = \frac{V}{R}
+$$
+
+For example, if a **1000 Ω** resistor is connected to a **5 V** voltage, its current will be $I = \frac{V}{R} = \frac{5\, \text{V}}{1000\, \Omega} = 5\, \text{mA}$.\
+\
+_Note:_\
+If the voltage is **zero**, so is the current, and vice versa. If the resistance is zero (a conducting wire) and the voltage is not, we have a _short circuit_, and the current becomes "infinite" (it would be $I = \frac{V}{0} \rightarrow \infty$).
+\
+\
+**Watch the units!**\
+Exercises often use units such as **kΩ** ("kilohm", 1 kΩ = 1000 Ω) and **mA** ("milliamp", 1 mA = 0.001 A).\
+You have to take them into account when computing; with the numbers above, the data could be given as R = 1 kΩ and V = 5 V.\
+But we must be careful to divide volts by ohms, not by kilohms, otherwise the result would be 5 A (and not 5 mA).
+
+
+
+<div class="unita-layout">
+
+
+
+<div class="unita-tabella">
+
+  
+  <div class="unita-colonna">
+    <div class="unita-titolo">Voltage</div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>microvolt</span>
+        <small>10⁻⁶ V</small>
+      </div>
+      <strong>μV</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>millivolt</span>
+        <small>10⁻³ V</small>
+      </div>
+      <strong>mV</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>volt</span>
+      </div>
+      <strong>V</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>kilovolt</span>
+        <small>10³ V</small>
+      </div>
+      <strong>kV</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>megavolt</span>
+        <small>10⁶ V</small>
+      </div>
+      <strong>MV</strong>
+    </div>
+  </div>
+
+  
+  <div class="unita-colonna">
+    <div class="unita-titolo">Current</div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>microampere</span>
+        <small>10⁻⁶ A</small>
+      </div>
+      <strong>μA</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>milliampere</span>
+        <small>10⁻³ A</small>
+      </div>
+      <strong>mA</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>ampere</span>
+      </div>
+      <strong>A</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>kiloampere</span>
+        <small>10³ A</small>
+      </div>
+      <strong>kA</strong>
+    </div>
+
+    <div class="unita-riga unita-vuota"></div>
+  </div>
+
+  
+  <div class="unita-colonna">
+    <div class="unita-titolo">Resistance</div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>microhm</span>
+        <small>10⁻⁶ Ω</small>
+      </div>
+      <strong>μΩ</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>milliohm</span>
+        <small>10⁻³ Ω</small>
+      </div>
+      <strong>mΩ</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>ohm</span>
+      </div>
+      <strong>Ω</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>kilohm</span>
+        <small>10³ Ω</small>
+      </div>
+      <strong>kΩ</strong>
+    </div>
+
+    <div class="unita-riga">
+      <div class="unita-riga-testo">
+        <span>megohm</span>
+        <small>10⁶ Ω</small>
+      </div>
+      <strong>MΩ</strong>
+    </div>
+  </div>
+  </div>
+</div>

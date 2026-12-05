@@ -34,3 +34,6 @@ export const menu = {
     { nome: 'About', href: pagine.chiSono.en },
   ],
 };
+
+/** Per i componenti dentro le lezioni: t('testo italiano', 'english text'). */
+export const traduttore = (percorso: string) => (it: string, en: string) => (linguaDi(percorso) === 'en' ? en : it);
