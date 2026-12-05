@@ -35,7 +35,7 @@ $$
 <div class="esempio">
 
   <p>
-    Consideriamo un circuito alimentato da un generatore di tensione $V_g = 10\, \text{V}$ e un generatore di corrente $I_g = 2\, \text{mA}$, con tre resistori $R_1 = 5\, \text{k}\Omega$, $R_2 = 2\, \text{k}\Omega$ e $R_L = 1\, \text{k}\Omega$. Vogliamo calcolare la corrente $I_L$ che scorre nel resistore $R_L$.
+    Consideriamo un circuito alimentato da un generatore di tensione $V_g = 10\, \text{V}$ e un generatore di corrente $I_g = 2\, \text{mA}$, con tre resistori $R_1 = 2\, \text{k}\Omega$, $R_2 = 5\, \text{k}\Omega$ e $R_L = 1\, \text{k}\Omega$. Vogliamo calcolare la corrente $I_L$ che scorre nel resistore $R_L$.
   </p>
 
   <Figura src="/images/circuiti/pse.svg" alt="Circuito con due generatori" larghezza='34rem'>
@@ -69,7 +69,7 @@ $$
     La corrente del generatore $I_g$ si divide fra i due rami, e ci interessa quella che scorre nel ramo di $R_2$ e $R_L$. Per calcolarla, possiamo usare la regola del partitore di corrente:
   </p>
   <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
-    $$I_2'' = I_g \cdot \frac{R_1}{R_1 + R_2 + R_L} = 2\, \text{mA} \cdot \frac{2\, \text{k}\Omega}{2\, \text{k}\Omega + 5\, \text{k}\Omega + 1\, \text{k}\Omega} = 0{,}5\, \text{mA}$$
+    $$I_L'' = I_g \cdot \frac{R_1}{R_1 + R_2 + R_L} = 2\, \text{mA} \cdot \frac{2\, \text{k}\Omega}{2\, \text{k}\Omega + 5\, \text{k}\Omega + 1\, \text{k}\Omega} = 0{,}5\, \text{mA}$$
   </div>
   <p>
     **⚠︎ Attenzione**: la corrente parziale $I_L''$ scorre verso l'alto nel ramo $R_2 + R_L$, quindi il suo verso è opposto a quello della corrente parziale $I_L'$ calcolata nel passo precedente.
@@ -84,7 +84,7 @@ $$
   </div>
   <p>
   La corrente $I_L'$ prevale sulla corrente $I_L''$, quindi la corrente totale $I_L$ scorre verso il basso nel resistore $R_L$.
-  > Se volessimo calcolare la potenza dissipata dal resistore $R_L$, dovremmo usare la $I_L$ completa e non i contributi parziali, poiché la potenza è una grandezza non lineare. In questo caso sarebbe $P_L = I_L^2 \cdot R_L = 750^2\, \mu\text{A} \cdot 1\, \text{k}\Omega = 562{,}5\, \mu\text{W}$.<br />
+  > Se volessimo calcolare la potenza dissipata dal resistore $R_L$, dovremmo usare la $I_L$ completa e non i contributi parziali, poiché la potenza è una grandezza non lineare. In questo caso sarebbe $P_L = I_L^2 \cdot R_L = (750\, \mu\text{A})^2 \cdot 1\, \text{k}\Omega = 562{,}5\, \mu\text{W}$.<br />
   Oppure, potremmo calcolarci la tensione ai capi di $R_L$ (sempre applicando il PSE) e poi calcolare la potenza con $P_L = \frac{V_L^2}{R_L}$.
   </p>
 </div>
