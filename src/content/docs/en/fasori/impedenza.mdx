@@ -1,0 +1,239 @@
+---
+title: Impedance and admittance in AC circuits
+description: Definition of impedance Z and admittance Y, impedance triangle, combinations of R, L and C components and an interactive simulator in sinusoidal steady state.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+In circuits in sinusoidal steady state, the ratio between the voltage phasor and the current phasor defines the **complex impedance**.
+Impedance extends **Ohm's law** to alternating current (AC) circuits, turning differential equations in time into simple complex algebraic equations.
+For the full explanation of how this definition comes about, see the lesson on [phasors](/en/fasori/fasori).
+
+
+## Definition of impedance ($\mathbf{Z}$)
+
+The **impedance** $\mathbf{Z}$ is the complex ratio between the voltage phasor $\mathbf{V}$ across a two-terminal element and the current phasor $\mathbf{I}$ flowing through it:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.3rem;">
+$$
+\boxed{\mathbf{Z} = \frac{\mathbf{V}}{\mathbf{I}}}
+$$
+</div>
+
+In rectangular form, impedance splits into a real part and an imaginary part:
+
+$$
+\mathbf{Z} = R + jX \quad [\Omega]
+$$
+
+*   **Resistance $R = \text{Re}\{\mathbf{Z}\}$** (measured in ohms, $\Omega$): it opposes the flow of current by dissipating energy as heat (Joule effect). Always $R \ge 0$.
+*   **Reactance $X = \text{Im}\{\mathbf{Z}\}$** (measured in ohms, $\Omega$): it measures the opposition to current due to energy being stored in, and returned by, electric and magnetic fields.
+    *   **Inductive reactance ($X > 0$):** the inductive effect prevails and the voltage leads the current.
+    *   **Capacitive reactance ($X < 0$):** the capacitive effect prevails and the voltage lags the current.
+
+In polar form, impedance is described by its magnitude $|Z|$ and its phase angle $\theta_Z$:
+
+$$
+\mathbf{Z} = |Z| \angle \theta_Z = |Z| \, e^{j\theta_Z}
+$$
+
+where:
+
+$$
+|Z| = \sqrt{R^2 + X^2}, \quad \theta_Z = \arctan\left(\frac{X}{R}\right) = \theta_V - \theta_I
+$$
+
+## Impedance of the basic circuit elements
+
+Recalling the relation between the time derivative $\frac{\text{d}}{\text{d}t}$ and the operator $j\omega$ seen [here](/en/fasori/fasori#the-key-relation-between-derivative-and-phasor), we obtain the impedances of the three basic circuit elements:
+
+### 1. Pure resistor ($R$)
+Since $v(t) = R \cdot i(t)$, in phasor form we have $\mathbf{V} = R \mathbf{I}$:
+
+$$
+\mathbf{Z}_R = R = R + j0 = R \angle 0^\circ
+$$
+
+The impedance is purely real. Voltage and current are in phase ($\theta_Z = 0^\circ$).
+
+### 2. Pure capacitor ($C$)
+Since $i(t) = C \frac{\text{d}v(t)}{\text{d}t}$, in phasor form $\mathbf{I} = j\omega C \mathbf{V}$:
+
+$$
+\mathbf{Z}_C = \frac{1}{j\omega C} = -\frac{j}{\omega C} = \frac{1}{\omega C} \angle -90^\circ
+$$
+
+The capacitive reactance is $X_C = -\frac{1}{\omega C} = -\frac{1}{2\pi f C}$. The impedance is purely imaginary and negative: the voltage lags the current by $-90^\circ$.
+
+
+### 3. Pure inductor ($L$)
+Since $v(t) = L \frac{\text{d}i(t)}{\text{d}t}$, replacing the derivative with $j\omega$:
+
+$$
+\mathbf{Z}_L = j\omega L = \omega L \angle 90^\circ
+$$
+
+The inductive reactance is $X_L = \omega L = 2\pi f L$. The impedance is purely imaginary and positive: the voltage leads the current by $+90^\circ$.
+
+| Component | Resistance \($R$\) | Reactance \($X$\) | Impedance \($\mathbf{Z}$\) |
+|:---:|:---:|:---:|:---:|
+| Resistor | $$R$$ | $$0$$ | $$R$$ |
+| Capacitor | $$0$$ | $$-\dfrac{1}{\omega C}$$ | $$-\dfrac{j}{\omega C}$$ |
+| Inductor | $$0$$ | $$\omega L$$ | $$j\omega L$$ |
+
+
+
+## Definition of admittance ($\mathbf{Y}$)
+
+The **admittance** $\mathbf{Y}$ is the reciprocal of impedance and measures how easily a circuit lets alternating current through:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.3rem;">
+$$
+\boxed{\mathbf{Y} = \frac{1}{\mathbf{Z}} = \frac{\mathbf{I}}{\mathbf{V}}}
+$$
+</div>
+
+Admittance is measured in **siemens ($S$)**.<br />
+In rectangular form, admittance splits into **conductance** $G$ and **susceptance** $B$, also measured in siemens:
+
+$$
+\mathbf{Y} = G + jB \quad [S]
+$$
+
+
+### Direct conversion between Z and Y
+
+Careful: the conductance $G$ is **not** simply the reciprocal of the resistance, $1/R$, if the circuit also has a reactance $X$.
+
+Expanding the reciprocal of $\mathbf{Z} = R + jX$ and multiplying by the complex conjugate:
+
+$$
+\mathbf{Y} = \frac{1}{R + jX} = \frac{R - jX}{(R + jX)(R - jX)} = \frac{R - jX}{R^2 + X^2}
+$$
+
+Equating the real and imaginary parts with $\mathbf{Y} = G + jB$:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.25rem;">
+$$
+\boxed{G = \frac{R}{R^2 + X^2}} \qquad \boxed{B = -\frac{X}{R^2 + X^2}}
+$$
+</div>
+
+> **✐ Golden rule:**
+> *   For circuits with components in **series**, it is easier to work with **impedances** ($\mathbf{Z}_{\text{eq}} = \mathbf{Z}_1 + \mathbf{Z}_2 + \dots$).
+> *   For circuits with components in **parallel**, it is easier to work with **admittances** ($\mathbf{Y}_{\text{eq}} = \mathbf{Y}_1 + \mathbf{Y}_2 + \dots$).
+
+> **✐ Rule of thumb**: impedances and admittances are complex numbers, so additions should be done in rectangular form, and multiplications and divisions in polar form. ([How?!](/en/fasori/numeri-complessi/#basic-operations))
+
+## Worked example
+<div class="esempio">
+  
+  Consider a circuit supplied at mains frequency $f = 50\text{ Hz}$ ($\omega = 314.16\text{ rad/s}$) with a voltage $\mathbf{V} = 230 \angle 0^\circ\text{ V}$, made of two parallel branches:
+  - **Branch 1 (series $R - L$):** a resistor $R = 22\ \Omega$ and an inductor $L = 85\text{ mH} = 0.085\text{ H}$.
+  - **Branch 2:** a capacitor $C = 120\ \mu\text{F} = 120 \cdot 10^{-6}\text{ F}$.<br />
+
+  We want the total current $\textbf{I}$ in phasor and analytical form.
+
+  <Figura src="/images/circuiti/RLC_impedenza.svg" alt="Circuit of the impedance exercise" larghezza='30rem'>
+    Circuit of the exercise
+  </Figura>
+
+  #### 1. Branch 1: sum of the series impedances ($Z_{\text{s1}}$)
+
+  > **Golden rule:** for components connected in **series**, add the **impedances** $\mathbf{Z}$ directly.
+
+  We compute the reactance of the inductor:
+  $$
+  X_L = \omega L = 314.16 \cdot 0.085 \approx 26.70\ \Omega \quad \implies \quad \mathbf{Z}_L = +j26.70\ \Omega
+  $$
+
+  The equivalent impedance of branch 1 in rectangular and polar form is:
+  $$
+  \mathbf{Z}_{\text{s1}} = R + jX_L = \mathbf{22 + j26.70\ \Omega}
+  $$
+  - Magnitude: $|Z_{\text{s1}}| = \sqrt{22^2 + 26.70^2} = \sqrt{484 + 712.89} = \sqrt{1196.89} \approx 34.60\ \Omega$
+  - Phase: $\theta_1 = \arctan\left(\frac{26.70}{22}\right) \approx 50.51^\circ$
+  $$
+  \mathbf{Z}_{\text{s1}} = 34.60 \angle +50.51^\circ\ \Omega
+  $$
+
+  (Remember the [conversion formulas between rectangular and polar form](/en/fasori/numeri-complessi/#converting-between-the-two-forms))
+  <br />
+
+
+  #### 2. Parallel of the branches: sum of the admittances ($Y_{\text{tot}}$)
+
+  > **Golden rule:** for branches or components in **parallel**, add the **admittances** $\mathbf{Y}$ directly.
+
+  - **Admittance of branch 1 ($\mathbf{Y}_1$):**
+    $$
+    G_1 = \frac{R}{R^2 + X_L^2} = \frac{22}{1196.89} \approx 0.01838\text{ S}
+    $$
+    $$
+    B_1 = -\frac{X_L}{R^2 + X_L^2} = -\frac{26.70}{1196.89} \approx -0.02231\text{ S}
+    $$
+    $$
+    \mathbf{Y}_1 = \mathbf{0.01838 - j0.02231\text{ S}}
+    $$
+
+    (It is best to write it in rectangular form, because the next step is to add it to the admittance of branch 2.)
+
+  - **Admittance of branch 2 ($\mathbf{Y}_2$):**
+    $$
+    B_C = \omega C = 314.16 \cdot (120 \cdot 10^{-6}) \approx 0.03770\text{ S} \quad \implies \quad \mathbf{Y}_2 = \mathbf{0 + j0.03770\text{ S}}
+    $$
+
+  - **Total admittance ($\mathbf{Y}_{\text{tot}} = \mathbf{Y}_1 + \mathbf{Y}_2$):**
+    $$
+    \mathbf{Y}_{\text{tot}} = (0.01838 + 0) + j(-0.02231 + 0.03770) = \mathbf{0.01838 + j0.01539\text{ S}}
+    $$
+
+  
+
+  #### 3. Total impedance of the circuit ($\mathbf{Z}_{\text{tot}}$)
+
+  We convert the total admittance to polar form to obtain the equivalent impedance:
+  $$
+  |Y_{\text{tot}}| = \sqrt{0.01838^2 + 0.01539^2} = \sqrt{0.0003378 + 0.0002369} \approx 0.02397\text{ S}
+  $$
+  $$
+  \theta_Y = \arctan\left(\frac{0.01539}{0.01838}\right) \approx 39.94^\circ
+  $$
+  $$
+  \mathbf{Y}_{\text{tot}} = 0.02397 \angle +39.94^\circ\text{ S}
+  $$
+
+  <FiguraLato src="/images/circuiti/RLC_semplificato.svg" alt="Ohm's law in alternating current" larghezza='26rem'>
+    Simplified equivalent circuit with total impedance $\mathbf{Z}_{\text{tot}}$ and total current $\mathbf{I}$.
+  </FiguraLato>
+
+  The total impedance $\mathbf{Z}_{\text{tot}}$ is the reciprocal of the total admittance:
+  $$
+  \mathbf{Z}_{\text{tot}} = \frac{1}{\mathbf{Y}_{\text{tot}}} = \frac{1}{0.02397 \angle +39.94^\circ} = \mathbf{41.72 \angle -39.94^\circ\ \Omega}
+  $$
+
+  So we have reached a single equivalent impedance that represents the whole circuit, as if it were one two-terminal element. Now, thanks to phasors, computing the current is immediate.
+
+  #### 4. Total supplied current ($\mathbf{I}_{\text{tot}}$)
+
+  Dividing complex numbers (Ohm's law $\mathbf{I} = \frac{\mathbf{V}}{\mathbf{Z}}$) is **quick and clean in polar form**: divide the magnitudes and subtract the phases.
+
+  $$
+  \mathbf{I}_{\text{tot}} = \frac{\mathbf{V}}{\mathbf{Z}_{\text{tot}}} = \frac{230 \angle 0^\circ\text{ V}}{41.72 \angle -39.94^\circ\ \Omega} = \left(\frac{230}{41.72}\right) \angle \left(0^\circ - (-39.94^\circ)\right)
+  $$
+
+  <div style="text-align: center; margin: 1.25rem 0;">
+    $$
+    \mathbf{I}_{\text{tot}} = \mathbf{5.51 \angle +39.94^\circ\text{ A}}
+    $$
+  </div>
+
+  In analytical form, the total current is:
+  $$
+  \mathbf{I}_{\text{tot}} = 5.51 \cos(314.16 t + 39.94^\circ)\text{ A}
+  $$
+
+  <span style="font-size: 0.88rem; color: #666; display: block; margin-top: 0.5rem;">
+    <em>Physical interpretation:</em> the total current has a value of $5.51\text{ A}$ and <strong>leads</strong> the source voltage by <strong>$39.94^\circ$</strong>. The capacitive effect of the parallel capacitor outweighs the inductive part of the first branch.
+  </span>
+</div>

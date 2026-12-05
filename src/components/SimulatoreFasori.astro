@@ -3,12 +3,14 @@
 // Uso in MDX: import SimulatoreFasori from '../../../../components/SimulatoreFasori.astro';
 // <SimulatoreFasori />
 import 'katex/dist/katex.min.css';
+import { traduttore } from '../i18n';
+const t = traduttore(Astro.url.pathname);
 ---
 
 <div class="sim-fas-container" data-sim-fas>
   <div class="sim-fas-header">
-    <h3>Simulatore del diagramma fasoriale</h3>
-    <p>Trascina la freccia del fasore o avvia l'animazione per osservare come il vettore rotante genera la sinusoide nel tempo.</p>
+    <h3>{t('Simulatore del diagramma fasoriale', 'Phasor diagram simulator')}</h3>
+    <p>{t('Trascina la freccia del fasore o avvia l\'animazione per osservare come il vettore rotante genera la sinusoide nel tempo.', 'Drag the phasor arrow, or start the animation, to see how the rotating vector generates the sinusoid over time.')}</p>
   </div>
 
   <div class="sim-fas-grid">
@@ -27,46 +29,46 @@ import 'katex/dist/katex.min.css';
         width="700"
         height="380"
         role="img"
-        aria-label="Diagramma fasoriale e sinusoide proiettata nel tempo"
+        aria-label={t('Diagramma fasoriale e sinusoide proiettata nel tempo', 'Phasor diagram and the sinusoid it projects over time')}
       ></canvas>
 
-      <div class="sim-fas-formulas" aria-label="Rappresentazione del fasore">
+      <div class="sim-fas-formulas" aria-label={t('Rappresentazione del fasore', 'Phasor representation')}>
         <span class="formula" data-el="f-eq"></span>
       </div>
 
       <div class="sim-fas-status">
-        <span>Stato: <strong data-el="stato" class="fixed-val">In attesa</strong></span>
-        <span>Tempo t: <strong data-el="tempo" class="fixed-val">0.0 ms</strong></span>
+        <span>{t('Stato', 'Status')}: <strong data-el="stato" class="fixed-val">{t('In attesa', 'Idle')}</strong></span>
+        <span>{t('Tempo', 'Time')} t: <strong data-el="tempo" class="fixed-val">0.0 ms</strong></span>
       </div>
     </div>
 
     <!-- Pannello di Controllo -->
     <div class="sim-fas-controls-card">
-      <h4>Parametri fasore</h4>
+      <h4>{t('Parametri fasore', 'Phasor parameters')}</h4>
 
       <div class="control-group">
         <label>
-          <span>Ampiezza V<sub>m</sub>: <span data-el="lbl-vm">5 V</span></span>
+          <span>{t('Ampiezza', 'Amplitude')} V<sub>m</sub>: <span data-el="lbl-vm">5 V</span></span>
           <input type="range" data-el="range-vm" min="1" max="10" step="0.5" value="5" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Fase iniziale &phi;: <span data-el="lbl-phi">30&deg;</span></span>
+          <span>{t('Fase iniziale', 'Initial phase')} &phi;: <span data-el="lbl-phi">30&deg;</span></span>
           <input type="range" data-el="range-phi" min="-180" max="180" step="1" value="30" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Frequenza f: <span data-el="lbl-freq">50 Hz</span></span>
+          <span>{t('Frequenza', 'Frequency')} f: <span data-el="lbl-freq">50 Hz</span></span>
           <input type="range" data-el="range-freq" min="10" max="100" step="5" value="50" />
         </label>
       </div>
 
       <div class="actions">
-        <button data-el="btn-run" class="btn-primary" type="button">Avvia rotazione</button>
+        <button data-el="btn-run" class="btn-primary" type="button">{t('Avvia rotazione', 'Start rotation')}</button>
         <button data-el="btn-reset" class="btn-secondary" type="button">Reset</button>
       </div>
     </div>
@@ -290,6 +292,9 @@ import 'katex/dist/katex.min.css';
 <script>
   import katex from 'katex';
 
+  const EN = document.documentElement.lang === 'en';
+  const tr = (it: string, en: string) => (EN ? en : it);
+
   // Convenzione del fasore:
   //   true  -> v(t) = Vm·cos(ωt + φ)   (parte reale di Vm∠φ · e^{jωt})
   //   false -> v(t) = Vm·sin(ωt + φ)   (parte immaginaria)
@@ -406,8 +411,8 @@ import 'katex/dist/katex.min.css';
       ctx.fillStyle = '#45443f';
       ctx.font = `600 12px ${FONT}`;
       ctx.textAlign = 'left';
-      ctx.fillText('Piano complesso', 12, 22);
-      ctx.fillText('Dominio del tempo: v(t)', GX, 22);
+      ctx.fillText(tr('Piano complesso', 'Complex plane'), 12, 22);
+      ctx.fillText(tr('Dominio del tempo: v(t)', 'Time domain: v(t)'), GX, 22);
 
       ctx.strokeStyle = '#e2e0d8';
       ctx.lineWidth = 1;
@@ -566,8 +571,8 @@ import 'katex/dist/katex.min.css';
     function resetSim() {
       running = false;
       cancelAnimationFrame(animId);
-      btnRun.textContent = 'Avvia rotazione';
-      txtStato.textContent = 'In attesa';
+      btnRun.textContent = tr('Avvia rotazione', 'Start rotation');
+      txtStato.textContent = tr('In attesa', 'Idle');
       timeAcc = 0;
       txtTempo.textContent = '0.0 ms';
       leggiParametri();
@@ -640,12 +645,12 @@ import 'katex/dist/katex.min.css';
       if (running) {
         running = false;
         cancelAnimationFrame(animId);
-        btnRun.textContent = 'Riprendi rotazione';
-        txtStato.textContent = 'In pausa';
+        btnRun.textContent = tr('Riprendi rotazione', 'Resume rotation');
+        txtStato.textContent = tr('In pausa', 'Paused');
       } else {
         running = true;
-        btnRun.textContent = 'Pausa';
-        txtStato.textContent = 'Rotazione in corso...';
+        btnRun.textContent = tr('Pausa', 'Pause');
+        txtStato.textContent = tr('Rotazione in corso...', 'Rotating...');
         lastTs = performance.now();
         animId = requestAnimationFrame(loop);
       }
