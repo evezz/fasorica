@@ -1,0 +1,134 @@
+---
+title: The capacitor
+description: How capacitors work, their defining equations, charging, discharging and stored energy.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+The **capacitor** is a **reactive** electrical component able to **store electrical energy** in the form of an **electrostatic** field.
+ Unlike resistors, which dissipate energy as heat through the Joule effect, the capacitor is an **energy storage** element: it does not dissipate the energy, but gives it back to the circuit while discharging.
+
+It is used in almost every field of electronics and electrical engineering: from signal filters to power factor correction circuits, all the way to power supply systems and RAM memories.
+
+## Structure and operating principle
+
+An elementary capacitor (parallel-plate capacitor) is made of two parallel conducting plates of area $A$, separated by a layer of insulating material called the **dielectric**, of thickness $d$.
+When a potential difference $V$ is applied across the capacitor, a charge $+Q$ builds up on one plate and a charge $-Q$ on the other. The stored charge $Q$ is directly proportional to the applied voltage $V$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+Q = C \cdot V
+$$
+</div>
+
+The constant of proportionality $C$ is called the **capacitance** and is measured in **farads ($\text{F}$)**.
+
+### Capacitance of a parallel-plate capacitor
+
+ <FiguraLato src="/images/circuiti/condensatore.svg" alt="Structure of a parallel-plate capacitor" larghezza='14rem'>
+    Structure of a parallel-plate capacitor
+  </FiguraLato>
+
+The capacitance depends only on the geometry of the plates and on the physical properties of the dielectric:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+C = \varepsilon_0 \cdot \varepsilon_r \cdot \frac{A}{d} = \varepsilon \cdot \frac{A}{d} 
+$$
+</div>
+
+Where:
+- $\varepsilon_0 = 8.854 \times 10^{-12} \, \text{F/m}$ is the permittivity of free space.
+- $\varepsilon_r$ is the relative permeability of the insulating material.
+- $A$ is the area of the conducting plates in $\text{m}^2$.
+- $d$ is the distance between the plates in $\text{m}$.
+
+## Defining equation
+
+By definition, the current $i(t)$ through a capacitor is equal to the **derivative of the charge** with respect to time, that is, the rate at which the charge changes over time:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+i(t) = \frac{\text{d}q(t)}{\text{d}t}
+$$
+</div>
+
+The charge in the capacitor (which varies with time, so we now write it as $q(t)$) is given by
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+q(t) = C \cdot v(t)
+$$
+</div>
+
+To find the current in the capacitor, we differentiate the charge with respect to time, noting that the capacitance $C$ depends on the geometry of the capacitor and does not change over time:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{i(t) = C \cdot \frac{\text{d}v(t)}{\text{d}t}}
+$$
+</div>
+
+> This is the defining equation of the capacitor. Looking at it, we notice that the current is proportional to the derivative of the voltage.
+In other words, in a capacitor the current is largest when the voltage changes rapidly. If the voltage is constant $\left(\frac{\text{d}v(t)}{\text{d}t} = 0\right)$, the current is zero ($i(t) = 0$).
+For this reason, in DC the capacitor behaves like an open circuit, which makes sense because physically it is an insulating device that breaks the circuit.
+
+> The voltage across a capacitor **cannot change instantaneously** ($v(t)$ is a continuous function).
+ An instantaneous change in voltage $\left(\frac{\text{d}v}{\text{d}t} \to \infty \right)$ would require an infinite current, which is physically impossible.
+ For this reason, we say that the capacitor **opposes instantaneous changes in voltage**.
+
+Inverting the differential relationship, the voltage $v(t)$ across the capacitor at a generic instant $t$ is obtained by integrating the current:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v(t) = v(t_0) + \frac{1}{C} \int_{t_0}^{t} i(\tau) \, \text{d}\tau
+$$
+</div>
+
+## Stored energy
+
+The energy $E_C$ stored in the electrostatic field of the capacitor is obtained by integrating the instantaneous power $p(t) = v(t) \cdot i(t)$. Substituting the defining equation of the capacitor, we get:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1rem">
+$$
+E_C = \int_{0}^{t} v(\tau) \cdot i(\tau) \, \text{d}\tau = \int_{0}^{V} C \cdot v \, \text{d}v = \frac{1}{2} C V^2
+$$
+</div>
+
+Using the relation $Q = C \cdot V$, the energy, expressed in **joules ($\text{J}$)**, can also be written as:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1rem">
+$$
+E_C = \frac{1}{2} C V^2 = \frac{1}{2} \frac{Q^2}{C} = \frac{1}{2} Q V
+$$
+</div>
+
+## Connecting several capacitors
+
+### Capacitors in parallel
+
+When two or more capacitors have the same voltage $V$ across them, the equivalent capacitance $C_{eq}$ is equal to the **sum of the individual capacitances**, because the conducting plates of capacitors in parallel behave like a single plate whose area is the sum of the individual areas:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+C_{eq} = C_1 + C_2 + \dots + C_n
+$$
+</div>
+
+### Capacitors in series
+
+When capacitors are connected in series, the charge $Q$ stored on each of them is the same. The reciprocal of the equivalent capacitance is equal to the sum of the reciprocals of the individual capacitances:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+\frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n}
+$$
+</div>
+
+In the special case of just **two** capacitors in series:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+C_{eq} = \frac{C_1 \cdot C_2}{C_1 + C_2}
+$$
+</div>

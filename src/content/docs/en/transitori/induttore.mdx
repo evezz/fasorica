@@ -1,0 +1,128 @@
+---
+title: The inductor
+description: How inductors work, their defining equation, stored energy and how to connect them.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+The **inductor** is a **reactive** electrical component able to **store electrical energy** in the form of a **magnetic** field.
+Together with capacitors, it makes up one of the two fundamental families of energy storage elements in electrical engineering.
+
+It is used in many circuits, including frequency filters, transformers, switching converters (DC-DC) and electric motors.
+
+## Structure and operating principle
+
+An elementary inductor is made of a conducting wire wound into turns (often around a core of ferromagnetic material, or simply in air).
+
+When a current $i$ flows through the conductor, it generates a magnetic field proportional to the current itself. The total magnetic flux $\Phi$ linked with the circuit is directly proportional to the current $i$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+\Phi = L \cdot i
+$$
+</div>
+
+The constant of proportionality $L$ is called the **inductance** (or coefficient of self-induction) and is measured in **henries ($\text{H}$)**.
+
+### Inductance of a solenoid
+
+<FiguraLato src="/images/circuiti/induttore.svg" alt="Structure of a solenoid inductor" larghezza='20rem'>
+  Structure of a solenoid inductor
+</FiguraLato>
+
+For an ideal cylindrical solenoid of length $l$, cross-section $A$ and made of $N$ turns:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+L = \mu_0 \cdot \mu_r \cdot \frac{N^2 \cdot A}{l} = \mu \cdot \frac{N^2 \cdot A}{l}
+$$
+</div>
+
+Where:
+- $\mu_0 = 4\pi \times 10^{-7} \, \text{H/m}$ is the permeability of free space.
+- $\mu_r$ is the relative permeability of the core.
+- $N$ is the number of turns.
+- $A$ is the cross-sectional area of the solenoid in $\text{m}^2$.
+- $l$ is the length of the solenoid in $\text{m}$.
+
+## Defining equation
+
+According to the **Faraday-Neumann-Lenz law**, a change over time in the magnetic flux induces across the inductor a voltage $v(t)$ proportional to the derivative of the flux with respect to time:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v(t) = \frac{\text{d}\Phi(t)}{\text{d}t}
+$$
+</div>
+
+Since the inductance $L$ depends only on the geometry and the material and does not change over time, differentiating the relation $\Phi(t) = L \cdot i(t)$ gives the defining equation of the inductor:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{v(t) = L \cdot \frac{\text{d}i(t)}{\text{d}t}}
+$$
+</div>
+
+> This is the defining equation of the inductor. Looking at it, we notice that the voltage is proportional to the derivative of the current.
+In other words, a voltage appears across the inductor only when the current changes over time. If the current is constant $\left(\frac{\text{d}i(t)}{\text{d}t} = 0\right)$, the voltage is zero ($v(t) = 0$).
+For this reason, in steady state (direct current) the inductor behaves like a **short circuit** (a plain wire of negligible resistance).
+
+> The current through an inductor **cannot change instantaneously** ($i(t)$ is a continuous function).
+An instantaneous change in current $\left(\frac{\text{d}i}{\text{d}t} \to \infty \right)$ would require an infinite voltage across it, which is physically impossible.
+For this reason, we say that the inductor **opposes instantaneous changes in current** (the dual behaviour of the [capacitor](/en/transitori/condensatore), which opposes changes in voltage).
+
+Inverting the differential relationship, the current $i(t)$ through the inductor at a generic instant $t$ is obtained by integrating the voltage:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+i(t) = i(t_0) + \frac{1}{L} \int_{t_0}^{t} v(\tau) \, \text{d}\tau
+$$
+</div>
+
+## Stored energy
+
+The energy $E_L$ stored in the magnetic field of the inductor is obtained by integrating the instantaneous power $p(t) = v(t) \cdot i(t)$. Substituting the defining equation, we get:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1rem">
+$$
+E_L = \int_{0}^{t} v(\tau) \cdot i(\tau) \, \text{d}\tau = \int_{0}^{I} L \cdot i \, \text{d}i = \frac{1}{2} L I^2
+$$
+</div>
+
+Using the relation $\Phi = L \cdot I$, the energy, expressed in **joules ($\text{J}$)**, can also be written as:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1rem">
+$$
+E_L = \frac{1}{2} L I^2 = \frac{1}{2} \frac{\Phi^2}{L} = \frac{1}{2} \Phi I
+$$
+</div>
+
+## Connecting several inductors
+
+### Inductors in series
+
+When two or more inductors that are not magnetically coupled carry the same current $i$, the equivalent inductance $L_{eq}$ is equal to the **sum of the individual inductances** (just like resistors):
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+L_{eq} = L_1 + L_2 + \dots + L_n
+$$
+</div>
+
+### Inductors in parallel
+
+When inductors have the same voltage $v$ across them, the reciprocal of the equivalent inductance is equal to the sum of the reciprocals of the individual inductances:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+\frac{1}{L_{eq}} = \frac{1}{L_1} + \frac{1}{L_2} + \dots + \frac{1}{L_n}
+$$
+</div>
+
+In the special case of just **two** inductors in parallel:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+L_{eq} = \frac{L_1 \cdot L_2}{L_1 + L_2}
+$$
+</div>
