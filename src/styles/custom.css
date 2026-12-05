@@ -190,9 +190,10 @@ body .page main h1#_top {
    SIDEBAR
    ========================================================= */
 
+/* la navbar in alto ha i suoi colori: qui si parla solo delle barre della pagina */
 body .page nav h2,
 body .page nav h3,
-body .page nav a {
+body .page nav:not(.fasorica-nav, .fa-lingue, .fa-menu) a {
   color: var(--fa-text) !important;
 }
 
@@ -240,9 +241,9 @@ body .page .lz .lz-filtri {
   margin: 0 !important;
   padding: 3px !important;
 
-  background: #f8f7f3 !important;
+  background: var(--fa-surface) !important;
 
-  border: 1px solid #dedbd4 !important;
+  border: 1px solid var(--fa-border) !important;
   border-radius: 8px !important;
 
   box-shadow: none !important;
@@ -263,7 +264,7 @@ body .page .lz .lz-filtri button {
   font-weight: 500 !important;
   line-height: 1 !important;
 
-  color: #686661 !important;
+  color: var(--fa-text-muted) !important;
   background: transparent !important;
 
   border: 0 !important;
@@ -278,13 +279,13 @@ body .page .lz .lz-filtri button {
 }
 
 body .page .lz .lz-filtri button:hover {
-  color: #252525 !important;
-  background: #eeece7 !important;
+  color: var(--fa-text) !important;
+  background: var(--fa-surface-hover) !important;
 }
 
 body .page .lz .lz-filtri button[aria-pressed='true'] {
-  color: #f3f1ec !important;
-  background: #45443f !important;
+  color: var(--fa-page) !important;
+  background: var(--fa-accent) !important;
 
   border: 0 !important;
   box-shadow: none !important;
@@ -356,9 +357,9 @@ body .page .lz .lz-controlli input.lz-cerca {
   padding: 0 !important;
 }
 
-/* intestazioni delle tabelle: testo scuro su fondo chiaro */
+/* intestazioni delle tabelle: fondo appena diverso dalla pagina */
 .sl-markdown-content th {
-  background: #ece9e2 !important;
+  background: var(--fa-th, #ece9e2) !important;
   color: var(--fa-text) !important;
 }
 

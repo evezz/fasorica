@@ -74,6 +74,7 @@ import 'katex/dist/katex.min.css';
 
 <style>
   .sim-sin-container {
+    container-type: inline-size;
     background: var(--fa-surface, #f8f7f3);
     border: 1px solid var(--fa-border, #dedbd4);
     border-radius: 12px;
@@ -103,7 +104,8 @@ import 'katex/dist/katex.min.css';
     align-items: center;
   }
 
-  @media (max-width: 900px) {
+  /* conta la larghezza del riquadro, non quella dello schermo */
+  @container (max-width: 640px) {
     .sim-sin-grid {
       grid-template-columns: minmax(0, 1fr);
       align-items: stretch;

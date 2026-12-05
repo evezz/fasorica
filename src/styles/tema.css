@@ -1,0 +1,146 @@
+/* =========================================================
+   FASORICA — COLORI DEL TEMA CHIARO E SCURO
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --nav-sfondo: #f8f7f3;
+  --nav-bordo: #e8e5df;
+  --nav-bordo-forte: #dedbd4;
+  --nav-testo: #252525;
+  --nav-link: #55534f;
+
+  --fa-link-hover: #1e40af;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --nav-sfondo: #1f1f1d;
+  --nav-bordo: #32312e;
+  --nav-bordo-forte: #403f3a;
+  --nav-testo: #eceae5;
+  --nav-link: #b9b6ae;
+
+  --fa-link-hover: #9db8ff;
+
+  /* lezioni e indice */
+  --fa-page: #181817;
+  --fa-sheet: #1b1b1a;
+  --fa-text: #e8e6e1;
+  --fa-text-muted: #aeaba3;
+  --fa-text-light: #99968f;
+  --fa-border: #403f3a;
+  --fa-border-light: #32312e;
+  --fa-surface: #222220;
+  --fa-surface-hover: #2d2c29;
+  --fa-accent: #d8d5ce;
+  --fa-accent-soft: #2d2c29;
+  --fa-card: #20201e;
+  --fa-warn-soft: #322a1b;
+  --fa-warn-border: #5c4b2b;
+  --fa-th: #2a2926;
+
+  --sl-color-accent-low: #33322e;
+  --sl-color-accent: #b9b6ae;
+  --sl-color-accent-high: #eceae5;
+
+  /* pagine Chi sono, Contatti, Privacy */
+  --pi-page: #181817;
+  --pi-sheet: #1b1b1a;
+  --pi-ink: #e8e6e1;
+  --pi-muted: #aeaba3;
+  --pi-rule: #3a3935;
+  --pi-graphite: #cdcac3;
+  --pi-signal: #8fadff;
+}
+
+:root[data-theme='dark'] .pi-pulsante.pieno {
+  color: #181817;
+}
+
+
+/* =========================================================
+   FIGURE E SIMULATORI NEL TEMA SCURO
+   Restano disegnati con i colori chiari e vengono invertiti:
+   il bianco diventa quasi nero, il nero quasi bianco, le tinte restano.
+   ========================================================= */
+
+:root[data-theme='dark'] .sl-markdown-content :is(
+  img,
+  svg[role='img'],
+  .pn-figure,
+  .sim-cx-container,
+  .sim-fas-container,
+  .sim-rc-container,
+  .sim-rl-container,
+  .sim-sin-container,
+  .rcf
+) {
+  color-scheme: light;
+
+  --fa-page: #f3f1ec;
+  --fa-sheet: #faf9f6;
+  --fa-text: #252525;
+  --fa-text-muted: #686661;
+  --fa-text-light: #77746e;
+  --fa-border: #dedbd4;
+  --fa-border-light: #e8e5df;
+  --fa-surface: #f8f7f3;
+  --fa-surface-hover: #eeece7;
+  --fa-accent: #45443f;
+  --fa-accent-soft: #ecebe5;
+  --fa-card: #ffffff;
+  --fa-warn-soft: #f7eddf;
+  --fa-warn-border: #e3cfae;
+  --fa-th: #ece9e2;
+
+  --sl-color-white: #17181c;
+  --sl-color-gray-1: #24272f;
+  --sl-color-gray-2: #353841;
+  --sl-color-gray-3: #555861;
+  --sl-color-gray-4: #888b96;
+  --sl-color-gray-5: #c0c2c7;
+  --sl-color-gray-6: #eceef2;
+  --sl-color-black: #ffffff;
+  --sl-color-text: #252525;
+  --sl-color-text-accent: #252525;
+  --sl-color-hairline: #dedbd4;
+  --sl-color-hairline-light: #e8e5df;
+  --sl-color-accent-low: #e9e6df;
+  --sl-color-accent: #55534f;
+  --sl-color-accent-high: #252525;
+
+  color: #252525;
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* una figura dentro un riquadro già invertito non va invertita di nuovo */
+:root[data-theme='dark'] .sl-markdown-content :is(
+  .pn-figure,
+  .sim-cx-container,
+  .sim-fas-container,
+  .sim-rc-container,
+  .sim-rl-container,
+  .sim-sin-container,
+  .rcf
+) :is(img, svg[role='img'], .pn-figure) {
+  filter: none;
+}
+
+/* colori scritti direttamente nelle lezioni */
+:root[data-theme='dark'] .sl-markdown-content summary,
+:root[data-theme='dark'] .sl-markdown-content [style*='color: rgb(37, 37, 37)'],
+:root[data-theme='dark'] .sl-markdown-content [style*='color:#252525'],
+:root[data-theme='dark'] .sl-markdown-content [style*='color: #252525'] {
+  color: var(--fa-text) !important;
+}
+
+:root[data-theme='dark'] .sl-markdown-content [style*='color: #666'] {
+  color: var(--fa-text-muted) !important;
+}
+
+:root[data-theme='dark'] .katex [style*='color:red'] { color: #ff8a80 !important; }
+:root[data-theme='dark'] .katex [style*='color:blue'] { color: #8fadff !important; }
+:root[data-theme='dark'] .katex [style*='color:green'] { color: #6fd08c !important; }

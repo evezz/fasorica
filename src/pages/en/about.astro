@@ -1,0 +1,79 @@
+---
+import PaginaInfo from '../../layouts/PaginaInfo.astro';
+import FasoreSinusoide from '../../components/FasoreSinusoide.astro';
+
+const presentazione: string[] = [
+   'My name is Emanuele and I study Electronic Engineering in Brescia.',
+   'I created Fasorica because I like helping others and learning from their questions. Also, electronics is largely overlooked by Italian students, so I hope to introduce the subject even to people who don’t study it.',
+];
+
+const metodo = [
+  { titolo: 'The idea first', testo: 'We start from the physical meaning: what happens in the circuit and why we care.' },
+  { titolo: 'The steps', testo: 'The maths is worked out in full, one step at a time, so you can redo it on your own.' },
+  { titolo: 'Then it’s your turn', testo: 'Worked exercises and interactive simulations let you check that you’ve understood.' },
+];
+---
+
+<PaginaInfo titolo="About" descrizione="What Fasorica is, who it is for and how its electronics lessons are designed.">
+
+  <header class="pi-testa">
+    <div>
+      <h1>About me</h1>
+      <p class="pi-apertura">
+        On Fasorica I write electronics lessons and exercises for high school and early university
+        students.
+      </p>
+    </div>
+    <FasoreSinusoide lingua="en" />
+  </header>
+
+  {presentazione.length > 0 && (
+    <section class="pi-sezione">
+      <h2>Who writes</h2>
+      <div class="pi-testo">
+        {presentazione.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+  )}
+
+  <section class="pi-sezione">
+    <h2>Why Fasorica</h2>
+    <div class="pi-testo">
+      <p>
+        Electronics seems hard when formulas arrive before ideas, or when the maths appears out of nowhere.
+      </p>
+      <p>
+        Fasorica tries to avoid both: intuitive explanations and clear mathematical steps! (or at
+        least I try)
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>How the lessons work</h2>
+    <ul class="pi-voci">
+      {metodo.map((m) => (
+        <li>
+          <h3>{m.titolo}</h3>
+          <p>{m.testo}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>If something looks wrong</h2>
+    <div class="pi-testo">
+      <p>
+        The lessons are reviewed, but a mistake can always slip through (my professor wouldn’t approve, though).{' '}
+        <a href="/en/contact/">Let me know</a>: it’s the most useful way to improve the site.
+      </p>
+    </div>
+  </section>
+
+  <div class="pi-azioni">
+    <a class="pi-pulsante pieno" href="/en/lezioni/">Go to the lessons</a>
+    <a class="pi-pulsante" href="/en/contact/">Write to me</a>
+  </div>
+
+</PaginaInfo>

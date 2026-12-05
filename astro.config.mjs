@@ -26,7 +26,7 @@ export default defineConfig({
                     tag: 'meta',
                     attrs: {
                         name: 'color-scheme',
-                        content: 'light',
+                        content: 'light dark',
                     },
                 },
                 {

@@ -1,10 +1,6 @@
 ---
-// Fasorica ha un solo tema, quello chiaro.
-// Senza questo override Starlight segue il tema del dispositivo: con il tema scuro attivo
-// il bordo della barra sinistra diventa nero e il menu da cellulare è illeggibile.
+// Sostituisce la gestione del tema di Starlight con quella comune a tutto il sito.
+import ScriptTema from '../ScriptTema.astro';
 ---
 
-<script is:inline>
-  document.documentElement.dataset.theme = 'light';
-  window.StarlightThemeProvider = { updatePickers() {} };
-</script>
+<ScriptTema />

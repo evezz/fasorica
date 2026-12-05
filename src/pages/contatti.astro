@@ -42,7 +42,7 @@ const motivi = [
 
   <div class="pi-email">
     <a class="pi-indirizzo" href={`mailto:${email}`}>{email}</a>
-    <button type="button" class="pi-pulsante" data-copia={email} aria-live="polite">Copia indirizzo</button>
+    <button type="button" class="pi-pulsante" data-copia={email} data-fatto="Indirizzo copiato" data-errore="Copia non riuscita: selezionalo a mano" aria-live="polite">Copia indirizzo</button>
   </div>
 
   <section class="pi-sezione">
@@ -74,13 +74,15 @@ const motivi = [
 <script>
   const bottone = document.querySelector<HTMLButtonElement>('[data-copia]');
 
+  const iniziale = bottone?.textContent ?? '';
+
   bottone?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(bottone.dataset.copia ?? '');
-      bottone.textContent = 'Indirizzo copiato';
+      bottone.textContent = bottone.dataset.fatto ?? '';
     } catch {
-      bottone.textContent = 'Copia non riuscita: selezionalo a mano';
+      bottone.textContent = bottone.dataset.errore ?? '';
     }
-    setTimeout(() => (bottone.textContent = 'Copia indirizzo'), 2500);
+    setTimeout(() => (bottone.textContent = iniziale), 2500);
   });
 </script>

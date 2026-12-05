@@ -2,6 +2,8 @@
 // Layout delle pagine del sito che non sono lezioni (Chi sono, Contatti, Privacy):
 // solo la navbar, nessuna barra laterale.
 import Navbar from '../components/Navbar.astro';
+import ScriptTema from '../components/ScriptTema.astro';
+import { linguaDi, menu, pagine } from '../i18n';
 import '../styles/pagine.css';
 
 interface Props {
@@ -11,13 +13,16 @@ interface Props {
 }
 
 const { titolo, descrizione, noindex = false } = Astro.props;
+const lingua = linguaDi(Astro.url.pathname);
+const voci = [{ nome: lingua === 'it' ? 'Lezioni' : 'Lessons', href: pagine.lezioni[lingua] }, ...menu[lingua]];
 ---
 
-<html lang="it">
+<html lang={lingua}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <ScriptTema />
     <title>{titolo} | Fasorica</title>
     <meta name="description" content={descrizione} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -32,11 +37,8 @@ const { titolo, descrizione, noindex = false } = Astro.props;
     </main>
 
     <footer class="pi-piede">
-      <nav class="pi-piede-interno" aria-label="Pagine del sito">
-        <a href="/it/lezioni/">Lezioni</a>
-        <a href="/chi-sono/">Chi sono</a>
-        <a href="/contatti/">Contatti</a>
-        <a href="/privacy/">Privacy</a>
+      <nav class="pi-piede-interno" aria-label={lingua === 'it' ? 'Pagine del sito' : 'Site pages'}>
+        {voci.map((v) => <a href={v.href}>{v.nome}</a>)}
       </nav>
     </footer>
   </body>
