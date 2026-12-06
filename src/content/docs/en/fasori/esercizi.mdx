@@ -1,0 +1,559 @@
+---
+title: Exercises - Alternating current and phasors
+description: Exercises
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects some worked exercises on sinusoidal steady state: parameters of sinusoidal signals, phasors, impedance and admittance, AC power and power factor correction.
+
+We have already covered [sinusoidal signals](/en/fasori/segnali-sinusoidali/), [phasors](/en/fasori/fasori/) and [impedance](/en/fasori/impedenza/). See the theory lessons for the formulas and explanations. On this page we simply work through some practical exercises.
+
+## Exercise 3.1
+The sinusoidal voltage $v(t) = 10 \sin\left(2000\pi\, t + 30^\circ\right)\, \text{V}$ is given, with $t$ in seconds. Find:
+1. the amplitude, angular frequency, frequency, period and initial phase;
+2. the RMS value and the average value over a positive half-period;
+3. the value of the voltage at $t = 0$ and $t = 0.25\, \text{ms}$;
+4. the phase shift with respect to the current $i(t) = 5 \sin\left(2000\pi\, t - 60^\circ\right)\, \text{mA}$, stating which of the two quantities leads and converting the phase shift into a time interval.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Signal parameters**:
+        We compare $v(t)$ with the general form $V_M \sin(\omega t + \varphi)$ and read off the amplitude $V_M$ and the initial phase $\varphi$ directly:
+        $$
+        \boxed{V_M = 10\, \text{V}}
+        \qquad
+        \boxed{\varphi = 30^\circ}
+        $$
+        The angular frequency is:
+        $$
+        \omega = 2000\pi\, \text{rad/s} = 6283\, \text{rad/s}
+        $$
+        From it we get the frequency $f$ and the period $T$, since $\omega = 2\pi f$:
+        $$
+        \boxed{f = \frac{\omega}{2\pi} = \frac{2000\pi}{2\pi} = 1000\, \text{Hz} = 1\, \text{kHz}}
+        \qquad
+        \boxed{T = \frac{1}{f} = 1\, \text{ms}}
+        $$
+        >The phase is given in degrees, while $\omega t$ is in radians. To add them it is best to always express the angle $\omega t$ in degrees: in one period the angle swept is $360^\circ$, so
+        $$
+        \omega t = 360^\circ \cdot \frac{t}{T}
+        $$
+    * **RMS value**:
+        $$
+        \boxed{V = \frac{V_M}{\sqrt{2}} = \frac{10\, \text{V}}{1.414} = 7.07\, \text{V}}
+        $$
+        It is the value of the DC voltage that dissipates in a resistor the same average power as the sinusoidal voltage.
+    * **Average value over a half-period**:
+        Over a whole period the average value is zero, because the positive area cancels the negative one. It therefore makes sense to compute it over a half-period in which the voltage is positive, that is between two consecutive zero crossings. Moving the time origin to the start of that half-period, the voltage becomes $V_M \sin(\omega t)$ with $t$ from $0$ to $T/2$ (the result does not depend on the initial phase):
+        $$
+        V_{med} = \frac{1}{T/2} \int_0^{T/2} V_M \sin(\omega t)\, dt
+        = \frac{2 V_M}{T} \left[-\frac{\cos(\omega t)}{\omega}\right]_0^{T/2}
+        = \frac{2 V_M}{T\, \omega} \left[1 - \cos\!\left(\omega\, \frac{T}{2}\right)\right]
+        $$
+        Since $\omega T = 2\pi$, we have $\omega\, \dfrac{T}{2} = \pi$ and $\cos\pi = -1$: the bracket equals $2$ and $T\, \omega = 2\pi$. So:
+        $$
+        \boxed{V_{med} = \frac{2 V_M}{2\pi} \cdot 2 = \frac{2 V_M}{\pi} = \frac{20}{\pi}\, \text{V} = 6.37\, \text{V}}
+        $$
+        Average value, RMS value and amplitude are in increasing order: $6.37\, \text{V} \lt 7.07\, \text{V} \lt 10\, \text{V}$.
+    * **Instantaneous values**:
+        At $t = 0$ the argument of the sine is just the initial phase:
+        $$
+        \boxed{v(0) = 10 \sin 30^\circ = 10 \cdot 0.5 = 5\, \text{V}}
+        $$
+        At $t = 0.25\, \text{ms}$ we first compute the angle swept: $\omega t = 360^\circ \cdot \dfrac{0.25\, \text{ms}}{1\, \text{ms}} = 90^\circ$. Adding the initial phase, the argument is $90^\circ + 30^\circ = 120^\circ$:
+        $$
+        \boxed{v(0.25\, \text{ms}) = 10 \sin 120^\circ = 10 \cdot 0.866 = 8.66\, \text{V}}
+        $$
+    * **Phase shift with respect to the current**:
+        The two quantities have the same angular frequency, so the phase shift is the difference between the initial phases:
+        $$
+        \boxed{\varphi_v - \varphi_i = 30^\circ - \left(-60^\circ\right) = 90^\circ}
+        $$
+        The phase shift is positive: the voltage **leads** the current by $90^\circ$ (equivalently, the current lags the voltage by $90^\circ$). In terms of time, $90^\circ$ is a quarter of a period:
+        $$
+        \Delta t = T \cdot \frac{90^\circ}{360^\circ} = \frac{T}{4} = 250\, \mu\text{s}
+        $$
+        that is, the current reaches its maximum $250\, \mu\text{s}$ after the voltage.
+</div>
+</details>
+
+## Exercise 3.2
+{/*
+  DISEGNO sinusoidale-es2.svg: due generatori sinusoidali in serie
+  - Due generatori di tensione sinusoidale (cerchio con una "~" dentro) disegnati uno sopra l'altro, entrambi con il + in alto, collegati in serie da un filo verticale.
+  - Generatore superiore: v1(t) = 12 sin(ωt + 30°) V. Generatore inferiore: v2(t) = 5 sin(ωt - 60°) V.
+  - Dal + del generatore superiore parte un filo verso destra che termina nel morsetto A (pallino vuoto). Dal - del generatore inferiore parte un filo verso destra che termina nel morsetto B (pallino vuoto). I due morsetti restano aperti.
+  - Da segnare: la tensione v(t) fra A e B con una freccia a destra dei morsetti, con la punta verso A (+ in A).
+*/}
+  <Figura src="/images/circuiti/fasori-es2.svg" alt="Sinusoidal steady state - Exercise 2" larghezza='20rem'>
+    Exercise 3.2.
+  </Figura>
+Two sinusoidal voltage sources, with the same angular frequency $\omega$, are connected in series as in the figure. Their voltages are
+$$
+v_1(t) = 12 \sin(\omega t + 30^\circ)\, \text{V}
+\qquad \text{and} \qquad
+v_2(t) = 5 \sin(\omega t - 60^\circ)\, \text{V}
+$$
+Find:
+1. the phasors $\mathbf{V}_1$ and $\mathbf{V}_2$, in polar and in rectangular form;
+2. the phasor $\mathbf{V}$ of the total voltage and the time function $v(t) = v_1(t) + v_2(t)$;
+3. the value of the three voltages at $t = 0$, to check the result;
+4. why the amplitude of $v(t)$ is not $12 + 5 = 17\, \text{V}$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    Adding two sinusoids with different amplitudes and phases directly would require the angle addition formulas for sine and cosine. With phasors the problem becomes a simple sum of two complex numbers.
+
+    * **From time to phasors**:
+        The two voltages have the same angular frequency, so they differ only in amplitude and phase, and their sum is still a sinusoid with that angular frequency. The phasors in polar form can be read directly from the time functions:
+        $$
+        \mathbf{V}_1 = 12 \angle 30^\circ\, \text{V}
+        \qquad
+        \mathbf{V}_2 = 5 \angle -60^\circ\, \text{V}
+        $$
+        We convert them to rectangular form with $a = M \cos\varphi$ and $b = M \sin\varphi$:
+        $$
+        \begin{aligned}
+        \mathbf{V}_1 &= 12 \left(\cos 30^\circ + j \sin 30^\circ\right) = 12 \left(0.866 + j\, 0.5\right) = 10.39 + j\, 6.00\, \text{V} \\
+        \mathbf{V}_2 &= 5 \left(\cos(-60^\circ) + j \sin(-60^\circ)\right) = 5 \left(0.5 - j\, 0.866\right) = 2.50 - j\, 4.33\, \text{V}
+        \end{aligned}
+        $$
+    * **Phasor of the total voltage**:
+        By [Kirchhoff's voltage law](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl), in the series connection $v = v_1 + v_2$. The correspondence between signal and phasor is linear (the sum of the signals corresponds to the sum of the phasors), so $\mathbf{V} = \mathbf{V}_1 + \mathbf{V}_2$. To add them we use the rectangular form, because addition is then very easy: just add the real parts and the imaginary parts separately:
+        $$
+        \mathbf{V} = (10.39 + 2.50) + j\,(6.00 - 4.33) = 12.89 + j\, 1.67\, \text{V}
+        $$
+        We go back to polar form. The magnitude is:
+        $$
+        |\mathbf{V}| = \sqrt{12.89^2 + 1.67^2} = \sqrt{166.2 + 2.8} = \sqrt{169.0} = 13.0\, \text{V}
+        $$
+        The real part is positive, so the number lies in the first quadrant and the arctangent needs no correction:
+        $$
+        \varphi = \arctan\frac{1.67}{12.89} = \arctan 0.1295 = 7.38^\circ
+        $$
+        $$
+        \boxed{\mathbf{V} = 13 \angle 7.38^\circ\, \text{V}
+        \qquad\Longrightarrow\qquad
+        v(t) = 13 \sin(\omega t + 7.38^\circ)\, \text{V}}
+        $$
+    * **Check at $t = 0$**:
+        At $t = 0$ the voltages are:
+        $$
+        v_1(0) = 12 \sin 30^\circ = 6.00\, \text{V}
+        \qquad
+        v_2(0) = 5 \sin(-60^\circ) = -4.33\, \text{V}
+        \qquad
+        v_1(0) + v_2(0) = 1.67\, \text{V}
+        $$
+        From the result obtained with phasors: $v(0) = 13 \sin 7.38^\circ = 13 \cdot 0.1285 = 1.67\, \text{V}$. The two values agree.
+    * **Why not $12 + 5 = 17\, \text{V}$**:
+        The two voltages do not reach their maximum at the same instant. $v_1$ peaks at $\omega t = 60^\circ$ and $v_2$ at $\omega t = 150^\circ$: the phase shift is $30^\circ - (-60^\circ) = 90^\circ$. The two voltages are therefore **perpendicular** (or "in quadrature").
+
+        <Figura src="/images/circuiti/sinusoidale-es2-grafici.svg" alt="Voltages v1 and v2 and their sum v as functions of ωt, exercise 3.2" larghezza='36rem'>
+            Exercise 3.2: the voltages $v_1(t)$, $v_2(t)$ and their sum $v(t)$ as functions of $\omega t$, with the values at $t = 0$.
+        </Figura>
+ 
+        The plot of $v(t)$ is obtained by adding $v_1$ and $v_2$ point by point: at $t = 0$ we read $6.00 - 4.33 = 1.67\, \text{V}$, exactly the value of $13 \sin 7.38^\circ$. The maximum of $v$, $13\, \text{V}$, occurs at $\omega t = 82.62^\circ$, between the maximum of $v_1$ ($60^\circ$) and that of $v_2$ ($150^\circ$), and closer to the first because $v_1$ has the larger amplitude.
+
+    > **Careful**: amplitudes add up only if the voltages are *in phase* (phase shift $0^\circ$, amplitude $17\, \text{V}$). If they are in *antiphase* (phase shift $180^\circ$) they subtract (amplitude $12 - 5 = 7\, \text{V}$). In all other cases the result lies in between and can only be found with phasors.
+</div>
+</details>
+
+## Exercise 3.3
+{/*
+  DISEGNO sinusoidale-es3.svg: circuito RLC serie, una sola maglia rettangolare
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro) vg(t) = 20 sin(1000 t) V, con il + in alto.
+  - Lato superiore, da sinistra a destra: resistore R = 100 Ω e induttore L = 100 mH, in serie.
+  - Lato destro: condensatore C = 5 µF in verticale.
+  - Lato inferiore: filo che chiude la maglia, con il simbolo di massa sotto il generatore.
+  - Da segnare: la corrente i con una freccia sul lato superiore, verso destra, vicino al generatore. Sopra R e sopra L le tensioni vR e vL, con una freccia da sinistra a destra (+ a sinistra). Accanto a C la tensione vC, con la freccia verso l'alto (+ in alto).
+*/}
+  <Figura src="/images/circuiti/fasori-es3.svg" alt="Sinusoidal steady state - Exercise 3" larghezza='30rem'>
+    Exercise 3.3.
+  </Figura>
+The circuit in the figure is fed by a sinusoidal source $v_g(t) = 20 \sin(1000\, t)\, \text{V}$, with $t$ in seconds. With $R = 100\, \Omega$, $L = 100\, \text{mH}$ and $C = 5\, \mu\text{F}$ find, in sinusoidal steady state:
+1. the impedances of the three components and the total impedance $\mathbf{Z}$ seen by the source, in rectangular and polar form;
+2. whether the circuit behaves inductively or capacitively;
+3. the phasor and the time function of the current $i(t)$;
+4. the phasors and time functions of the voltages $v_R$, $v_L$ and $v_C$;
+5. the check of Kirchhoff's voltage law with phasors, commenting on the value of $V_C$ compared with that of the source.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Source phasor and angular frequency**:
+        From the time function $v_g(t) = 20 \sin(1000\, t)$ we read the amplitude, the angular frequency and the phase (zero):
+        $$
+        \mathbf{V}_g = 20 \angle 0^\circ\, \text{V}
+        \qquad
+        \omega = 1000\, \text{rad/s}
+        $$
+    * **Impedances**:
+        With the angular frequency just read (recalling that $\mu\text{F} = 10^{-6}\, \text{F}$ and $\text{mH} = 10^{-3}\, \text{H}$):
+        $$
+        \begin{aligned}
+        \mathbf{Z}_R &= R = 100\, \Omega \\
+        \mathbf{Z}_L &= j\omega L = j \cdot 1000 \cdot 0.1 = j\, 100\, \Omega \\
+        \mathbf{Z}_C &= \frac{1}{j\omega C} = -\frac{j}{\omega C} = -\frac{j}{1000 \cdot 5 \cdot 10^{-6}} = -\frac{j}{0.005} = -j\, 200\, \Omega
+        \end{aligned}
+        $$
+        The reactance of the inductor is $X_L = +100\, \Omega$, that of the capacitor $X_C = -200\, \Omega$.
+        The three components are in series, so the impedances add up, like resistances in DC. We add in rectangular form:
+        $$
+        \mathbf{Z} = \mathbf{Z}_R + \mathbf{Z}_L + \mathbf{Z}_C = 100 + j\, 100 - j\, 200 = 100 - j\, 100\, \Omega
+        $$
+        For the polar form we compute magnitude and phase (the real part is positive, so no correction to the phase):
+        $$
+        |\mathbf{Z}| = \sqrt{100^2 + (-100)^2} = 100\sqrt{2} = 141.4\, \Omega
+        \qquad
+        \varphi = \arctan\frac{-100}{100} = -45^\circ
+        $$
+        $$
+        \boxed{\mathbf{Z} = 100 - j\, 100\, \Omega = 141.4 \angle -45^\circ\, \Omega}
+        $$
+    * **Behaviour of the circuit**:
+        The total reactance is $X = X_L + X_C = 100 - 200 = -100\, \Omega$, negative: the circuit behaves **capacitively**, because the effect of the capacitor ($200\, \Omega$) outweighs that of the inductor ($100\, \Omega$). The phase of the impedance is exactly the phase shift between voltage and current, $\varphi_v - \varphi_i = -45^\circ$: the current leads the voltage by $45^\circ$, as we will see in the result.
+    * **Current $i(t)$**:
+        With the phasor form of Ohm's law, dividing in polar form (divide the magnitudes and subtract the phases):
+        $$
+        \mathbf{I} = \frac{\mathbf{V}_g}{\mathbf{Z}} = \frac{20 \angle 0^\circ}{141.4 \angle -45^\circ} = \frac{20}{141.4} \angle \left(0^\circ - (-45^\circ)\right)
+        $$
+        $$
+        \boxed{\mathbf{I} = 0.1414 \angle 45^\circ\, \text{A}
+        \qquad\Longrightarrow\qquad
+        i(t) = 141.4 \sin(1000\, t + 45^\circ)\, \text{mA}}
+        $$
+        The phase of the current is $+45^\circ$, larger than that of the voltage: the current leads, as expected from capacitive behaviour.
+    * **Voltages across the components**:
+        For each component $\mathbf{V} = \mathbf{Z}\, \mathbf{I}$. These are products, so we use the polar form of the impedances: $j\, 100 = 100 \angle 90^\circ$ and $-j\, 200 = 200 \angle -90^\circ$. We multiply the magnitudes and add the phases:
+        $$
+        \begin{aligned}
+        \mathbf{V}_R &= R\, \mathbf{I} = 100 \cdot 0.1414 \angle 45^\circ = 14.14 \angle 45^\circ\, \text{V} \\
+        \mathbf{V}_L &= \mathbf{Z}_L\, \mathbf{I} = 100 \angle 90^\circ \cdot 0.1414 \angle 45^\circ = 14.14 \angle 135^\circ\, \text{V} \\
+        \mathbf{V}_C &= \mathbf{Z}_C\, \mathbf{I} = 200 \angle -90^\circ \cdot 0.1414 \angle 45^\circ = 28.28 \angle -45^\circ\, \text{V}
+        \end{aligned}
+        $$
+        In the time domain:
+        $$
+        \boxed{
+        \begin{aligned}
+        v_R(t) &= 14.14 \sin(1000\, t + 45^\circ)\, \text{V} \\
+        v_L(t) &= 14.14 \sin(1000\, t + 135^\circ)\, \text{V} \\
+        v_C(t) &= 28.28 \sin(1000\, t - 45^\circ)\, \text{V}
+        \end{aligned}}
+        $$
+        We find again the properties of the components: $v_R$ is in phase with the current, $v_L$ leads the current by $90^\circ$ ($135^\circ - 45^\circ$), $v_C$ lags by $90^\circ$ ($-45^\circ - 45^\circ = -90^\circ$).
+    * **Check with KVL**:
+        We convert the three phasors to rectangular form ($a = M \cos\varphi$, $b = M \sin\varphi$):
+        $$
+        \begin{aligned}
+        \mathbf{V}_R &= 14.14 \left(\cos 45^\circ + j \sin 45^\circ\right) = 10 + j\, 10\, \text{V} \\
+        \mathbf{V}_L &= 14.14 \left(\cos 135^\circ + j \sin 135^\circ\right) = -10 + j\, 10\, \text{V} \\
+        \mathbf{V}_C &= 28.28 \left(\cos(-45^\circ) + j \sin(-45^\circ)\right) = 20 - j\, 20\, \text{V}
+        \end{aligned}
+        $$
+        Adding the real parts and the imaginary parts:
+        $$
+        \mathbf{V}_R + \mathbf{V}_L + \mathbf{V}_C = (10 - 10 + 20) + j\,(10 + 10 - 20) = 20 + j\, 0 = \mathbf{V}_g
+        $$
+        Kirchhoff's voltage law is satisfied, but *with phasors*: the magnitudes do not add up ($14.14 + 14.14 + 28.28 = 56.6\, \text{V} \neq 20\, \text{V}$).
+
+        * **Phasor diagram**:
+        <Figura src="/images/circuiti/sinusoidale-es3-fasori.svg" alt="Voltage phasors of the series RLC circuit of exercise 3.3 in the complex plane" larghezza='32rem'>
+            Exercise 3.3: phasors $\mathbf{V}_g$, $\mathbf{V}_R$, $\mathbf{V}_L$ and $\mathbf{V}_C$ in the complex plane. The dashed line shows the tip-to-tail sum that gives $\mathbf{V}_g$.
+        </Figura>
+ 
+    The phasors are drawn with the same scale on both axes, so the angles are the true ones. $\mathbf{V}_R$ (in phase with the current) is at $45^\circ$, $\mathbf{V}_L$ leads it by $90^\circ$ and $\mathbf{V}_C$ lags it by $90^\circ$: the last two lie on the same line, pointing in opposite directions, and partly cancel. Placing the phasors one after another (dashed line), starting with $\mathbf{V}_L$ followed by $\mathbf{V}_R$ and $\mathbf{V}_C$, we arrive exactly at the tip of $\mathbf{V}_g$, on the real axis at $20\, \text{V}$: this is Kirchhoff's voltage law in graphical form.
+
+
+    > **Note**: the voltage across the capacitor, $28.3\, \text{V}$, is larger than that of the source, $20\, \text{V}$. This is not a mistake. $\mathbf{V}_L$ and $\mathbf{V}_C$ have opposite phases ($135^\circ$ and $-45^\circ$ differ by $180^\circ$) and partly cancel: $\mathbf{V}_L + \mathbf{V}_C = 10 - j\, 10 = 14.14 \angle -45^\circ\, \text{V}$. The source only has to supply the sum of this contribution and $\mathbf{V}_R$, which are in turn perpendicular: $14.14 \angle 45^\circ + 14.14 \angle -45^\circ = 20\, \text{V}$.
+</div>
+</details>
+
+## Exercise 3.4
+{/*
+  DISEGNO sinusoidale-es4.svg: circuito RLC parallelo
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro) vg(t) = 10 sin(1000 t) V, con il + in alto e il simbolo di massa sotto.
+  - Dal generatore partono verso destra due fili orizzontali (superiore e inferiore).
+  - A destra del generatore, collegati fra i due fili, tre rami verticali in parallelo. Da sinistra a destra: resistore R = 250 Ω, induttore L = 1 H, condensatore C = 4 µF.
+  - Da segnare: la corrente totale i sul filo superiore, subito dopo il generatore, con la freccia verso destra. In ogni ramo la corrente (iR, iL, iC) con la freccia verso il basso, sopra al componente. La tensione vg è la stessa ai capi di tutti i rami.
+*/}
+  <Figura src="/images/circuiti/fasori-es4.svg" alt="Sinusoidal steady state - Exercise 4" larghezza='35rem'>
+    Exercise 3.4.
+  </Figura>
+The circuit in the figure is fed by a sinusoidal source $v_g(t) = 10 \sin(1000\, t)\, \text{V}$, with $t$ in seconds. With $R = 250\, \Omega$, $L = 1\, \text{H}$ and $C = 4\, \mu\text{F}$ find, in sinusoidal steady state:
+1. the admittances of the three branches and the total admittance $\mathbf{Y}$ seen by the source, in rectangular and polar form;
+2. the equivalent impedance $\mathbf{Z} = 1/\mathbf{Y}$ and the series circuit (a resistor and a reactive component) that behaves in the same way at this angular frequency;
+3. the current phasors $\mathbf{I}_R$, $\mathbf{I}_L$, $\mathbf{I}_C$ and the total current $\mathbf{I}$, and the time function $i(t)$;
+4. the check of Kirchhoff's current law with phasors.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    In a parallel connection the voltage is the same across all branches and it is the currents that add up. It is therefore convenient to work with [admittances](/en/fasori/impedenza/#definition-of-admittance-ymathbfyy), which in parallel add up just like conductances in DC. The angular frequency, read from $v_g(t)$, is $\omega = 1000\, \text{rad/s}$ and the source phasor is $\mathbf{V}_g = 10 \angle 0^\circ\, \text{V}$.
+
+    * **Branch admittances**:
+        Admittance is the reciprocal of impedance, $\mathbf{Y} = 1/\mathbf{Z}$:
+        $$
+        \begin{aligned}
+        \mathbf{Y}_R &= \frac{1}{R} = \frac{1}{250} = 4\, \text{mS} \\
+        \mathbf{Y}_L &= \frac{1}{j\omega L} = -\frac{j}{\omega L} = -\frac{j}{1000 \cdot 1} = -j\, 1\, \text{mS} \\
+        \mathbf{Y}_C &= j\omega C = j \cdot 1000 \cdot 4 \cdot 10^{-6} = j\, 4\, \text{mS}
+        \end{aligned}
+        $$
+        The resistor only has a conductance, $G = 4\, \text{mS}$. Susceptances have the *opposite* sign to reactances: negative for the inductor ($B_L = -1\, \text{mS}$), positive for the capacitor ($B_C = +4\, \text{mS}$).
+    * **Total admittance**:
+        In parallel the admittances add up, in rectangular form:
+        $$
+        \mathbf{Y} = \mathbf{Y}_R + \mathbf{Y}_L + \mathbf{Y}_C = 4 - j\, 1 + j\, 4 = 4 + j\, 3\, \text{mS}
+        $$
+        $$
+        |\mathbf{Y}| = \sqrt{4^2 + 3^2} = 5\, \text{mS}
+        \qquad
+        \varphi_Y = \arctan\frac{3}{4} = 36.87^\circ
+        $$
+        $$
+        \boxed{\mathbf{Y} = 4 + j\, 3\, \text{mS} = 5 \angle 36.87^\circ\, \text{mS}}
+        $$
+    * **Equivalent impedance and series circuit**:
+        Impedance is the reciprocal of admittance. In polar form the reciprocal of a number has the reciprocal magnitude and the opposite phase:
+        $$
+        \mathbf{Z} = \frac{1}{\mathbf{Y}} = \frac{1}{5 \angle 36.87^\circ\, \text{mS}} = 0.2 \angle -36.87^\circ\, \text{k}\Omega = 200 \angle -36.87^\circ\, \Omega
+        $$
+        For the rectangular form, with $\cos 36.87^\circ = 0.8$ and $\sin 36.87^\circ = 0.6$:
+        $$
+        \boxed{\mathbf{Z} = 200\,(0.8 - j\, 0.6) = 160 - j\, 120\, \Omega}
+        $$
+        The same result is obtained in rectangular form by multiplying numerator and denominator by the complex conjugate of the denominator, $4 - j\, 3$, because $(4 + j\, 3)(4 - j\, 3) = 16 + 9 = 25$ is real:
+        $$
+        \mathbf{Z} = \frac{1}{4 + j\, 3}\, \text{k}\Omega = \frac{4 - j\, 3}{25}\, \text{k}\Omega = (0.16 - j\, 0.12)\, \text{k}\Omega = 160 - j\, 120\, \Omega
+        $$
+        The equivalent series circuit therefore has a resistor $R_s = 160\, \Omega$ (real part) in series with a component of reactance $-120\, \Omega$. The reactance is negative, so it is a **capacitor**, with $X = -\dfrac{1}{\omega C_s}$:
+        $$
+        \boxed{C_s = \frac{1}{\omega \cdot 120\, \Omega} = \frac{1}{1000 \cdot 120} = 8.33\, \mu\text{F}}
+        $$
+        ⚠︎ This equivalent holds only for $\omega = 1000\, \text{rad/s}$: if the frequency changes, the reactances change and the series circuit is no longer equivalent to the parallel one.
+    * **Currents**:
+        The voltage across every branch is $\mathbf{V}_g$, so $\mathbf{I} = \mathbf{Y}\, \mathbf{V}_g$ for each branch (and for the total):
+        $$
+        \begin{aligned}
+        \mathbf{I}_R &= \mathbf{Y}_R\, \mathbf{V}_g = 4\, \text{mS} \cdot 10 \angle 0^\circ\, \text{V} = 40 \angle 0^\circ\, \text{mA} \\
+        \mathbf{I}_L &= \mathbf{Y}_L\, \mathbf{V}_g = -j\, 1\, \text{mS} \cdot 10\, \text{V} = -j\, 10\, \text{mA} = 10 \angle -90^\circ\, \text{mA} \\
+        \mathbf{I}_C &= \mathbf{Y}_C\, \mathbf{V}_g = j\, 4\, \text{mS} \cdot 10\, \text{V} = j\, 40\, \text{mA} = 40 \angle 90^\circ\, \text{mA} \\
+        \mathbf{I} &= \mathbf{Y}\, \mathbf{V}_g = 5 \angle 36.87^\circ\, \text{mS} \cdot 10 \angle 0^\circ\, \text{V} = 50 \angle 36.87^\circ\, \text{mA}
+        \end{aligned}
+        $$
+        $$
+        \boxed{i(t) = 50 \sin(1000\, t + 36.87^\circ)\, \text{mA}}
+        $$
+        The current in the resistor is in phase with the voltage, the one in the inductor lags by $90^\circ$, the one in the capacitor leads by $90^\circ$. The total current leads by $36.87^\circ$: the circuit is capacitive, as in exercise 3.3.
+    * **Check with KCL**:
+        We add the three branch currents in rectangular form:
+        $$
+        \mathbf{I}_R + \mathbf{I}_L + \mathbf{I}_C = 40 - j\, 10 + j\, 40 = 40 + j\, 30\, \text{mA}
+        $$
+        The magnitude is $\sqrt{40^2 + 30^2} = 50\, \text{mA}$ and the phase is $\arctan\dfrac{30}{40} = 36.87^\circ$: the sum coincides with $\mathbf{I}$ and [Kirchhoff's current law](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl) is satisfied. As with voltages, the magnitudes do not add up ($40 + 10 + 40 = 90\, \text{mA} \neq 50\, \text{mA}$), because $\mathbf{I}_L$ and $\mathbf{I}_C$ have opposite phases and partly cancel: $-j\, 10 + j\, 40 = j\, 30\, \text{mA}$.
+
+    * **Phasor diagram**:
+        <Figura src="/images/circuiti/sinusoidale-es4-fasori.svg" alt="Current phasors of the parallel RLC circuit of exercise 3.4 in the complex plane" larghezza='32rem'>
+            Exercise 3.4: phasors $\mathbf{I}_R$, $\mathbf{I}_L$, $\mathbf{I}_C$ and the total current $\mathbf{I}$ in the complex plane.
+        </Figura>
+ 
+        The voltage $\mathbf{V}_g$ has phase $0^\circ$ and is taken as the reference. $\mathbf{I}_R$ is on the real axis (in phase with the voltage), while $\mathbf{I}_C$ ($+90^\circ$) and $\mathbf{I}_L$ ($-90^\circ$) lie on the imaginary axis pointing in opposite directions, so their sum $\mathbf{I}_C + \mathbf{I}_L = j\, 30\, \text{mA}$ (vertical dashed line) is shorter than $\mathbf{I}_C$. The total current is the diagonal of the rectangle with sides $40\, \text{mA}$ and $30\, \text{mA}$: magnitude $50\, \text{mA}$ and phase $36.87^\circ$, positive, that is, the current leads the voltage.
+ 
+    > **Consistency check**: the product $\mathbf{Z}\, \mathbf{Y} = 200 \angle -36.87^\circ \cdot 0.005 \angle 36.87^\circ = 1$ as it must, because the magnitudes multiply ($200 \cdot 0.005 = 1$) and the opposite phases cancel.
+
+
+</div>
+</details>
+
+## Exercise 3.5
+{/*
+  DISEGNO sinusoidale-es5.svg: generatore sinusoidale che alimenta un carico RL serie
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro), con la scritta V = 230 V (efficace), f = 50 Hz. + in alto, simbolo di massa sotto.
+  - Lato superiore, da sinistra a destra: resistore R = 30 Ω e induttore L = 127,3 mH in serie (a 50 Hz hanno reattanza XL = 40 Ω). Racchiudili in un riquadro tratteggiato con la scritta "carico".
+  - Lato destro e lato inferiore: fili che chiudono la maglia.
+  - Da segnare: la corrente i sul lato superiore, con la freccia verso destra; la tensione v ai capi del carico (freccia verso l'alto, a destra del carico, + in alto).
+*/}
+  <Figura src="/images/circuiti/fasori-es5.svg" alt="Sinusoidal steady state - Exercise 5" larghezza='30rem'>
+    Exercise 3.5.
+  </Figura>
+A load made of a resistor $R = 30\, \Omega$ in series with an inductor is fed by a sinusoidal source $v_g(t)$ with RMS value $V = 230\, \text{V}$ and frequency $f = 50\, \text{Hz}$. At this frequency the inductor has reactance $X_L = 40\, \Omega$ (that is, $L = 127.3\, \text{mH}$). Find:
+1. the impedance $\mathbf{Z}$ of the load and the RMS value $I$ of the current $i(t)$, with its phase with respect to the voltage;
+2. the real power $P$, reactive power $Q$, apparent power $S$ and the power factor $\cos\varphi$;
+3. the check of the results with the power triangle, $S^2 = P^2 + Q^2$;
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    In this exercise, since we are dealing with power, the magnitudes of the phasors are **RMS values**. We take the voltage phasor as the phase reference: $\mathbf{V} = 230 \angle 0^\circ\, \text{V}$.
+
+    * **Impedance and current**:
+        The load is the series of $R$ and the inductor, so:
+        $$
+        \mathbf{Z} = R + jX_L = 30 + j\, 40\, \Omega
+        \qquad
+        |\mathbf{Z}| = \sqrt{30^2 + 40^2} = 50\, \Omega
+        \qquad
+        \arg \mathbf{Z} = \arctan\frac{40}{30} = 53.13^\circ
+        $$
+        With the phasor form of Ohm's law, dividing in polar form:
+        $$
+        \boxed{\mathbf{I} = \frac{\mathbf{V}}{\mathbf{Z}} = \frac{230 \angle 0^\circ}{50 \angle 53.13^\circ} = 4.6 \angle -53.13^\circ\, \text{A}}
+        $$
+        The RMS current is $I = 4.6\, \text{A}$ and it lags the voltage by $53.13^\circ$, as is typical of an inductive load.
+    * **Powers and power factor**:
+        The phase shift between voltage and current is $\varphi = \varphi_v - \varphi_i = 0^\circ - (-53.13^\circ) = 53.13^\circ$, that is, the phase of the impedance. So $\cos\varphi = 0.6$ and $\sin\varphi = 0.8$ (not by chance $\cos\varphi = R/|\mathbf{Z}| = 30/50$ and $\sin\varphi = X_L / |\mathbf{Z}| = 40/50$). With $V$ and $I$ as RMS values:
+        $$
+        \boxed{
+        \begin{aligned}
+        S &= V I = 230 \cdot 4.6 = 1058\, \text{VA} \\
+        P &= V I \cos\varphi = 1058 \cdot 0.6 = 634.8\, \text{W} \\
+        Q &= V I \sin\varphi = 1058 \cdot 0.8 = 846.4\, \text{var} \\
+        \cos\varphi &= \frac{P}{S} = 0.6
+        \end{aligned}}
+        $$
+        The reactive power is positive, because the load is inductive. The same result is obtained component by component: the real power is dissipated by the resistor alone and the reactive power is exchanged by the reactance alone,
+        $$
+        P = R\, I^2 = 30 \cdot 4.6^2 = 30 \cdot 21.16 = 634.8\, \text{W}
+        \qquad
+        Q = X_L\, I^2 = 40 \cdot 21.16 = 846.4\, \text{var}
+        $$
+    * **Check with the power triangle**:
+        $P$ and $Q$ are the two legs of a right triangle whose hypotenuse is $S$ and whose angle is $\varphi$:
+        $$
+        \sqrt{P^2 + Q^2} = \sqrt{634.8^2 + 846.4^2} = \sqrt{402\,971 + 716\,393} = \sqrt{1\,119\,364} = 1058\, \text{VA} = S
+        $$
+        The angle is consistent too: $\tan\varphi = \dfrac{Q}{P} = \dfrac{846.4}{634.8} = 1.333$, that is $\varphi = 53.13^\circ$.
+    
+    * **Power triangle**:
+        <Figura src="/images/circuiti/sinusoidale-es5-potenze.svg" alt="Power triangle of the load in exercise 3.5" larghezza='28rem'>
+            Exercise 3.5: power triangle of the load: <br /> $P = 634.8\, \text{W}$, $Q = 846.4\, \text{var}$ and $S = 1058\, \text{VA}$.
+        </Figura>
+ 
+        The powers are the sides of a right triangle: $P$ is the horizontal leg, $Q$ the vertical one and $S$ the hypotenuse. The angle $\varphi = 53.13^\circ$ is the phase shift between voltage and current (the same as that of the impedance) and its cosine is the ratio between the adjacent leg and the hypotenuse, $\cos\varphi = P/S = 0.6$, that is, the power factor. It is similar to the triangle with sides $R$, $X_L$ and $|\mathbf{Z}|$, that is $30$, $40$ and $50\, \Omega$: you go from one to the other by multiplying all the sides by $I^2 = 21.16\, \text{A}^2$.
+
+    
+    </div>
+</details>
+
+## Exercise 3.6
+{/*
+  DISEGNO sinusoidale-es6.svg: carico induttivo con condensatore di rifasamento
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro), con la scritta V = 230 V (efficace), f = 50 Hz. + in alto, simbolo di massa sotto.
+  - Dal generatore partono verso destra due fili orizzontali (superiore e inferiore).
+  - A destra, collegati fra i due fili e in parallelo fra loro, due rami verticali:
+    - il carico: un rettangolo con la scritta "carico" e sotto P = 2,4 kW, cosφ = 0,8 (induttivo);
+    - il condensatore di rifasamento C (da calcolare), disegnato con il tratto tratteggiato perché è l'elemento da aggiungere.
+  - Da segnare: la corrente I sul filo superiore subito dopo il generatore (freccia verso destra); la corrente del carico I1 e quella del condensatore IC, con le frecce verso il basso nei due rami.
+*/}
+  <Figura src="/images/circuiti/fasori-es6.svg" alt="Sinusoidal steady state - Exercise 6" larghezza='35rem'>
+    Exercise 3.6.
+  </Figura>
+An inductive load absorbs a real power $P = 2.4\, \text{kW}$ with power factor $\cos\varphi_1 = 0.8$ (inductive). It is fed by the mains voltage, with RMS value $V = 230\, \text{V}$ and frequency $f = 50\, \text{Hz}$. To reduce the current drawn from the grid, a capacitor is connected in parallel with the load (power factor correction). Find:
+1. the apparent power, the reactive power and the current absorbed by the load;
+2. the reactive power the capacitor must supply, and its capacitance, to bring the power factor to $\cos\varphi_2 = 0.95$;
+3. the new current drawn from the grid and its percentage reduction;
+4. the check of the result with the current phasors;
+5. the capacitance that would be needed for full correction ($\cos\varphi = 1$).
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    In this exercise, since we are dealing with power, the magnitudes of the phasors are **RMS values**.
+
+    * **Powers and current of the load**:
+        From the definition of power factor, $\cos\varphi = P/S$:
+        $$
+        \boxed{S_1 = \frac{P}{\cos\varphi_1} = \frac{2400}{0.8} = 3000\, \text{VA}}
+        $$
+        From the power triangle $Q = S \sin\varphi$, with $\sin\varphi_1 = \sqrt{1 - \cos^2\varphi_1} = \sqrt{1 - 0.64} = 0.6$:
+        $$
+        \boxed{Q_1 = S_1 \sin\varphi_1 = 3000 \cdot 0.6 = 1800\, \text{var}}
+        $$
+        Since $S = V I$, the current drawn is:
+        $$
+        \boxed{I_1 = \frac{S_1}{V} = \frac{3000}{230} = 13.04\, \text{A}}
+        $$
+    * **The idea of power factor correction and the reactive power of the capacitor**:
+        The capacitor is connected in parallel with the load, so the voltage across it is still $230\, \text{V}$ and the load does not notice it: it keeps absorbing $P = 2400\, \text{W}$ and $Q_1 = 1800\, \text{var}$. The capacitor dissipates no real power, but it supplies reactive power $Q_C$. The grid then only has to supply the difference, $Q_2 = Q_1 - Q_C$, while the real power remains $P$.
+        After correction the power factor must be $0.95$, so $\varphi_2 = \arccos 0.95 = 18.19^\circ$. Since $\tan\varphi = Q/P$, the reactive power requested from the grid is $Q_2 = P \tan\varphi_2$. The amount the capacitor must supply is:
+        $$
+        Q_C = Q_1 - Q_2 = P \tan\varphi_1 - P \tan\varphi_2 = P \left(\tan\varphi_1 - \tan\varphi_2\right)
+        $$
+        with $\tan\varphi_1 = \dfrac{0.6}{0.8} = 0.75$ and $\tan\varphi_2 = \tan 18.19^\circ = 0.3287$:
+        $$
+        \boxed{Q_C = 2400 \cdot (0.75 - 0.3287) = 2400 \cdot 0.4213 = 1011\, \text{var}}
+        $$
+    * **Capacitance of the capacitor**:
+        A capacitor at voltage $V$ carries the current $I_C = \dfrac{V}{X_C} = \omega C\, V$, so its reactive power is $Q_C = V\, I_C = \omega C\, V^2$. With $\omega = 2\pi f = 2\pi \cdot 50 = 314.2\, \text{rad/s}$:
+        $$
+        \boxed{C = \frac{Q_C}{\omega V^2} = \frac{1011}{314.2 \cdot 230^2} = \frac{1011}{16.62 \cdot 10^{6}} = 60.8 \cdot 10^{-6}\, \text{F} = 60.8\, \mu\text{F}}
+        $$
+        In practice one picks the nearest standard value, preferably rounding up.
+    * **New current drawn**:
+        The real power is still $P = 2400\, \text{W}$ and the power factor is $0.95$. Inverting $P = V I \cos\varphi$:
+        $$
+        I_2 = \frac{P}{V \cos\varphi_2} = \frac{2400}{230 \cdot 0.95} = 10.98\, \text{A}
+        $$
+        The reduction with respect to the initial current is:
+        $$
+        \boxed{\frac{I_1 - I_2}{I_1} = \frac{13.04 - 10.98}{13.04} = 0.158 = 15.8\,\%}
+        $$
+    * **Check with phasors**:
+        We take the voltage as reference, $\mathbf{V} = 230 \angle 0^\circ\, \text{V}$. The load current lags by $\varphi_1 = 36.87^\circ$ (with $\cos 36.87^\circ = 0.8$ and $\sin 36.87^\circ = 0.6$):
+        $$
+        \mathbf{I}_1 = 13.04 \angle -36.87^\circ = 13.04\,(0.8 - j\, 0.6) = 10.43 - j\, 7.83\, \text{A}
+        $$
+        The current in the capacitor leads the voltage by $90^\circ$. Its magnitude follows from $Q_C = V\, I_C$ (it is the same value obtained from $\omega C V$):
+        $$
+        I_C = \frac{Q_C}{V} = \frac{1011}{230} = 4.40\, \text{A}
+        \qquad\Longrightarrow\qquad
+        \mathbf{I}_C = j\, 4.40\, \text{A}
+        $$
+        By [Kirchhoff's current law](/en/fondamenti/kirchhoff/#kirchhoffs-current-law-kcl) the current drawn from the grid is the sum:
+        $$
+        \mathbf{I} = \mathbf{I}_1 + \mathbf{I}_C = 10.43 - j\, 7.83 + j\, 4.40 = 10.43 - j\, 3.43\, \text{A}
+        $$
+        Magnitude and phase:
+        $$
+        |\mathbf{I}| = \sqrt{10.43^2 + 3.43^2} = 10.98\, \text{A}
+        \qquad
+        \varphi_i = \arctan\frac{-3.43}{10.43} = -18.2^\circ
+        $$
+        The magnitude coincides with $I_2$ and $\cos 18.2^\circ = 0.95$, as required. This shows clearly what power factor correction does: the real part of the current (the *active* current, $10.43\, \text{A}$) has not changed, while the imaginary part (the *reactive* current) has dropped from $7.83\, \text{A}$ to $3.43\, \text{A}$.
+    * **Full correction**:
+        To get $\cos\varphi = 1$ the capacitor must supply all of the load's reactive power, $Q_C = Q_1 = 1800\, \text{var}$:
+        $$
+        \boxed{C = \frac{Q_C}{\omega V^2} = \frac{1800}{314.2 \cdot 230^2} = 108.3\, \mu\text{F}}
+        \qquad
+        I = \frac{P}{V} = \frac{2400}{230} = 10.43\, \text{A}
+        $$
+
+    * **Power triangles**:
+        <Figura src="/images/circuiti/sinusoidale-es6-potenze.svg" alt="Power triangles of the load in exercise 3.6 before and after correction" larghezza='40rem'>
+            Exercise 3.6: power triangles before and after correction. In the right-hand triangle the dashed line shows the initial situation.
+        </Figura>
+ 
+        On the left the triangle of the load, on the right the one seen by the grid after correction. The leg $P = 2400\, \text{W}$ does not change, because the capacitor consumes no real power. The capacitor supplies $Q_C = 1011\, \text{var}$, which is subtracted from $Q_1 = 1800\, \text{var}$ and leaves the grid with only $Q_2 = 1800 - 1011 = 789\, \text{var}$. The angle drops from $36.87^\circ$ to $18.19^\circ$ and the hypotenuse, that is the apparent power, from $S_1 = 3000\, \text{VA}$ to $S_2 = P/\cos\varphi_2 = 2526\, \text{VA}$. Since $S = V I$ and the voltage is constant, the current falls in the same ratio, $2526 / 3000 = 0.842$, that is by $15.8\,\%$.
+
+
+    > **Note**: going from $\cos\varphi = 0.95$ to $1$ lowers the current by only a further $5\,\%$ ($10.98 \to 10.43\, \text{A}$), but requires a capacitor about $1.8$ times larger. Moreover, if the load varies (for example a motor running with no load), a capacitor that is too large makes the circuit capacitive. That is why in practice one usually stops at values of $\cos\varphi$ between $0.9$ and $0.95$.
+</div>
+</details>
