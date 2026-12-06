@@ -5,7 +5,7 @@ description: Guida completa al tracciamento asintotico dei diagrammi di Bode per
 
 import Figura from '../../../../components/Figura.astro';
 
-Il **diagramma di Bode** (ideato da Hendrik Wade Bode) rappresentano lo strumento grafico fondamentale per visualizzare la risposta in frequenza $H(j\omega)$ di un circuito o di un sistema LTI. Consistono in due grafici cartesiani sovrapposti:
+Il **diagramma di Bode** (ideato da Hendrik Wade Bode) rappresenta lo strumento grafico fondamentale per visualizzare la risposta in frequenza $H(j\omega)$ di un circuito o di un sistema LTI. Consiste in due grafici cartesiani sovrapposti:
 
 1. **Diagramma del modulo $|H(j\omega)|_{\text{dB}}$**: espresso in decibel ($\text{dB}$) in funzione della pulsazione $\omega$.
 2. **Diagramma della fase $\arg(H(j\omega))$**: espressa in gradi ($\deg$) in funzione della pulsazione $\omega$.
@@ -34,7 +34,7 @@ H(j\omega) = \frac{1}{1 + j\frac{\omega}{\omega_p}} \quad \text{con} \quad \omeg
 $$
 
 La pulsazione $\omega_p = \frac{1}{RC}$ è detta **pulsazione di taglio**. Analogamente si definisce la **frequenza di taglio** come $f_p = \frac{1}{2 \pi RC}$.<br />
-Questa funzione di trasferimento ha $K=1$, nessuno zero e un polo non nell'origine a pulsazione $\omega_p$. Passiamo quindi al disegnare il diagramma del modulo e della fase di questa funzione di trasferimento.
+Questa funzione di trasferimento ha $K=1$, nessuno zero e un polo non nell'origine a pulsazione $\omega_p$. Passiamo quindi a disegnare il diagramma del modulo e della fase di questa funzione di trasferimento.
 
 ## Diagramma del modulo
 Il modulo della funzione di trasferimento del circuito vale:
@@ -109,7 +109,7 @@ Il diagramma di Bode generico del circuito RC è quindi uguale a quello di un [p
 ### Progettazione data $f_p$
 Vediamo un esempio di scelta dei parametri del filtro. Supponiamo di voler realizzare un filtro che abbia frequenza di taglio $f_p = 50\, \text{Hz}$. Come lo realizziamo?<br />
 L'unica formula che ci serve è $f_p = \frac{1}{2 \pi RC}$. Fissiamo un parametro fra R e C e troviamo l'altro. <br />
-Per esempio potremmo fissare $C = 4{,}7\, \mu\text{F}$ (valore commerciale) e trovare $R = \frac{1}{2 \pi Cf_p} = 677{,}3\, \Omega$. Il valore più vicino a questo fra quelli standard è $R = 680\, \Omega$. Con questo valore, montando il nostro filtro ci aspettiamo una $f_p = 49{,}8\, \text{Hz}$. In un'applicazione specifica bisogna sempre tenerne conto, se per esempio non volessimo tagliare prima dei $50\, \text{Hz}$ dovremmo scegliere una resistenza più piccola, confrontandole con quelle disponibili nelle [serie standard](https://it.wikipedia.org/wiki/Valori_standard_dei_resistori).<br />
+Per esempio potremmo fissare $C = 4{,}7\, \mu\text{F}$ (valore commerciale) e trovare $R = \frac{1}{2 \pi Cf_p} = 677{,}3\, \Omega$. Il valore più vicino a questo fra quelli standard è $R = 680\, \Omega$. Con questo valore, montando il nostro filtro ci aspettiamo una $f_p = 49{,}8\, \text{Hz}$. In un'applicazione specifica bisogna sempre tenerne conto, se per esempio non volessimo tagliare prima dei $50\, \text{Hz}$ dovremmo scegliere una resistenza più piccola, confrontandola con quelle disponibili nelle [serie standard](https://it.wikipedia.org/wiki/Valori_standard_dei_resistori).<br />
 Il diagramma di Bode del nostro filtro si presenta dunque così:
 
 > Attenzione, l'asse orizzontale ora è in $\text{Hz}$ per chiarezza.
@@ -125,9 +125,9 @@ Consideriamo il segnale di uscita al variare della frequenza della sinusoide d'i
 $$
 \Delta T : T = \varphi : 360\degree \rightarrow \Delta T = \frac{T \cdot \varphi}{360\degree} = \frac{\frac{1}{50\, \text{Hz}} \cdot 45\degree}{360\degree} = 2{,}5\, \text{ms}
 $$
-- A $1\, \text{kHz}$ il guadagno vale circa $-25\, \text{dB}$ (cioè $V_{out} = 10^{\frac{-25}{20}}\cdot V_m = 0{,}056 \cdot V_m$) quindi l'uscita è quasi nulla. Inoltre la fase vale quasi $-90\, \degree$, ossia l'uscita è in ritardo di un quarto di periodo.
+- A $1\, \text{kHz}$ il guadagno vale circa $-26\, \text{dB}$ (cioè $V_{out} = 10^{\frac{-26}{20}}\cdot V_m = 0{,}050 \cdot V_m$) quindi l'uscita è quasi nulla. Inoltre la fase vale quasi $-90\, \degree$, ossia l'uscita è in ritardo di un quarto di periodo.
 
-Queste considerazioni non sono altro che la lettura del diagramma, che evidenziano il comportamento da [filtro passa basso](/it/frequenza/filtri-rc/#il-filtro-rc-passa-basso) del circuito.
+Queste considerazioni non sono altro che la lettura del diagramma, che evidenzia il comportamento da [filtro passa basso](/it/frequenza/filtri-rc/#il-filtro-rc-passa-basso) del circuito.
 
 
 

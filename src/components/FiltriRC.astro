@@ -13,6 +13,7 @@
  */
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { traduttore } from '../i18n';
 
 interface Props {
   /** Filtro mostrato all'avvio. */
@@ -28,6 +29,7 @@ const {
 
 const tipoIniziale = tipo === 'passa-alto' ? 'hp' : 'lp';
 const segnaleIniziale = segnale === 'rumore' ? 'noise' : segnale === 'baseline' ? 'drift' : 'sin';
+const t = traduttore(Astro.url.pathname);
 const uid = `rcf-${Math.random().toString(36).slice(2, 8)}`;
 
 /* ---------------- LaTeX (composto a build time) ---------------- */
@@ -73,40 +75,40 @@ const eq = {
   data-tipo={tipoIniziale}
   data-sig={segnaleIniziale}
   data-playing="1"
-  aria-label="Simulatore di filtri RC passa-basso e passa-alto"
+  aria-label={t('Simulatore di filtri RC passa-basso e passa-alto', 'Low-pass and high-pass RC filter simulator')}
 >
 
   <div class="rcf-top">
     <div class="rcf-ctl">
       <div class="ctl-row">
         <fieldset class="ctl-group">
-          <legend>Tipo di Filtro</legend>
+          <legend>{t('Tipo di Filtro', 'Filter type')}</legend>
           <div class="seg">
             <label>
               <input type="radio" name={`${uid}-tipo`} value="lp" data-ctl="tipo" checked={tipoIniziale === 'lp'} />
-              <span>Passa-basso</span>
+              <span>{t('Passa-basso', 'Low-pass')}</span>
             </label>
             <label>
               <input type="radio" name={`${uid}-tipo`} value="hp" data-ctl="tipo" checked={tipoIniziale === 'hp'} />
-              <span>Passa-alto</span>
+              <span>{t('Passa-alto', 'High-pass')}</span>
             </label>
           </div>
         </fieldset>
 
         <fieldset class="ctl-group ctl-wide">
-          <legend>Segnale in ingresso</legend>
+          <legend>{t('Segnale in ingresso', 'Input signal')}</legend>
           <div class="seg">
             <label>
               <input type="radio" name={`${uid}-sig`} value="sin" data-ctl="sig" checked={segnaleIniziale === 'sin'} />
-              <span>Sinusoide pura</span>
+              <span>{t('Sinusoide pura', 'Pure sinusoid')}</span>
             </label>
             <label>
               <input type="radio" name={`${uid}-sig`} value="noise" data-ctl="sig" checked={segnaleIniziale === 'noise'} />
-              <span>Con rumore (alta freq.)</span>
+              <span>{t('Con rumore (alta freq.)', 'With noise (high freq.)')}</span>
             </label>
             <label>
               <input type="radio" name={`${uid}-sig`} value="drift" data-ctl="sig" checked={segnaleIniziale === 'drift'} />
-              <span>Baseline wandering (deriva)</span>
+              <span>{t('Baseline wandering (deriva)', 'Baseline wander (drift)')}</span>
             </label>
           </div>
         </fieldset>
@@ -114,33 +116,33 @@ const eq = {
 
       <!-- Barra informativa frequenza di taglio -->
       <div class="fc-badge-bar">
-        <span>Frequenza di taglio risultante:</span>
+        <span>{t('Frequenza di taglio risultante:', 'Resulting cutoff frequency:')}</span>
         <strong class="fc-badge-val" data-out="fc">159 Hz</strong>
       </div>
 
       <div class="ctl-sliders">
         <div class="sl">
           <div class="sl-head">
-            <label class="sl-name" for={`${uid}-R`}>Resistenza <span class="m" set:html={m('R')} /></label>
-            <output class="sl-val" data-out="R" for={`${uid}-R`}>1,0 kΩ</output>
+            <label class="sl-name" for={`${uid}-R`}>{t('Resistenza', 'Resistance')} <span class="m" set:html={m('R')} /></label>
+            <output class="sl-val" data-out="R" for={`${uid}-R`}>{t('1,0 kΩ', '1.0 kΩ')}</output>
           </div>
           <input id={`${uid}-R`} type="range" min="0" max="1000" step="1" value="333" data-ctl="R" />
         </div>
 
         <div class="sl">
           <div class="sl-head">
-            <label class="sl-name" for={`${uid}-C`}>Capacità <span class="m" set:html={m('C')} /></label>
-            <output class="sl-val" data-out="C" for={`${uid}-C`}>1,0 µF</output>
+            <label class="sl-name" for={`${uid}-C`}>{t('Capacità', 'Capacitance')} <span class="m" set:html={m('C')} /></label>
+            <output class="sl-val" data-out="C" for={`${uid}-C`}>{t('1,0 µF', '1.0 µF')}</output>
           </div>
           <input id={`${uid}-C`} type="range" min="0" max="1000" step="1" value="600" data-ctl="C" />
         </div>
 
         <div class="sl">
           <div class="sl-head">
-            <label class="sl-name" for={`${uid}-f`}>Frequenza del segnale <span class="m" set:html={m('f')} /></label>
+            <label class="sl-name" for={`${uid}-f`}>{t('Frequenza del segnale', 'Signal frequency')} <span class="m" set:html={m('f')} /></label>
             <span class="sl-right">
               <output class="sl-val" data-out="f" for={`${uid}-f`}>159 Hz</output>
-              <button type="button" class="chip" data-act="fc" title="Imposta f uguale alla frequenza di taglio" set:html={m('f=f_c')} />
+              <button type="button" class="chip" data-act="fc" title={t('Imposta f uguale alla frequenza di taglio', 'Set f equal to the cutoff frequency')} set:html={m('f=f_c')} />
             </span>
           </div>
           <input id={`${uid}-f`} type="range" min="0" max="1000" step="1" value="458" data-ctl="f" />
@@ -148,7 +150,7 @@ const eq = {
 
         <div class="sl" data-slider="lvl">
           <div class="sl-head">
-            <label class="sl-name" for={`${uid}-lvl`}>Intensità del disturbo</label>
+            <label class="sl-name" for={`${uid}-lvl`}>{t('Intensità del disturbo', 'Disturbance level')}</label>
             <output class="sl-val" data-out="lvl" for={`${uid}-lvl`}>50 %</output>
           </div>
           <input id={`${uid}-lvl`} type="range" min="0" max="100" step="1" value="50" data-ctl="lvl" />
@@ -157,7 +159,7 @@ const eq = {
     </div>
 
     <figure class="rcf-circuit">
-      <svg class="rcf-sch" viewBox="0 0 290 130" role="img" aria-label="Schema del circuito RC">
+      <svg class="rcf-sch" viewBox="0 0 290 130" role="img" aria-label={t('Schema del circuito RC', 'RC circuit diagram')}>
         <g class="sch-lp">
           <path class="w" d="M40 30 H78 M130 30 H240 M190 30 V56 M174 56 H206 M174 66 H206 M190 66 V100 M40 100 H240 M140 100 V108 M128 108 H152 M133 114 H147 M138 120 H142" />
           <rect class="w" x="78" y="22" width="52" height="16" rx="2" />
@@ -188,8 +190,8 @@ const eq = {
         </g>
       </svg>
       <figcaption>
-        <span class="only-lp">Passa-basso: l'uscita è prelevata ai capi del condensatore <span class="m" set:html={m('C')} />.</span>
-        <span class="only-hp">Passa-alto: l'uscita è prelevata ai capi della resistenza <span class="m" set:html={m('R')} />.</span>
+        <span class="only-lp">{t('Passa-basso: l\'uscita è prelevata ai capi del condensatore', 'Low-pass: the output is taken across the capacitor')} <span class="m" set:html={m('C')} />.</span>
+        <span class="only-hp">{t('Passa-alto: l\'uscita è prelevata ai capi della resistenza', 'High-pass: the output is taken across the resistor')} <span class="m" set:html={m('R')} />.</span>
       </figcaption>
     </figure>
   </div>
@@ -199,77 +201,77 @@ const eq = {
   <div class="rcf-grid">
     <figure class="panel panel-time">
       <div class="panel-bar">
-        <h3 class="panel-title">Segnali nel tempo</h3>
+        <h3 class="panel-title">{t('Segnali nel tempo', 'Signals over time')}</h3>
         <span class="panel-meta" data-ro="tb"></span>
         <button type="button" class="pbtn" data-act="play">
           <svg class="ic-pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" /></svg>
           <svg class="ic-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" /></svg>
-          <span data-play-label>Pausa</span>
+          <span data-play-label>{t('Pausa', 'Pause')}</span>
         </button>
       </div>
 
       <div class="tr-head">
         <span class="sw sw-in" aria-hidden="true"></span>
-        <span>Ingresso <span class="m" set:html={m(String.raw`v_{\mathrm{in}}(t)`)} /> [V]</span>
-        <span class="tr-note" data-note="in" hidden>linea tratteggiata: segnale utile senza disturbo</span>
+        <span>{t('Ingresso', 'Input')} <span class="m" set:html={m(String.raw`v_{\mathrm{in}}(t)`)} /> [V]</span>
+        <span class="tr-note" data-note="in" hidden>{t('linea tratteggiata: segnale utile senza disturbo', 'dashed line: useful signal without disturbance')}</span>
       </div>
-      <canvas class="cv-in" data-cv="vin" role="img" aria-label="Andamento nel tempo del segnale di ingresso"></canvas>
+      <canvas class="cv-in" data-cv="vin" role="img" aria-label={t('Andamento nel tempo del segnale di ingresso', 'Input signal over time')}></canvas>
 
       <div class="tr-head">
         <span class="sw sw-out" aria-hidden="true"></span>
-        <span>Uscita <span class="m" set:html={m(String.raw`v_{\mathrm{out}}(t)`)} /> [V]</span>
-        <span class="tr-note">linea tratteggiata: segnale utile in ingresso</span>
+        <span>{t('Uscita', 'Output')} <span class="m" set:html={m(String.raw`v_{\mathrm{out}}(t)`)} /> [V]</span>
+        <span class="tr-note">{t('linea tratteggiata: segnale utile in ingresso', 'dashed line: useful input signal')}</span>
       </div>
-      <canvas class="cv-out" data-cv="vout" role="img" aria-label="Andamento nel tempo del segnale di uscita"></canvas>
+      <canvas class="cv-out" data-cv="vout" role="img" aria-label={t('Andamento nel tempo del segnale di uscita', 'Output signal over time')}></canvas>
 
       <figcaption
-        set:html={`Le due tracce hanno la stessa scala verticale. La base dei tempi si adatta automaticamente mantenendo leggibile la forma d'onda.`}
+        set:html={t('Le due tracce hanno la stessa scala verticale. La base dei tempi si adatta automaticamente mantenendo leggibile la forma d\'onda.', 'Both traces share the same vertical scale. The time base adjusts automatically to keep the waveform readable.')}
       />
     </figure>
 
     <figure class="panel panel-phasor">
       <div class="panel-bar">
-        <h3 class="panel-title">Diagramma fasoriale</h3>
+        <h3 class="panel-title">{t('Diagramma fasoriale', 'Phasor diagram')}</h3>
       </div>
-      <canvas class="cv-ph" data-cv="phasor" role="img" aria-label="Diagramma dei fasori di ingresso, uscita e dell'altro elemento"></canvas>
+      <canvas class="cv-ph" data-cv="phasor" role="img" aria-label={t('Diagramma dei fasori di ingresso, uscita e dell\'altro elemento', 'Phasor diagram of the input, the output and the other element')}></canvas>
       <figcaption
-        set:html={`Fasori della fondamentale: ${m(`${Vin}=${VR}+${VC}`)}. Al variare della frequenza, la punta di ${m(Vout)} scorre lungo la semicirconferenza.`}
+        set:html={t(`Fasori della fondamentale: ${m(`${Vin}=${VR}+${VC}`)}. Al variare della frequenza, la punta di ${m(Vout)} scorre lungo la semicirconferenza.`, `Phasors of the fundamental: ${m(`${Vin}=${VR}+${VC}`)}. As the frequency changes, the tip of ${m(Vout)} slides along the semicircle.`)}
       />
     </figure>
 
     <div class="rcf-bode">
       <figure class="panel">
         <div class="panel-bar">
-          <h3 class="panel-title" set:html={`Modulo ${m(H)} [dB]`} />
+          <h3 class="panel-title" set:html={`${t('Modulo', 'Magnitude')} ${m(H)} [dB]`} />
         </div>
-        <canvas class="cv-bode" data-cv="bm" role="img" aria-label="Diagramma di Bode del modulo"></canvas>
-        <figcaption set:html={`Modulo in dB. In viola l'andamento reale, tratteggiati gli asintoti.`} />
+        <canvas class="cv-bode" data-cv="bm" role="img" aria-label={t('Diagramma di Bode del modulo', 'Bode magnitude plot')}></canvas>
+        <figcaption set:html={t('Modulo in dB. In viola l\'andamento reale, tratteggiati gli asintoti.', 'Magnitude in dB. The real curve is purple, the asymptotes are dashed.')} />
       </figure>
       <figure class="panel">
         <div class="panel-bar">
-          <h3 class="panel-title" set:html={`Fase ${m(phi)} [°]`} />
+          <h3 class="panel-title" set:html={`${t('Fase', 'Phase')} ${m(phi)} [°]`} />
         </div>
-        <canvas class="cv-bode" data-cv="bp" role="img" aria-label="Diagramma di Bode della fase"></canvas>
-        <figcaption set:html={`Fase in gradi. La linea verticale tratteggiata indica la frequenza di taglio ${m(fc)}.`} />
+        <canvas class="cv-bode" data-cv="bp" role="img" aria-label={t('Diagramma di Bode della fase', 'Bode phase plot')}></canvas>
+        <figcaption set:html={`${t('Fase in gradi. La linea verticale tratteggiata indica la frequenza di taglio', 'Phase in degrees. The dashed vertical line marks the cutoff frequency')} ${m(fc)}.`} />
       </figure>
     </div>
   </div>
 
-  <section class="rcf-math" aria-label="Formule">
-    <h3 class="panel-title">Formule di riferimento</h3>
+  <section class="rcf-math" aria-label={t('Formule', 'Formulas')}>
+    <h3 class="panel-title">{t('Formule di riferimento', 'Reference formulas')}</h3>
     <div class="eq-grid">
       <div class="eq-card only-lp">
-        <p class="eq-title">Passa-basso <span>(uscita ai capi del condensatore)</span></p>
+        <p class="eq-title">{t('Passa-basso', 'Low-pass')} <span>{t('(uscita ai capi del condensatore)', '(output across the capacitor)')}</span></p>
         <div class="eq" set:html={eq.lp1} />
         <div class="eq" set:html={eq.lp2} />
       </div>
       <div class="eq-card only-hp">
-        <p class="eq-title">Passa-alto <span>(uscita ai capi della resistenza)</span></p>
+        <p class="eq-title">{t('Passa-alto', 'High-pass')} <span>{t('(uscita ai capi della resistenza)', '(output across the resistor)')}</span></p>
         <div class="eq" set:html={eq.hp1} />
         <div class="eq" set:html={eq.hp2} />
       </div>
       <div class="eq-card">
-        <p class="eq-title">Frequenza di taglio e parametri fondamentali</p>
+        <p class="eq-title">{t('Frequenza di taglio e parametri fondamentali', 'Cutoff frequency and key parameters')}</p>
         <div class="eq" set:html={eq.c1} />
         <div class="eq" set:html={eq.c2} />
         <div class="eq" set:html={eq.c3} />
@@ -283,7 +285,7 @@ const eq = {
   <template data-tex="fc" set:html={m(fc)} />
   <template data-tex="feqfc" set:html={m('f=f_c')} />
 
-  <noscript><p>Il simulatore richiede JavaScript attivo.</p></noscript>
+  <noscript><p>{t('Il simulatore richiede JavaScript attivo.', 'The simulator requires JavaScript.')}</p></noscript>
 </section>
 
 <style>
@@ -743,6 +745,10 @@ const eq = {
 </style>
 
 <script>
+  const EN = document.documentElement.lang === 'en';
+  const tr = (it: string, en: string) => (EN ? en : it);
+  /* separatore decimale: virgola in italiano, punto in inglese */
+  const dec_ = (s: string) => (EN ? s : s.replace('.', ','));
   type Tipo = 'lp' | 'hp';
   type Segnale = 'sin' | 'noise' | 'drift';
   interface Tone {
@@ -831,7 +837,7 @@ const eq = {
     if (!isFinite(n)) return '—';
     const a = Math.abs(n);
     const dec = a === 0 ? 0 : Math.max(0, Math.min(6, sig - 1 - Math.floor(Math.log10(a))));
-    const s = n.toFixed(dec).replace('.', ',');
+    const s = dec_(n.toFixed(dec));
     return s.charAt(0) === '-' ? MINUS + s.slice(1) : s;
   }
   const PFX: [number, string][] = [
@@ -858,21 +864,21 @@ const eq = {
     return `${num(v / pf[0], sig)} ${pf[1]}${unit}`;
   }
   function fmtDb(db: number): string {
-    return Math.abs(db) < 0.005 ? '0,00 dB' : `${num(db, 3)} dB`;
+    return Math.abs(db) < 0.005 ? dec_('0.00 dB') : `${num(db, 3)} dB`;
   }
   function fmtDeg(d: number): string {
-    if (Math.abs(d) < 0.05) return '0,0°';
+    if (Math.abs(d) < 0.05) return dec_('0.0°');
     return `${d > 0 ? '+' : ''}${num(d, 3)}°`;
   }
   function lbl(v: number): string {
-    const s = Number.isInteger(v) ? String(Math.abs(v)) : Math.abs(v).toFixed(1).replace('.', ',');
+    const s = Number.isInteger(v) ? String(Math.abs(v)) : dec_(Math.abs(v).toFixed(1));
     return (v < 0 ? MINUS : '') + s;
   }
   function tickF(f: number): string {
     if (f >= 1e6) return `${f / 1e6}M`;
     if (f >= 1e3) return `${f / 1e3}k`;
     if (f >= 1) return String(f);
-    return String(f).replace('.', ',');
+    return dec_(String(f));
   }
   function niceStep(ymax: number): number {
     for (const s of [0.5, 1, 2, 5, 10]) if (ymax / s <= 3.01) return s;
@@ -1152,7 +1158,7 @@ const eq = {
         ln(ctx, x, T, x, T + ph);
         if (kind === 'out' && i % every === 0) {
           ctx.globalAlpha = 0.75;
-          ctx.fillText((i * step * un.k).toFixed(dec).replace('.', ','), x, T + ph + 14);
+          ctx.fillText(dec_((i * step * un.k).toFixed(dec)), x, T + ph + 14);
         }
       }
 
@@ -1478,27 +1484,45 @@ const eq = {
       const fcX = X('fc');
       if (S.sig === 'sin') {
         return lp
-          ? `Il passa-basso lascia passare le basse frequenze (${H} → 1, ${phi} → 0°) e attenua le alte (${H} → 0, ${phi} → −90°). Usa il pulsante «${X('feqfc')}» per verificare i valori a frequenza di taglio (−3 dB, −45°).`
-          : `Il passa-alto attenua le basse frequenze (${H} → 0, ${phi} → +90°) e lascia passare le alte (${H} → 1, ${phi} → 0°). Usa il pulsante «${X('feqfc')}» per verificare i valori a frequenza di taglio (−3 dB, +45°).`;
+          ? tr(
+            `Il passa-basso lascia passare le basse frequenze (${H} → 1, ${phi} → 0°) e attenua le alte (${H} → 0, ${phi} → −90°). Usa il pulsante «${X('feqfc')}» per verificare i valori a frequenza di taglio (−3 dB, −45°).`,
+            `The low-pass filter lets low frequencies through (${H} → 1, ${phi} → 0°) and attenuates high ones (${H} → 0, ${phi} → −90°). Use the «${X('feqfc')}» button to check the values at the cutoff frequency (−3 dB, −45°).`,
+          )
+          : tr(
+            `Il passa-alto attenua le basse frequenze (${H} → 0, ${phi} → +90°) e lascia passare le alte (${H} → 1, ${phi} → 0°). Usa il pulsante «${X('feqfc')}» per verificare i valori a frequenza di taglio (−3 dB, +45°).`,
+            `The high-pass filter attenuates low frequencies (${H} → 0, ${phi} → +90°) and lets high ones through (${H} → 1, ${phi} → 0°). Use the «${X('feqfc')}» button to check the values at the cutoff frequency (−3 dB, +45°).`,
+          );
       }
       if (S.sig === 'noise') {
         const f1 = S.f * NOISE_M[0];
         const f2 = S.f * NOISE_M[NOISE_M.length - 1];
         const rng = `${eng(f1, 'Hz', 2)}–${eng(f2, 'Hz', 2)}`;
         return lp
-          ? `🎯 <strong>Obiettivo</strong>: Rimuovere il rumore ad alta frequenza. Il disturbo si trova nell'intervallo <strong>${rng}</strong>. Selezionando il <strong>Passa-basso</strong> e posizionando <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) al di sotto delle frequenze di rumore, la componente ad alta frequenza viene attenuata di ${range2(f1, f2)} preservando la sinusoide utile.`
-          : `<strong>⚠︎ Filtro Errato</strong>: Il Passa-alto lascia passare i disturbi ad alta frequenza (<strong>${rng}</strong>, attenuazione min. ${range2(f1, f2)}). Per ripulire questo segnale <strong>passa al filtro Passa-basso</strong>.`;
+          ? tr(
+            `🎯 <strong>Obiettivo</strong>: Rimuovere il rumore ad alta frequenza. Il disturbo si trova nell'intervallo <strong>${rng}</strong>. Selezionando il <strong>Passa-basso</strong> e posizionando <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) al di sotto delle frequenze di rumore, la componente ad alta frequenza viene attenuata di ${range2(f1, f2)} preservando la sinusoide utile.`,
+            `🎯 <strong>Goal</strong>: remove the high-frequency noise. The disturbance lies in the range <strong>${rng}</strong>. By selecting the <strong>low-pass</strong> filter and placing <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) below the noise frequencies, the high-frequency component is attenuated by ${range2(f1, f2)} while the useful sinusoid is preserved.`,
+          )
+          : tr(
+            `<strong>⚠︎ Filtro Errato</strong>: Il Passa-alto lascia passare i disturbi ad alta frequenza (<strong>${rng}</strong>, attenuazione min. ${range2(f1, f2)}). Per ripulire questo segnale <strong>passa al filtro Passa-basso</strong>.`,
+            `<strong>⚠︎ Wrong filter</strong>: the high-pass lets the high-frequency disturbance through (<strong>${rng}</strong>, min. attenuation ${range2(f1, f2)}). To clean up this signal, <strong>switch to the low-pass filter</strong>.`,
+          );
       }
       const f1 = S.f * DRIFT[0].m;
       const f2 = S.f * DRIFT[DRIFT.length - 1].m;
       const rng = `${eng(f1, 'Hz', 2)}–${eng(f2, 'Hz', 2)}`;
       return lp
-        ? `<strong>⚠︎ Filtro Errato</strong>: Il Passa-basso lascia passare la deriva lenta in bassa frequenza (<strong>${rng}</strong>) e la componente continua (offset). La linea di base non si stabilizza. Per eliminarla <strong>passa al filtro Passa-alto</strong>.`
-        : `🎯 <strong>Obiettivo</strong>: Eliminare la deriva (baseline wandering). La deriva oscilla molto lentamente (<strong>${rng}</strong>). Selezionando il <strong>Passa-alto</strong> e impostando <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) al di sopra della deriva, l'offset continuo viene bloccato totalmente (H(0)=0) e le oscillazioni lente vengono attenuate di ${range2(f1, f2)}, stabilizzando la sinusoide a zero.`;
+        ? tr(
+            `<strong>⚠︎ Filtro Errato</strong>: Il Passa-basso lascia passare la deriva lenta in bassa frequenza (<strong>${rng}</strong>) e la componente continua (offset). La linea di base non si stabilizza. Per eliminarla <strong>passa al filtro Passa-alto</strong>.`,
+            `<strong>⚠︎ Wrong filter</strong>: the low-pass lets through the slow low-frequency drift (<strong>${rng}</strong>) and the DC component (offset). The baseline does not settle. To remove it, <strong>switch to the high-pass filter</strong>.`,
+          )
+        : tr(
+            `🎯 <strong>Obiettivo</strong>: Eliminare la deriva (baseline wandering). La deriva oscilla molto lentamente (<strong>${rng}</strong>). Selezionando il <strong>Passa-alto</strong> e impostando <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) al di sopra della deriva, l'offset continuo viene bloccato totalmente (H(0)=0) e le oscillazioni lente vengono attenuate di ${range2(f1, f2)}, stabilizzando la sinusoide a zero.`,
+            `🎯 <strong>Goal</strong>: remove the drift (baseline wander). The drift oscillates very slowly (<strong>${rng}</strong>). By selecting the <strong>high-pass</strong> filter and setting <em>f<sub>c</sub></em> (${eng(S.fc, 'Hz')}) above the drift, the DC offset is blocked completely (H(0)=0) and the slow oscillations are attenuated by ${range2(f1, f2)}, bringing the sinusoid back to zero.`,
+          );
     }
 
     function readouts() {
-      ro.tb.textContent = `Base dei tempi: ${eng(niceUp(S.Wt / 10), 's', 1)}/div`;
+      ro.tb.textContent = `${tr('Base dei tempi', 'Time base')}: ${eng(niceUp(S.Wt / 10), 's', 1)}/div`;
     }
 
     function syncUI() {
@@ -1515,7 +1539,7 @@ const eq = {
       if (wrap) wrap.classList.toggle('is-off', S.sig === 'sin');
       noteIn.hidden = S.sig === 'sin';
       hintEl.innerHTML = hintText();
-      playLabel.textContent = S.playing ? 'Pausa' : 'Riproduci';
+      playLabel.textContent = S.playing ? tr('Pausa', 'Pause') : tr('Riproduci', 'Play');
       readouts();
     }
 

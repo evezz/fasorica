@@ -1,0 +1,245 @@
+---
+title: Low-pass and high-pass RC filters
+description: Frequency analysis of first-order passive RC filters, analytical calculation of the magnitude and phase of the transfer function and the -3 dB cutoff frequency.
+---
+
+import Figura from '../../../../components/Figura.astro';
+import FiltriRC from '../../../../components/FiltriRC.astro';
+
+An **electronic filter** is a circuit able to select or attenuate certain frequency components of an input signal. Passive RC filters exploit the fact that the capacitive reactance $X_C = \frac{1}{\omega C}$ depends on frequency to change the amplitude and phase of the output voltage.
+
+## Transfer function
+
+The **transfer function** $H(j\omega)$ is the phasor ratio between the output voltage and the input voltage:
+
+$$
+H(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}}
+$$
+
+It is fundamental in frequency analysis, and it describes how the circuit behaves as the frequency (or equivalently the angular frequency $\omega$) changes.
+Since it is a complex number $N(\omega) / D(\omega)$, its magnitude and phase are computed with the rules of complex algebra.
+
+### 1. Computing the magnitude $|H(j\omega)|$
+The magnitude describes the **amplitude response** (the gain of the filter at the angular frequency $\omega$).
+
+For a complex number written as a ratio $\frac{A + jB}{C + jD}$, the overall magnitude equals the ratio between the magnitude of the numerator and the magnitude of the denominator:
+
+$$
+|H(j\omega)| = \frac{|N(j\omega)|}{|D(j\omega)|} = \frac{\sqrt{\text{Re}\{N\}^2 + \text{Im}\{N\}^2}}{\sqrt{\text{Re}\{D\}^2 + \text{Im}\{D\}^2}}
+$$
+
+### 2. Computing the phase $\theta(\omega)$
+The phase describes the **phase shift** introduced by the filter between the output signal and the input signal.
+
+The argument (or phase) of a ratio of complex numbers equals the **difference between the angle of the numerator and the angle of the denominator**:
+
+$$
+\theta(\omega) = \arg\left(H(j\omega)\right) = \arg(N(j\omega)) - \arg(D(j\omega))
+$$
+
+Recalling that the angle of a generic complex number $A + jB$ is found with the arctangent $\arctan\left(\frac{B}{A}\right)$:
+
+$$
+\theta(\omega) = \arctan\left(\frac{\text{Im}\{N\}}{\text{Re}\{N\}}\right) - \arctan\left(\frac{\text{Im}\{D\}}{\text{Re}\{D\}}\right)
+$$
+
+## The low-pass RC filter
+It is simply a resistor and a capacitor in series. The output signal $v_{\text{out}}(t)$ is taken across the capacitor $C$.
+It is called a "low-pass" filter because it only lets frequencies below a certain frequency (the **cutoff frequency**, written $f_c$) reach the output.
+Frequencies above it are ideally removed. Let's look at the behaviour of this filter in detail.
+
+  <Figura src="/images/circuiti/RC.svg" alt="RC circuit" larghezza='40rem'>
+    Low-pass RC circuit.
+  </Figura>
+
+### 1. Transfer function $H(j\omega)$
+Applying the voltage divider in the [phasor](/en/fasori/fasori/) domain between the resistor $R$ and the impedance of the capacitor $\mathbf{Z}_C = \frac{1}{j\omega C}$:
+
+$$
+\mathbf{V}_{\text{out}} = \mathbf{V}_{\text{in}} \cdot \frac{\mathbf{Z}_C}{R + \mathbf{Z}_C} = \mathbf{V}_{\text{in}} \cdot \frac{\frac{1}{j\omega C}}{R + \frac{1}{j\omega C}}
+$$
+
+Multiplying numerator and denominator by $j\omega C$, we get the transfer function:
+
+$$
+H(j\omega) = \frac{1}{1 + j\omega RC}
+$$
+
+### 2. Magnitude and phase of $H(j\omega)$
+
+* **Magnitude $|H(j\omega)|$:**
+  The numerator is the real number $1 + j0$, with magnitude $\sqrt{1^2 + 0^2} = 1$.
+  The denominator is the complex number $1 + j(\omega RC)$, with magnitude $\sqrt{1^2 + (\omega RC)^2}$.
+
+  $$
+  |H(j\omega)| = \frac{1}{\sqrt{1 + (\omega RC)^2}}
+  $$
+
+> **⚠︎ Common mistake**: treating $j$ as part of the imaginary part. $j$ is the imaginary unit and must not be included in the square.
+
+* **Phase $\theta(\omega)$:**
+  The angle of the numerator is $\arctan\left(\frac{0}{1}\right) = 0^\circ$.
+  The angle of the denominator is $\arctan\left(\frac{\omega RC}{1}\right) = \arctan(\omega RC)$.
+
+  $$
+  \theta(\omega) = 0^\circ - \arctan(\omega RC) = -\arctan(\omega RC)
+  $$
+
+### 3. Limiting behaviour
+#### At low frequencies ($\omega \to 0$)
+
+* **What it means mathematically ($\omega \to 0$):**
+  It means that the frequency $f$ of the input signal becomes very small, approaching the steady DC case (in direct current $\text{DC}$, $f = 0\text{ Hz}$ and $\omega = 0\text{ rad/s}$).
+  Substituting $\omega = 0$ into the formulas for magnitude and phase:
+  $$
+  |H(0)| = \frac{1}{\sqrt{1 + 0^2}} = \frac{1}{1} = 1 \quad
+  $$
+  $$
+  \theta(0) = -\arctan(0) = 0^\circ
+  $$
+  Saying that $|H| \to 1$ means that the amplitude of the output voltage is identical to that of the input ($V_{\text{out}} = V_{\text{in}}$). Saying that $\theta \to 0^\circ$ means that the output sinusoid is perfectly overlapped and synchronised in time with the input one (zero phase shift).
+
+* **Why it happens physically:**
+  The reactance of the capacitor is $X_C = \frac{1}{\omega C}$. As $\omega$ tends to zero, $X_C$ tends to infinity ($X_C \to \infty$). The capacitor therefore behaves like an **open circuit** (a break in the branch). No current flows in the circuit, there is no voltage drop across the resistor $R$, and the whole input voltage appears unchanged across the capacitor at the output.
+
+#### At high frequencies ($\omega \to \infty$)
+
+* **What it means mathematically ($\omega \to \infty$):**
+  It means that the frequency of the input signal becomes extremely high compared with the cutoff frequency of the filter ($\omega \gg \omega_c$).
+  Taking the limit as $\omega \to \infty$:
+  $$
+  \lim_{\omega \to \infty} |H(j\omega)| = \lim_{\omega \to \infty} \frac{1}{\sqrt{1 + (\omega RC)^2}} = \frac{1}{\infty} = 0
+  $$
+  $$
+  \lim_{\omega \to \infty} \theta(\omega) = -\lim_{\omega \to \infty} \arctan(\omega RC) = -90^\circ
+  $$
+  Saying that $|H| \to 0$ means that the amplitude of the output signal becomes negligible, until it vanishes completely ($V_{\text{out}} \approx 0\text{ V}$). The signal is blocked (attenuated).
+  Saying that $\theta \to -90^\circ$ means that the output voltage builds up a phase lag of a quarter of a period ($90^\circ$) with respect to the input signal.
+
+* **Why it happens physically:**
+  As the frequency rises, the reactance of the capacitor collapses towards zero ($X_C \to 0$). The capacitor opposes the flow of current less and less, behaving like a real **short circuit**. The whole input voltage drops across the resistor $R$, while the voltage across the capacitor (where we take the output) falls to zero.
+
+## The high-pass RC filter
+
+This one too is simply made of a resistor and a capacitor: the difference is that the output signal $v_{\text{out}}(t)$ is taken across the resistor $R$.
+It is called a "high-pass" filter because it only lets frequencies above a certain frequency (the **cutoff frequency**, written $f_c$) reach the output.
+Frequencies below it are ideally removed. The behaviour is the dual of that of the low-pass filter.
+
+  <Figura src="/images/circuiti/CR.svg" alt="CR circuit" larghezza='40rem'>
+    High-pass RC circuit.
+  </Figura>
+
+### 1. Transfer function $H(j\omega)$
+Applying the voltage divider again, this time for the resistor $R$:
+
+$$
+\mathbf{V}_{\text{out}} = \mathbf{V}_{\text{in}} \cdot \frac{R}{R + \frac{1}{j\omega C}} = \mathbf{V}_{\text{in}} \cdot \frac{j\omega RC}{1 + j\omega RC}
+$$
+
+$$
+H(j\omega) = \frac{j\omega RC}{1 + j\omega RC}
+$$
+
+### 2. Magnitude and phase of $H(j\omega)$
+
+* **Magnitude $|H(j\omega)|$:**
+  The numerator is purely imaginary, $0 + j(\omega RC)$, with magnitude $\sqrt{0^2 + (\omega RC)^2} = \omega RC$.
+  The denominator has magnitude $\sqrt{1^2 + (\omega RC)^2}$.
+
+  $$
+  |H(j\omega)| = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}
+  $$
+
+* **Phase $\theta(\omega)$:**
+  The angle of the positive imaginary numerator is $\arctan\left(\frac{\omega RC}{0}\right) = +90^\circ$.
+  The angle of the denominator is $\arctan(\omega RC)$.
+
+  $$
+  \theta(\omega) = 90^\circ - \arctan(\omega RC)
+  $$
+
+### 3. Limiting behaviour
+#### At low frequencies ($\omega \to 0$)
+
+* **What it means mathematically ($\omega \to 0$):**
+  It means that the frequency $f$ of the input signal tends to zero (direct current or extremely slow variations).
+  Substituting $\omega = 0$ into the high-pass formulas:
+  $$
+  |H(0)| = \frac{0 \cdot RC}{\sqrt{1 + 0^2}} = \frac{0}{1} = 0
+  $$
+  $$
+  \theta(0) = 90^\circ - \arctan(0) = +90^\circ
+  $$
+  Saying that $|H| \to 0$ means that the amplitude of the output voltage vanishes ($V_{\text{out}} \approx 0\text{ V}$): the DC component and the low frequencies are completely blocked.
+  Saying that $\theta \to +90^\circ$ means that the output leads the input in phase by a quarter of a period.
+
+* **Why it happens physically:**
+  The reactance of the capacitor is $X_C = \frac{1}{\omega C}$. As $\omega \to 0$, $X_C$ tends to infinity ($X_C \to \infty$): the capacitor behaves like an **open circuit** (a break in the line). Since it prevents current from flowing to the load, the whole input voltage drops across the capacitor itself, leaving zero voltage across the resistor $R$ at the output.
+
+#### At high frequencies ($\omega \to \infty$)
+
+* **What it means mathematically ($\omega \to \infty$):**
+  It means that the frequency of the input signal is much higher than the cutoff frequency ($\omega \gg \omega_c$).
+  Computing the limit as $\omega \to \infty$:
+  $$
+  \lim_{\omega \to \infty} |H(j\omega)| = \lim_{\omega \to \infty} \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}} = \lim_{\omega \to \infty} \frac{\omega RC}{\omega RC \sqrt{\frac{1}{(\omega RC)^2} + 1}} = 1
+  $$
+  $$
+  \lim_{\omega \to \infty} \theta(\omega) = 90^\circ - \lim_{\omega \to \infty} \arctan(\omega RC) = 90^\circ - 90^\circ = 0^\circ
+  $$
+  Saying that $|H| \to 1$ means that the signal passes through the filter with its amplitude unchanged ($V_{\text{out}} = V_{\text{in}}$). Saying that $\theta \to 0^\circ$ means that the output sinusoid is perfectly overlapped and synchronised in time with the input one (zero phase shift).
+
+* **Why it happens physically:**
+  As the frequency increases, the reactance of the capacitor collapses towards zero ($X_C \to 0$), making it behave like a **short circuit** (an ideal wire). The capacitor offers almost no opposition to fast voltage variations; as a result, the input voltage is transferred entirely across the resistor $R$ at the output.
+
+## The cutoff frequency ($f_c$) and $-3\, \text{dB}$
+
+The **cutoff frequency** $f_c$ (or cutoff angular frequency $\omega_c = 2\pi f_c$) marks the conventional boundary between the passband and the stopband of the filter.
+It is the most important parameter of these filters and defines how they work.
+
+### Mathematical derivation of the cutoff frequency
+By convention, the cutoff frequency is defined as the frequency at which the **output power is halved** with respect to the input power:
+
+$$
+P_{\text{out}} = \frac{1}{2} P_{\text{in}}
+$$
+
+Since power is proportional to the square of the voltage ($P \propto V^2$), halving the power is equivalent to reducing the magnitude of the transfer function by a factor $\frac{1}{\sqrt{2}} \approx 0.707$:
+
+$$
+|H(j\omega_c)| = \frac{1}{\sqrt{2}}
+$$
+
+Setting the low-pass magnitude equal to the cutoff condition:
+
+$$
+\frac{1}{\sqrt{1 + (\omega_c RC)^2}} = \frac{1}{\sqrt{2}} \implies 1 + (\omega_c RC)^2 = 2 \implies \omega_c RC = 1
+$$
+
+We find the **cutoff angular frequency** $\omega_c$:
+
+$$
+\omega_c = \frac{1}{RC} \quad [\text{rad/s}]
+$$
+
+And the **cutoff frequency** $f_c$:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.35rem;">
+$$
+\boxed{f_c = \frac{1}{2\pi RC}} \quad [\text{Hz}]
+$$
+</div>
+
+For the high-pass filter it is the same, try it and see ☺
+
+#### What $-3\, \text{dB}$ means
+To plot the attenuation of the filter over a wide numerical range and connect it to Bode plots, the magnitude is expressed in decibels (dB) using the formula $G_{\text{dB}} = 20 \log_{10}(\vert{}H\vert{})$:
+
+$$
+G_{\text{dB}} = 20 \log_{10}\left(|H(j\omega_c)|\right) = 20 \log_{10}\left(\frac{1}{\sqrt{2}}\right) = -20 \log_{10}(\sqrt{2}) \approx -3.01\text{ dB}
+$$
+
+At the cutoff frequency $f_c$, the amplitude of the output signal is attenuated by **$-3\text{ dB}$** with respect to its maximum value.
+
+## RC filter simulator
+<FiltriRC/>

@@ -1,0 +1,196 @@
+---
+title: Transfer function
+description: The transfer function, poles and zeros, and frequency behaviour.
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+
+The **transfer function (TF)** is a function that characterises the behaviour of a time-invariant dynamic system in the frequency domain, relating the input to the output.
+In general it can be written in the form:
+
+<div className="formula-numerata">
+$$
+H(j\omega)=
+\overset{\text{①}}{K}
+\cdot
+\frac{
+\overset{\text{②}}{\left(j\frac{\omega}{\omega_{z0}}\right)}
+\cdot
+\overset{\text{③}}{\left(1+j\frac{\omega}{\omega_{z1}}\right)}
+\dots
+}{
+\underset{\text{④}}{\left(j\frac{\omega}{\omega_{p0}}\right)}
+\cdot
+\underset{\text{⑤}}{\left(1+j\frac{\omega}{\omega_{p1}}\right)}
+\dots
+}
+$$
+</div>
+
+Let's look at the main components that are useful for the frequency analysis of circuits.
+
+
+## Analysis of the individual factors
+
+### 1. Constant ($K$)
+
+<FiguraLato src="/images/circuiti/bode-costante.svg" alt="Bode magnitude plot of a constant K" larghezza='50.2rem'>
+    Bode plot of a constant $K=10$ (left) and of a constant $K=-10$ (right).
+</FiguraLato>
+
+It is a factor multiplying the whole function (it is a number).
+
+* **Magnitude (dB):**
+  $$|K|_{\text{dB}} = 20 \log |K|$$
+
+* **Phase:**
+  $$\angle K = \begin{cases} 0 & \text{if } K > 0 \\ -\pi & \text{if } K < 0 \quad (!!)\end{cases}$$
+
+> **A note on the plots ([Bode plot](/en/frequenza/bode))**: the horizontal axis of angular frequency is *logarithmic*, with each main interval representing a power of 10. It is also normalised to the frequency of the poles and zeros, so that the change in frequency behaviour always happens at $\omega/\omega_{p/z}=1$ (that is $\omega = \omega_{p/z}$). For poles and zeros at the origin, the axis is normalised to the $0\, \text{dB}$ crossing (the pole/zero is at the origin $\omega = 0\, \text{rad/s}$, which however cannot be shown on a logarithmic scale). The vertical axis is in decibels ($\text{dB}$) for the magnitude and in degrees ($\degree$) for the phase.
+
+### 2. Zero at the origin $\left(j \frac{\omega}{\omega_{z0}}\right)$
+
+<FiguraLato src="/images/circuiti/bode-zero-origine.svg" alt="Bode magnitude plot of a zero at the origin" larghezza='25rem'>
+    Bode plot of a zero at the origin.
+</FiguraLato>
+
+The roots of the numerator of the TF are called **zeros** (that is, the points where the numerator vanishes).
+We say *at the origin* because the point that makes this term vanish is $\omega = 0$.
+
+* **Magnitude (dB):**
+  $$\left| j \frac{\omega}{\omega_{z0}} \right|_{\text{dB}} = 20 \log \left| j \frac{\omega}{\omega_{z0}} \right| = 20 \log \left( \frac{\omega}{\omega_{z0}} \right) = 20 \log(\omega) - 20 \log(\omega_{z0})$$ *(properties of logarithms)*
+  * $\omega_{z0}$ is the frequency at which the TF has unity gain (its magnitude in dB equals $0$).
+  * Slope of the line: **$+20 \text{ dB/decade}$**.
+
+* **Phase:**
+  $$\angle \left( j \frac{\omega}{\omega_{z0}} \right) = \frac{\pi}{2}$$
+  *(all minus signs are collected into the term $K$, so the phase of this term is always $+\frac{\pi}{2}$).*
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+  <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Why $20 \text{ dB/decade}$?
+  </summary>
+
+  <div style={{ marginTop: '1rem' }}>
+    The slope of **$20 \text{ dB/decade}$** follows directly from the definition of decibel applied to the magnitude of the transfer function on a logarithmic scale.
+    #### 1. Magnitude in decibels
+    For a generic term proportional to frequency, such as the zero at the origin $H(j\omega) = j \frac{\omega}{\omega_{z0}}$, the magnitude in decibels is:
+
+    $$
+    |H(j\omega)|_{\text{dB}} = 20 \log_{10} \left| j \frac{\omega}{\omega_{z0}} \right| = 20 \log_{10} \left( \frac{\omega}{\omega_{z0}} \right)
+    $$
+
+    Using the property of logarithms $\log\left(\frac{a}{b}\right) = \log(a) - \log(b)$:
+
+    $$
+    |H(j\omega)|_{\text{dB}} = 20 \log_{10}(\omega) - 20 \log_{10}(\omega_{z0})
+    $$
+
+    #### 2. Definition of "decade"
+    A **decade** is a change in frequency by a factor of $10$. Consider two frequencies $\omega_1$ and $\omega_2$ such that:
+
+    $$
+    \omega_2 = 10 \cdot \omega_1
+    $$
+
+    #### 3. Computing the difference ($\Delta \text{dB}$)
+    Let's compute the difference in magnitude, in dB, between the frequency $\omega_2$ and the frequency $\omega_1$:
+
+    $$
+    \Delta \text{dB} = |H(j\omega_2)|_{\text{dB}} - |H(j\omega_1)|_{\text{dB}}
+    $$
+
+    Substituting the expressions found in point 1:
+
+    $$
+    \Delta \text{dB} = \Big[ 20 \log_{10}(\omega_2) - 20 \log_{10}(\omega_{z0}) \Big] - \Big[ 20 \log_{10}(\omega_1) - 20 \log_{10}(\omega_{z0}) \Big]
+    $$
+
+    The constant terms $-20 \log_{10}(\omega_{z0})$ cancel each other out:
+
+    $$
+    \Delta \text{dB} = 20 \log_{10}(\omega_2) - 20 \log_{10}(\omega_1) = 20 \log_{10} \left( \frac{\omega_2}{\omega_1} \right)
+    $$
+
+    #### 4. Using a one-decade interval
+    Since $\frac{\omega_2}{\omega_1} = 10$, we get:
+
+    $$
+    \Delta \text{dB} = 20 \log_{10}(10) = 20 \cdot 1 = +20 \text{ dB}
+    $$
+
+    > **In short:** every time the frequency is multiplied by $10$ (one decade), the logarithm increases by $1$. Multiplied by the decibel coefficient ($20$), this gives a change of exactly **$+20 \text{ dB/decade}$**. For poles (in the denominator), the property of logarithms brings in a minus sign, giving **$-20 \text{ dB/decade}$**.
+  </div>
+</details>
+
+### 3. Zero not at the origin $\left(1 + j \frac{\omega}{\omega_{z1}}\right)$
+
+<FiguraLato src="/images/circuiti/bode-zero.svg" alt="Bode magnitude plot of a zero not at the origin" larghezza='25rem'>
+    Bode plot of a zero not at the origin.
+</FiguraLato>
+
+Unlike the zero at the origin, a zero of this kind vanishes at $\omega = -\omega_{z1}$. However, in Bode plots the frequency runs along the positive real axis ($\omega > 0$); so the point of interest is $\omega = \omega_{z1}$: the term does not vanish, but takes the value $1 + j$.
+At this point the transfer function changes its behaviour.
+
+
+* **Angular frequency of the zero:** $\omega_{z1}$
+
+* **Magnitude (dB):**
+  $$\left| 1 + j \frac{\omega}{\omega_{z1}} \right|_{\text{dB}} = 20 \log \left| 1 + j \frac{\omega}{\omega_{z1}} \right|$$
+  * For $\omega \ll \omega_{z1} \implies \approx 0 \text{ dB}$
+  * For $\omega \gg \omega_{z1} \implies \text{line with slope } +20 \text{ dB/decade} \quad$
+    *(because $1 + j \frac{\omega}{\omega_{z1}} \approx j \frac{\omega}{\omega_{z1}}$)*.
+  * At $\omega = \omega_{z1} \implies \left| 1 + j \frac{\omega}{\omega_{z1}} \right|_{\text{dB}} = 20 \log \sqrt{2} \approx 3\, \text{dB}$
+
+* **Phase:**
+  $$\angle \left( 1 + j \frac{\omega}{\omega_{z1}} \right) = \begin{cases} 0 & \text{for } \omega \ll \omega_{z1} \\ \frac{\pi}{4} & \text{for } \omega = \omega_{z1} \\ \frac{\pi}{2} & \text{for } \omega \gg \omega_{z1} \end{cases}$$
+
+
+### 4. Pole at the origin $\left(\frac{1}{j \frac{\omega}{\omega_{p0}}}\right)$
+
+<FiguraLato src="/images/circuiti/bode-polo-origine.svg" alt="Bode magnitude plot of a pole at the origin" larghezza='25rem'>
+    Bode plot of a pole at the origin.
+</FiguraLato>
+
+The roots of the denominator of the TF are called **poles** (that is, the points where the denominator vanishes and the TF tends to infinity).
+We say *at the origin* because the point that makes the denominator vanish is $\omega = 0$.
+
+* **Magnitude (dB):**
+  $$\left| \frac{1}{j \frac{\omega}{\omega_{p0}}} \right|_{\text{dB}} = 20 \log \left| \frac{1}{j \frac{\omega}{\omega_{p0}}} \right| = 20 \left( \log(1) - \log \left| j \frac{\omega}{\omega_{p0}} \right| \right) = 20 \left( 0 - \log \left| j \frac{\omega}{\omega_{p0}} \right| \right) = -20 \log \left| j \frac{\omega}{\omega_{p0}} \right|= -20 \log \left( \frac{\omega}{\omega_{p0}} \right) = -20 \log(\omega) + 20 \log(\omega_{p0})$$ 
+    - $\omega_{p0}$ is the frequency at which this term has unity gain (its magnitude in dB equals $0$).
+    - Slope of the line: **$-20 \text{ dB/decade}$**.
+
+* **Phase:**
+  $$\angle \left( \frac{1}{j \frac{\omega}{\omega_{p0}}} \right) = -\frac{\pi}{2}$$
+  *(all minus signs are collected into the term $K$, so the phase of this term is always $-\frac{\pi}{2}$).*
+
+
+### 5. Pole not at the origin $\left(\frac{1}{1 + j \frac{\omega}{\omega_{p1}}}\right)$
+
+<FiguraLato src="/images/circuiti/bode-polo.svg" alt="Bode magnitude plot of a pole not at the origin" larghezza='25rem'>
+    Bode plot of a pole not at the origin.
+</FiguraLato>
+
+Unlike the pole at the origin, a pole of this kind makes the denominator vanish at $\omega = -\omega_{p1}$. However, in Bode plots the frequency runs along the positive real axis ($\omega > 0$); so the point of interest is $\omega = \omega_{p1}$: the term does not blow up, but takes the value $\frac{1}{1 + j}$.
+At this point the transfer function changes its behaviour.
+
+
+- **Angular frequency of the pole:** $\omega_{p1}$
+
+- **Magnitude (dB):**
+  $$\left| \frac{1}{1 + j \frac{\omega}{\omega_{p1}}} \right|_{\text{dB}} = -20 \log \left| 1 + j \frac{\omega}{\omega_{p1}} \right|$$
+    - For $\omega \ll \omega_{p1} \implies \approx 0 \text{ dB}$
+    - For $\omega \gg \omega_{p1} \implies \text{line with slope } -20 \text{ dB/decade} \quad$
+    *(because $\frac{1}{1 + j \frac{\omega}{\omega_{p1}}} \approx \frac{1}{j \frac{\omega}{\omega_{p1}}}$)*.
+    - At $\omega = \omega_{p1} \implies \left| \frac{1}{1 + j \frac{\omega}{\omega_{p1}}} \right|_{\text{dB}} = -20 \log \sqrt{2} \approx -3\, \text{dB}$
+
+- **Phase:**
+  $$\angle \left( \frac{1}{1 + j \frac{\omega}{\omega_{p1}}} \right) = \begin{cases} 0 & \text{for } \omega \ll \omega_{p1} \\ -\frac{\pi}{4} & \text{for } \omega = \omega_{p1} \\ -\frac{\pi}{2} & \text{for } \omega \gg \omega_{p1} \end{cases}$$
+
+## In short: the effect of poles and zeros
+
+| <span style={{ color: '#252525' }}>Element</span> | <span style={{ color: '#252525' }}>Effect on gain (magnitude)</span> | <span style={{ color: '#252525' }}>Effect on phase</span> |
+| :--- | :--- | :--- |
+| **Zero** | Makes the gain **rise** ($+20\text{ dB/decade}$) | Makes the phase **increase** ($+\frac{\pi}{2}$) |
+| **Pole** | Makes the gain **fall** ($-20\text{ dB/decade}$) | Makes the phase **decrease** ($-\frac{\pi}{2}$) |
+  
