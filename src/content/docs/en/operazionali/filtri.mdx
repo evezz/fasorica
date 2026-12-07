@@ -1,0 +1,566 @@
+---
+title: "Active filters with operational amplifiers"
+description: "Why use an op-amp in filters, from the integrator and the differentiator (ideal and lossy) to Sallen-Key filters: low-pass, high-pass, band-pass and notch."
+---
+
+import Figura from '../../../../components/Figura.astro';
+
+A filter is a circuit that lets some frequencies through and attenuates others. The main types of filter are: low-pass (LPF), high-pass (HPF), band-pass (BPF) and band-stop (notch). We have already seen the simplest types of filter, namely [RC circuits](/en/frequenza/filtri-rc/). On this page we see why it pays to add an operational amplifier (OA) and how, starting from the two simplest building blocks (integrator and differentiator), we arrive at second-order **Sallen-Key** filters.
+
+## Why use an OA
+
+As we have seen, a filter can also be built with just resistors and capacitors (called a **passive** filter). It works, but it has well-defined limits, and these are exactly the ones the OA solves.
+
+**The problems of passive RC filters**
+
+- **Loading effect**: the output of an RC network has a non-zero impedance, so whatever we connect after the filter changes its response: gain and cutoff frequency are no longer those of the design.
+- **They do not amplify**: a passive filter can only attenuate: the passband gain is at most 1 (0 dB).
+- **They are not selective**: a network made only of R and C has only real, negative poles, which means the "knee" of the response is always gentle and rounded. A steeper response would need inductors (but at low frequencies they need huge values, are bulky, expensive, pick up magnetic interference and cannot be integrated on silicon).
+- **They cannot be cascaded**: if we connect two RC filters one after the other, the second loads the first and the overall response is not the product of the two.
+
+**What the OA gives us (active filters)**
+
+- **Isolation between stages**: an OA has a very high input impedance and a very low output impedance. Used as a buffer, it "decouples" the filter from whatever follows it.
+- **Gain**: with a small feedback network the filter can amplify instead of attenuate.
+- **Complex conjugate poles without inductors**: very selective filters can be obtained using only R and C.
+- **High orders by cascading**: with the stages isolated by the OA, a fourth-order filter is simply two second-order sections one after the other.
+
+**What it costs us**
+
+The OA needs a power supply, introduces noise, can saturate and, above all, has a finite bandwidth: the **gain-bandwidth product (GBWP)** and the **slew rate** limit the maximum frequency at which the filter behaves as expected.
+
+## Bandwidth, order and $Q$
+
+We have already studied the [Bode plot](/en/frequenza/bode/) and the [transfer function](/en/frequenza/funzione-di-trasferimento/). Here we add only the three quantities needed to describe a filter.
+
+### Cutoff frequency and bandwidth
+
+The **cutoff frequency** $f_c$ is the frequency at which the gain has dropped by 3 dB with respect to the passband gain, that is, to $1/\sqrt{2}\approx0.707$ in voltage (half the power). Low-pass and high-pass filters have a single cutoff.
+
+The **bandwidth** $B$ is the width of the region the filter lets through (band-pass) or removes (notch), measured between the two $-3$ dB points, $f_L$ and $f_H$:
+
+$$
+B=f_H-f_L,\qquad f_0=\sqrt{f_L\,f_H}
+$$
+
+The **centre frequency** $f_0$ is the geometric mean of the two cutoffs: on the logarithmic axis of the Bode plot it lies exactly halfway.
+
+### Order
+
+The **order** is the number of poles of the transfer function. Beyond the cutoff each pole adds $-20$ dB/dec of slope:
+
+- first order: $-20$ dB/dec, that is, one decade beyond the cutoff the voltage is divided by 10;
+- second order: $-40$ dB/dec, that is, one decade beyond the cutoff it is divided by 100.
+
+The higher the order, the more the real response resembles the ideal "step" one. A second-order band-pass rises at 20 dB/dec on one side and falls at 20 dB/dec on the other.
+
+{/* TODO: figura con le quattro risposte in frequenza IDEALI affiancate (LPF, HPF, BPF, notch): guadagno in funzione della frequenza, con banda passante e banda attenuata evidenziate; in sovrimpressione, tratteggiata, la risposta reale di un filtro del primo ordine per confronto */}
+<Figura
+  src="/images/circuiti/risposte-ideali.svg"
+  alt="Ideal frequency responses of a low-pass, high-pass, band-pass and notch filter"
+  caption="The four ideal responses. Real filters approximate them: the higher the order, the closer the real response is to the ideal one."
+  larghezza='60rem'
+/>
+
+### Quality factor $Q$
+
+In second-order filters the denominator of the transfer function always has the same form:
+
+$$
+D(s)=s^2+\frac{\omega_0}{Q}\,s+\omega_0^2
+$$
+
+$\omega_0$ is the characteristic angular frequency and $Q$ is the **quality factor**. What $Q$ tells us depends on the type of filter.
+
+**In low-pass and high-pass filters** it describes the shape of the "knee" around $f_0$. If $Q\le\tfrac12$ the poles are real (as in passive RC filters) and the knee is soft; for $Q\gt\tfrac12$ the poles become complex conjugates and the knee becomes sharper. For $Q=1/\sqrt2\approx0.707$ we get the **Butterworth** response, the flattest possible in the passband, with no peaking. Above this value a peak appears before the cutoff, higher the larger $Q$ is: at $f_0$ the gain is exactly $Q$ times the passband gain.
+
+| $Q$ | Gain at $f_0$ (relative to the passband) | Maximum peak |
+| --- | --- | --- |
+| 0.5 | $-6.02$ dB | none |
+| 0.707 (Butterworth) | $-3.01$ dB | none |
+| 1 | $0$ dB | $+1.25$ dB |
+| 2 | $+6.02$ dB | $+6.30$ dB |
+| 5 | $+13.98$ dB | $+14.02$ dB |
+
+**In band-pass and notch filters** $Q$ measures how narrow the band is:
+
+$$
+Q=\frac{f_0}{B}
+$$
+
+A high $Q$ means a narrow band, that is, a very selective filter. A 50 Hz notch with $Q=10$ removes a band of width $B=50/10=5$ Hz.
+
+## The integrator
+
+The simplest way to use an OA together with a capacitor is to take an inverting amplifier and replace the feedback resistor with a capacitor.
+
+{/* TODO circuito: integratore ideale. Vin -> R in serie -> ingresso invertente dell'OA; C tra uscita e ingresso invertente; ingresso non invertente a massa; Vout = uscita OA */}
+<Figura
+  src="/images/circuiti/oa-integratore.svg"
+  alt="Ideal integrator with operational amplifier"
+  caption="Ideal integrator."
+/>
+
+### Ideal integrator
+
+We work with phasors, so the capacitor impedance is $Z_C=\dfrac{1}{j\omega C}$. The OA is in negative feedback, so the inverting input is at the same potential as the non-inverting one, that is, at ground (**virtual ground**), and no current flows into the OA inputs.
+
+1. With the inverting input at $0$ V, the voltage across $R$ is exactly $V_{in}$:
+
+$$
+I=\frac{V_{in}-0}{R}=\frac{V_{in}}{R}
+$$
+
+2. Since no current flows into the OA, all of $I$ flows through $C$. The output sits at the voltage "downstream" of the capacitor, so $V_{out}=0-I\,Z_C$:
+
+$$
+V_{out}=-\frac{V_{in}}{R}\cdot\frac{1}{j\omega C}
+$$
+
+3. Dividing by $V_{in}$ we obtain the transfer function:
+
+$$
+H(j\omega)=\frac{V_{out}}{V_{in}}=-\frac{1}{j\omega RC}
+$$
+
+To read the Bode plot more easily we set $\omega_u=\dfrac{1}{RC}$:
+
+$$
+H(j\omega)=-\frac{\omega_u}{j\omega}=j\,\frac{\omega_u}{\omega}
+$$
+
+**Bode plot.**
+
+- **Magnitude:** $\lvert H\rvert=\dfrac{\omega_u}{\omega}$, that is, $20\log_{10}\dfrac{\omega_u}{\omega}$ dB. It is a straight line with a slope of $-20$ dB/dec that crosses 0 dB at $\omega=\omega_u$ (the **unity-gain frequency**, $f_u=\dfrac{1}{2\pi RC}$).
+- **Phase:** constant and equal to $+90^\circ$. The minus sign of the inverting amplifier is worth $180^\circ$, the term $1/j$ is worth $-90^\circ$; in total $180^\circ-90^\circ=+90^\circ$.
+
+{/* TODO Bode: integratore ideale. Modulo (dB) in funzione di f/fu da 0,01 a 100: retta a -20 dB/dec che passa per 0 dB in fu. Fase (gradi): retta orizzontale a +90° */}
+<Figura
+  src="/images/circuiti/bode-integratore.svg"
+  alt="Bode plot of the ideal integrator"
+  caption="Bode plot of the ideal integrator: slope −20 dB/dec and constant phase of +90°."
+/>
+
+**Why is it called an "integrator"?** In the time domain the result is
+
+$$
+v_{out}(t)=-\frac{1}{RC}\int v_{in}(t)\,dt
+$$
+
+The phasor calculation confirms it: integrating a sinusoid means dividing it by $\omega$ (the magnitude is $\propto1/\omega$) and shifting it by $90^\circ$. If $v_{in}=V\cos\omega t$, the output is $v_{out}=-\dfrac{V}{\omega RC}\sin\omega t=\dfrac{V}{\omega RC}\cos(\omega t+90^\circ)$.
+
+**⚠︎ Warning**: this circuit is **not** yet a proper filter. The Bode plot shows that there is no flat passband: the gain grows without limit as the frequency decreases and at DC ($\omega\to0$) it is infinite. The physical reason is that at DC the capacitor is an open circuit, so the feedback disappears and the OA works open loop. Even the smallest offset voltage or bias current is integrated, and the output slowly drifts until it saturates.
+
+### Lossy integrator
+
+We put a resistor $R_2$ in parallel with $C$, so that a feedback path remains at DC. The resistor makes the capacitor "leak" charge, hence the name.
+
+{/* TODO circuito: integratore con perdita. Come l'integratore ideale, con in più una resistenza Rf in parallelo al condensatore C di retroazione */}
+<Figura
+  src="/images/circuiti/oa-integratore-perdita.svg"
+  alt="Lossy integrator."
+  caption="Lossy integrator."
+/>
+
+The steps are the same as before, only the feedback impedance changes, which is now the parallel of $R_2$ and $C$:
+
+$$
+Z_f=R_2\parallel\frac{1}{j\omega C}=\frac{R_2}{1+j\omega R_2C}
+$$
+
+The input current is still $I=V_{in}/R_1$ and $V_{out}=-I\,Z_f$, so
+
+$$
+H(j\omega)=-\frac{R_2}{R_1}\cdot\frac{1}{1+j\omega R_2C}=-\frac{R_2}{R_1}\cdot\frac{1}{1+j\dfrac{\omega}{\omega_c}}\qquad\text{with}\qquad\omega_c=\frac{1}{R_2C}
+$$
+
+Let us look at the two extreme cases.
+
+- **$\omega\ll\omega_c$:** the capacitor is almost an open circuit and only $R_2$ is left in the feedback. The circuit is an ordinary inverting amplifier with $H\approx-R_2/R_1$. The DC gain is finite and the drift disappears.
+- **$\omega\gg\omega_c$:** the impedance of the capacitor is much smaller than $R_2$, so $R_2$ might as well not be there. We are back to the ideal integrator, $H\approx-\dfrac{1}{j\omega R_1C}$.
+
+**Bode plot.**
+
+- **Magnitude:** flat at $20\log_{10}(R_2/R_1)$ up to $\omega_c$, then falling at 20 dB/dec. The falling line coincides with that of the ideal integrator.
+- **Phase:** $180^\circ-\arctan(\omega/\omega_c)$. It starts from $180^\circ$ (inverting amplifier), equals $135^\circ$ at $\omega_c$ and tends to $+90^\circ$, the value of the ideal integrator.
+
+| $\omega/\omega_c$ | Magnitude (relative to the DC value) | Phase |
+| --- | --- | --- |
+| 0.1 | $-0.04$ dB | $174^\circ$ |
+| 1 | $-3.01$ dB | $135^\circ$ |
+| 10 | $-20.04$ dB | $96^\circ$ |
+
+{/* TODO Bode: integratore con perdita. Modulo (dB) in funzione di f/fc da 0,01 a 1000: tratto piatto a 20log(Rf/R) fino a fc, poi -20 dB/dec. Sovrapporre, tratteggiata, la retta dell'integratore ideale (che coincide con la discesa e prosegue verso sinistra). Fase: da 180° a 90° passando per 135° in fc, con la fase costante +90° dell'integratore ideale tratteggiata */}
+<Figura
+  src="/images/circuiti/bode-integratore-perdita.svg"
+  alt="Bode plot of the lossy integrator compared with the ideal one"
+  caption="Bode plot of the lossy integrator (solid line) and of the ideal one (dashed)."
+/>
+
+> **What has changed?** The circuit now has a flat passband, a cutoff frequency and an attenuation beyond the cutoff: it is a **first-order low-pass filter**, inverting, with gain $R_2/R_1$. The integrator behaviour does not disappear, but remains only for $\omega\gg\omega_c$. This is the step that finally makes it look like a filter. Compared with a simple RC low-pass we additionally have gain and independence from the load.
+
+> **What the components do:** $R_2$ and $C$ set the cutoff ($\omega_c=1/R_2C$); $R_1$ sets the gain ($R_2/R_1$) without moving the cutoff. Increasing $R_2$ lowers the cutoff, so it widens the region in which the circuit integrates, but it also raises the DC gain and therefore the output offset.
+
+> **Example:** With $R_1=10\, \text{k}\Omega$, $C=10\, \text{nF}$ and $R_2=100\, \text{k}\Omega$ we get a DC gain of $R_2/R_1=10$ (20 dB), a cutoff $f_c=\dfrac{1}{2\pi R_2C}\approx159\, \text{Hz}$ and a unity-gain frequency $f_u=\dfrac{1}{2\pi R_1C}\approx1.59\, \text{kHz}$. At $1.59\, \text{kHz}$, ten times beyond the cutoff, the gain is already practically 1, like that of the ideal integrator.
+
+## The differentiator
+
+The differentiator is the dual circuit: we swap the places of $R$ and $C$ with respect to the integrator.
+
+{/* TODO circuito: derivatore ideale. Vin -> C in serie -> ingresso invertente dell'OA; Rf tra uscita e ingresso invertente; ingresso non invertente a massa; Vout = uscita OA */}
+<Figura
+  src="/images/circuiti/oa-derivatore.svg"
+  alt="Ideal differentiator with operational amplifier"
+  caption="Ideal differentiator."
+/>
+
+### Ideal differentiator
+
+Here too we have a virtual ground at the inverting input and no current into the OA inputs.
+
+1. Across $C$ there is $V_{in}$ (the other end is at virtual ground), so the current is
+
+$$
+I=\frac{V_{in}-0}{Z_C}=j\omega C\,V_{in}
+$$
+
+2. All this current flows through $R$, and the output is $V_{out}=0-R\,I$:
+
+$$
+V_{out}=-R\,j\omega C\,V_{in}
+$$
+
+3. The transfer function is
+
+$$
+H(j\omega)=-j\omega RC
+$$
+
+With $\omega_u=\dfrac{1}{RC}$ it can also be written $H(j\omega)=-j\dfrac{\omega}{\omega_u}$.
+
+**Bode plot.**
+
+- **Magnitude:** $\lvert H\rvert=\omega/\omega_u$, a straight line with a slope of $+20$ dB/dec that crosses 0 dB at $\omega_u$ (with $f_u=\dfrac{1}{2\pi RC}$).
+- **Phase:** constant at $-90^\circ$, because $-j$ has exactly that phase.
+
+{/* TODO Bode: derivatore ideale. Modulo (dB) in funzione di f/fu da 0,01 a 100: retta a +20 dB/dec che passa per 0 dB in fu. Fase (gradi): retta orizzontale a -90° */}
+<Figura
+  src="/images/circuiti/bode-derivatore.svg"
+  alt="Bode plot of the ideal differentiator"
+  caption="Bode plot of the ideal differentiator: slope +20 dB/dec and constant phase of −90°."
+/>
+
+In the time domain:
+
+$$
+v_{out}(t)=-RC\,\frac{dv_{in}(t)}{dt}
+$$
+
+Differentiating a sinusoid means multiplying it by $\omega$ and shifting it by $-90^\circ$ (here, remembering the minus sign, with respect to the input signal): if $v_{in}=V\cos\omega t$, we have
+$$
+v_{out}=\omega RC\,V\sin\omega t=\omega RC\,V\cos(\omega t-90^\circ)
+$$
+
+**Why is it not yet a filter?** The gain grows to infinity with frequency, so any high-frequency disturbance or noise is amplified more and more. Moreover, at high frequency the capacitor is almost a short circuit and the gain rises until it meets the curve of the real OA, which has a finite bandwidth: there the feedback approaches $180^\circ$ of phase shift and the circuit tends to oscillate.
+
+### Lossy differentiator
+
+Here the cure is to put a resistor $R_1$ in series with the input capacitor, to limit the gain at high frequency.
+
+{/* TODO circuito: derivatore con perdita. Come il derivatore ideale, con in più una resistenza Rs in serie al condensatore C all'ingresso (Vin -> Rs -> C -> ingresso invertente) */}
+<Figura
+  src="/images/circuiti/oa-derivatore-perdita.svg"
+  alt="Lossy differentiator"
+  caption="Lossy differentiator."
+/>
+
+The input impedance is now the series $R_1+Z_C$:
+
+$$
+Z_{in}=R_1+\frac{1}{j\omega C}=\frac{1+j\omega R_1C}{j\omega C}
+$$
+
+With $I=V_{in}/Z_{in}$ and $V_{out}=-R_2\,I$:
+
+$$
+H(j\omega)=-\frac{R_2}{Z_{in}}=-\frac{j\omega R_2C}{1+j\omega R_1C}=-\frac{j\omega R_2C}{1+j\dfrac{\omega}{\omega_c}}\qquad\text{with}\qquad\omega_c=\frac{1}{R_1C}
+$$
+
+The two extreme cases:
+
+- **$\omega\ll\omega_c$:** $R_1$ is much smaller than $1/\omega C$, so it might as well not be there. What remains is $H\approx-j\omega R_2C$, that is, the ideal differentiator.
+- **$\omega\gg\omega_c$:** the capacitor is almost a short circuit and the circuit becomes an inverting amplifier with $H\to-\dfrac{R_2}{R_1}$. The gain stops growing, and the noise stays limited too.
+
+**Bode plot.**
+
+- **Magnitude:** rises at 20 dB/dec along the line of the ideal differentiator up to $\omega_c$, then flattens at $20\log_{10}(R_2/R_1)$. Here too $\omega_c/\omega_u=R_2/R_1$.
+- **Phase:** $-90^\circ-\arctan(\omega/\omega_c)$. It starts from $-90^\circ$ (differentiator), equals $-135^\circ$ at $\omega_c$ and tends to $-180^\circ$ (inverting amplifier).
+
+{/* TODO Bode: derivatore con perdita. Modulo (dB) in funzione di f/fc da 0,001 a 100: salita a +20 dB/dec fino a fc, poi tratto piatto a 20log(Rf/Rs). Sovrapporre, tratteggiata, la retta del derivatore ideale (che coincide con la salita e prosegue verso destra). Fase: da -90° a -180° passando per -135° in fc, con la fase costante -90° del derivatore ideale tratteggiata */}
+<Figura
+  src="/images/circuiti/bode-derivatore-perdita.svg"
+  alt="Bode plot of the lossy differentiator compared with the ideal one"
+  caption="Bode plot of the lossy differentiator (solid line) and of the ideal one (dashed)."
+/>
+
+> **What has changed?** As with the integrator, there is now a flat passband (towards the high end), a cutoff frequency and an attenuation towards the low end: it is a **first-order high-pass filter**, inverting, with gain $R_2/R_1$. The differentiator behaviour remains only for $\omega\ll\omega_c$. The practical rule is to choose $\omega_c$ at least one decade above the highest frequency you want to differentiate.
+
+> **What the components do:** $R_1$ and $C$ set the cutoff ($\omega_c=1/R_1C$); $R_2$ sets the gain ($R_2/R_1$) and the line of the ideal differentiator (its $f_u=1/2\pi R_2C$). Decreasing $R_1$ raises the cutoff, so it widens the region in which the circuit differentiates, but it also lets the high-frequency gain grow more.
+
+> **Example:** With $C=10\, \text{nF}$, $R_2=10\, \text{k}\Omega$ and $R_1=1\, \text{k}\Omega$ we get a unity-gain frequency $f_u=\dfrac{1}{2\pi R_2C}\approx1.59\, \text{kHz}$, a cutoff $f_c=\dfrac{1}{2\pi R_1C}\approx15.9\, \text{kHz}$ and a maximum gain $R_2/R_1=10$ (20 dB). The circuit differentiates well up to about $1.6\, \text{kHz}$, one decade below the cutoff.
+
+## Sallen-Key filters
+
+The lossy integrator and differentiator are two first-order filters. They work, but they have limits:
+
+- they fall by only 20 dB/dec beyond the cutoff, often too little;
+- they have a single real pole, so the knee is always soft and cannot be adjusted;
+- they are inverting;
+- gain and cutoff frequency depend on the same component ($R_2$);
+- they only give us low-pass and high-pass.
+
+To do better we need two poles, and **complex conjugate** poles, which do not exist with only $R$ and $C$. They are obtained with the Sallen and Key configuration (1955): a second-order RC network plus a non-inverting OA that feeds part of the output signal back.
+
+### What we gain
+
+| | Lossy integrator / differentiator | Sallen-Key |
+| --- | --- | --- |
+| Order | 1 | 2 |
+| Slope beyond the cutoff | 20 dB/dec | 40 dB/dec (20 dB/dec per side in the band-pass) |
+| Poles | one real pole | complex conjugate, adjustable $Q$ |
+| Sign | inverting | non-inverting |
+| Parameters | gain and cutoff tied together by $R_2$ | $f_0$ with $R$ and $C$, $Q$ with the gain $K$ |
+| Filter types | low-pass, high-pass | low-pass, high-pass, band-pass, notch |
+
+In addition the output is that of an OA, so the filter is not affected by the load and the stages can be cascaded to reach high orders.
+
+### The idea
+
+The circuit can be read in three parts.
+
+1. An **RC network** with two resistors and two capacitors that decides the type of filter (capacitors to ground for the low-pass, in series for the high-pass, and so on).
+2. A **non-inverting OA** with gain $K=1+R_b/R_a$. With $K=1$ it is a simple buffer (output connected to the inverting input).
+3. A **feedback** of part of the output voltage to an internal node of the RC network (node $A$ in the figures).
+
+This last point is the heart of the circuit. The OA does not invert, so what comes back is in phase with the signal: it is **positive feedback**. It reinforces the signal right around $f_0$, where the RC network would start to attenuate it, and this makes the knee sharper. How much it reinforces is decided by $K$: the larger it is, the more $Q$ grows. Beyond a critical value the circuit becomes an oscillator, so $K$ always has an upper limit.
+<br/>
+All four filters have different numerators but the same denominator:
+
+$$
+D(s)=s^2+\frac{\omega_0}{Q}\,s+\omega_0^2
+$$
+
+In the formulas that follow $\omega_0=2\pi f_0$ and $K$ is the gain of the OA.
+
+### Low-pass
+
+Two resistors $R_1$, $R_2$ in series with the signal, the capacitor $C_2$ from $B$ to ground and $C_1$ that brings node $A$ back to the output.
+
+{/* TODO circuito: Vin -> R1 -> nodo A; A -> R2 -> nodo B (ingresso non invertente OA); B -> C2 -> massa; A -> C1 -> Vout; OA non invertente con guadagno K (Ra, Rb). Per K=1: OA inseguitore, uscita collegata direttamente all'ingresso invertente */}
+<Figura
+  src="/images/circuiti/sk-lpf.svg"
+  alt="Sallen-Key low-pass filter"
+  caption="Sallen-Key low-pass."
+/>
+
+**What happens as the frequency varies.** It is enough to remember that a capacitor is an open circuit at low frequency and a short circuit at high frequency, and that the OA input draws no current.
+
+- **Low frequency.** $C_1$ and $C_2$ are open, so no current flows in $R_1$ and $R_2$ and no voltage drops across them: $V_A=V_B=V_{in}$. The OA brings $V_{out}=K\,V_{in}$ to the output. The circuit simply amplifies by $K$, with no phase shift: gain $K$ and phase $0^\circ$.
+- **Around $f_0$.** The reactances of the capacitors are now comparable with the resistances and two things happen together. The $R_2C_2$ cell starts to attenuate and delay the signal reaching $B$, so the output (which follows $B$) is smaller and lags node $A$. But $C_1$ is no longer open and feeds part of that output back to $A$, without inverting it: this is the positive feedback. The voltage at $A$ is sustained by the output, the resistors have less potential difference to support and attenuate less than they would alone. The knee becomes sharper and, if the feedback is strong enough, a peak appears. At $f_0$ the phase is exactly $-90^\circ$, halfway between $0^\circ$ and $-180^\circ$.
+- **High frequency.** $C_2$ is a short circuit to ground: $V_B\to0$ and so does the output, because $V_{out}=K\,V_B$. The signal fades out passing through two RC cells, and each adds $-20$ dB/dec and $-90^\circ$: the output falls at $-40$ dB/dec and the phase tends to $-180^\circ$.
+
+The feedback through $C_1$ therefore matters only near $f_0$: at low frequency $C_1$ is open, at high frequency the output is already extinguished and there is nothing left to feed back.
+
+**Setting up the calculation.** With the ideal OA ($V_{out}=K\,V_B$ and no current into the inputs) Kirchhoff's current laws at nodes $B$ and $A$ are enough:
+
+$$
+\begin{cases}
+\dfrac{V_A-V_B}{R_2}=sC_2\,V_B & \text{(node } B\text{)}\\[3mm]
+\dfrac{V_{in}-V_A}{R_1}=\dfrac{V_A-V_B}{R_2}+sC_1\,(V_A-V_{out}) & \text{(node } A\text{)}\\[3mm]
+V_{out}=K\,V_B
+\end{cases}
+$$
+
+To avoid carrying around four different components we express them in terms of one another:
+
+$$
+R_1=R,\quad R_2=m\,R,\quad C_2=C,\quad C_1=n\,C
+\qquad\Longleftrightarrow\qquad
+m=\frac{R_2}{R_1},\quad n=\frac{C_1}{C_2}
+$$
+
+Solving the first equation for $V_A$ and substituting it into the second, after a little algebra we arrive at the final form:
+
+$$
+H_{LP}(s)=\frac{K}{1+\big[1+m+(1-K)\,n\big]\,sRC+mn\,(sRC)^2}
+$$
+
+Comparing it with the standard form $H_{LP}(s)=\dfrac{K\,\omega_0^2}{D(s)}$ we immediately read the characteristic frequency and the quality factor:
+
+$$
+\omega_0=\frac{1}{RC\sqrt{mn}},\qquad
+Q=\frac{\sqrt{mn}}{1+m+(1-K)\,n}
+$$
+
+$\omega_0$ coincides with the $-3$ dB cutoff frequency only for $Q=1/\sqrt2$ (Butterworth). For higher $Q$ the cutoff lies above $\omega_0$ (with $Q=1$ at about $1.27\,\omega_0$), for lower $Q$ it lies below.
+
+> **⚠︎ Stability limit**: the circuit is stable as long as the coefficient of $s$ stays positive, that is, for $K\lt1+\dfrac{1+m}{n}$. At the limit $Q\to\infty$ and the circuit oscillates.
+
+{/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un LPF con K=1 e più valori di Q: 0,5 / 0,707 / 1 / 2 / 5, sulla stessa figura. Asintoti: 0 dB fino a f0, poi -40 dB/dec. Fase da 0° a -180°, sempre -90° in f0 */}
+<Figura
+  src="/images/circuiti/bode-sk-lpf.svg"
+  alt="Bode plots of the low-pass Sallen-Key for several values of Q"
+  caption="Bode plots of the low-pass Sallen-Key for Q = 0.5, 0.707, 1, 2, 5."
+/>
+
+### High-pass
+
+It is the dual of the previous one: we swap the roles of resistors and capacitors. $C_1$ and $C_2$ in series with the signal, resistor $R_2$ from $B$ to ground and $R_1$ that brings node $A$ back to the output.
+
+{/* TODO circuito: Vin -> C1 -> nodo A; A -> C2 -> nodo B (ingresso non invertente OA); B -> R2 -> massa; A -> R1 -> Vout; OA non invertente con guadagno K (Ra, Rb). Per K=1: OA inseguitore */}
+<Figura
+  src="/images/circuiti/sk-hpf.svg"
+  alt="Sallen-Key high-pass filter"
+  caption="Sallen-Key high-pass."
+/>
+
+**What happens as the frequency varies.** Same reasoning as for the low-pass, but now the capacitors are in series with the signal and act as a "gate" that opens as frequency rises.
+
+- **High frequency.** $C_1$ and $C_2$ are short circuits: the signal reaches $B$ unimpeded and the OA brings it to the output multiplied by $K$. Gain $K$ and phase $0^\circ$.
+- **Around $f_0$.** The output has started to grow and $R_1$ feeds part of it back to node $A$, without inverting it. The voltage at $A$, and hence at $B$, turns out larger than what the simple CR double divider would give: the filter blocks less right where it is about to start passing. The knee becomes sharper and, with strong feedback, a peak appears. At $f_0$ the phase is $+90^\circ$, halfway between $+180^\circ$ and $0^\circ$.
+- **Low frequency.** The capacitors are open and block the signal: $B$ stays grounded through $R_2$, so $V_B\approx0$ and the output ($V_{out}=K\,V_B$) is almost zero. The signal is stopped by two CR cells in cascade, and each adds $+20$ dB/dec and $+90^\circ$: a rise at $+40$ dB/dec and a phase tending to $+180^\circ$. Here too the feedback is of no use, because it brings back to $A$ an output that is almost zero.
+
+**Setting up the calculation.** The equations are the same as for the low-pass with $R$ and $C$ swapped:
+
+$$
+\begin{cases}
+(V_A-V_B)\,sC_2=\dfrac{V_B}{R_2} & \text{(node } B\text{)}\\[3mm]
+(V_{in}-V_A)\,sC_1=(V_A-V_B)\,sC_2+\dfrac{V_A-V_{out}}{R_1} & \text{(node } A\text{)}\\[3mm]
+V_{out}=K\,V_B
+\end{cases}
+$$
+
+With the same ratios $m=R_2/R_1$ and $n=C_1/C_2$ (that is, $R_1=R$, $R_2=m\,R$, $C_2=C$, $C_1=n\,C$) we get:
+
+$$
+H_{HP}(s)=\frac{K\,mn\,(sRC)^2}{1+\big[1+n+(1-K)\,m\big]\,sRC+mn\,(sRC)^2}
+$$
+
+which in the standard form $H_{HP}(s)=\dfrac{K\,s^2}{D(s)}$ gives:
+
+$$
+\omega_0=\frac{1}{RC\sqrt{mn}},\qquad
+Q=\frac{\sqrt{mn}}{1+n+(1-K)\,m}
+$$
+
+It is the mirror image of the low-pass: the $-3$ dB cutoff coincides with $\omega_0$ only for $Q=1/\sqrt2$, and for higher $Q$ it lies below $\omega_0$. If $Q\gt0.707$ the peak lies just above $f_0$ (in the low-pass it was just below).
+
+> **Stability limit**: $K\lt1+\dfrac{1+n}{m}$.
+
+{/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un HPF con K=1 e più valori di Q: 0,5 / 0,707 / 1 / 2 / 5. Asintoti: +40 dB/dec fino a f0, poi 0 dB. Fase da +180° a 0°, sempre +90° in f0 */}
+<Figura
+  src="/images/circuiti/bode-sk-hpf.svg"
+  alt="Bode plots of the high-pass Sallen-Key for several values of Q"
+  caption="Bode plots of the high-pass Sallen-Key for Q = 0.5, 0.707, 1, 2, 5."
+/>
+
+### Band-pass
+
+It is made of an RC network (low-pass) followed by a CR network (high-pass) to obtain both responses. The resistor $R_3$ provides the positive feedback.
+{/* TODO circuito: Vin -> R1 -> nodo A; A -> C1 -> nodo B (ingresso non invertente OA); B -> (R2 in parallelo a C2) -> massa; A -> R3 -> Vout; OA non invertente con guadagno K = 1 + Rb/Ra */}
+<Figura
+  src="/images/circuiti/sk-bpf.svg"
+  alt="Sallen-Key band-pass filter"
+  caption="KRC band-pass filter."
+/>
+
+**What happens as the frequency varies.** Here the two capacitors work against each other: $C_1$ blocks low frequencies, $C_2$ cuts high ones, and in between there is a window through which the signal passes.
+
+- **Low frequency.** $C_1$ is almost open: the signal cannot reach $B$, which stays grounded through $R_2$. The output, which follows $B$, is small and grows with frequency ($+20$ dB/dec), with phase $+90^\circ$: this is the behaviour of a first-order high-pass.
+- **High frequency.** The capacitors are short circuits and bring the signal to ground, so almost all of it drops across $R_1$: the output falls as $1/f$ ($-20$ dB/dec) with phase $-90^\circ$, as in a first-order low-pass.
+- **Mid-band, $f_0$.** $C_1$ lets enough signal through and $C_2$ has not yet grounded it. The phase lead of the high-pass branch and the phase lag of the low-pass branch cancel out: the output is in phase with the input ($0^\circ$) and the gain is at its maximum. This is also where the feedback through $R_3$ works hardest, because the output is large: it reinforces the signal, raises the peak and narrows the band. The stronger the feedback, the narrower the band.
+
+**Setting up the calculation.** With the ideal OA the KCLs at nodes $B$ and $A$ are:
+
+$$
+\begin{cases}
+(V_A-V_B)\,sC_1=V_B\left(\dfrac{1}{R_2}+sC_2\right) & \text{(node } B\text{)}\\[3mm]
+\dfrac{V_{in}-V_A}{R_1}=(V_A-V_B)\,sC_1+\dfrac{V_A-V_{out}}{R_3} & \text{(node } A\text{)}\\[3mm]
+V_{out}=K\,V_B
+\end{cases}
+$$
+
+With the tidy choice $C_1=C_2=C$, $R_2=R$, $R_1=R_3=2R$ we get:
+
+$$
+H_{BP}(s)=G_0\,\frac{\dfrac{\omega_0}{Q}\,s}{s^2+\dfrac{\omega_0}{Q}\,s+\omega_0^2}
+$$
+
+$$
+\omega_0=\frac{1}{RC},\qquad
+Q=\frac{2}{6-K},\qquad
+G_0=\frac{K}{6-K}=3Q-1
+$$
+
+It is inverted as $K=6-\dfrac{2}{Q}$. The circuit is stable only for $K\lt6$. The mid-band gain is not free but tied to $Q$ by $G_0=3Q-1$: the narrower the band ($B=f_0/Q$), the more the filter amplifies.
+
+{/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un BPF con Q = 1 / 2 / 5 / 10; segnare i punti a -3 dB e la larghezza di banda B = f0/Q; asintoti +20 e -20 dB/dec. Fase da +90° a -90° passando per 0° in f0 */}
+<Figura
+  src="/images/circuiti/bode-sk-bpf.svg"
+  alt="Bode plots of the band-pass Sallen-Key for several values of Q"
+  caption="Bode plot of the band-pass Sallen-Key: slopes ±20 dB/dec, bandwidth B = f0/Q, phase from +90° to −90°."
+/>
+
+### Notch
+
+The notch has a slightly different topology from the other three, but it takes up the same idea: a passive RC network, an OA and a positive feedback that raises $Q$. The network is a **twin-T**:
+
+- a low-pass T, with two resistors $R$ in series and a capacitor $2C$ from the centre point to node $V_r$;
+- a high-pass T, with two capacitors $C$ in series and a resistor $R/2$ from the centre point to the same node $V_r$.
+
+Both paths bring the signal to the non-inverting input of the OA, used as a buffer. Node $V_r$ is not grounded: it receives a fraction $k$ of the output, through a second buffer.
+
+{/* TODO circuito: doppio T. Ramo passa-basso: Vin -> R -> nodo N2 -> R -> nodo X; da N2 un condensatore 2C verso il nodo Vr. Ramo passa-alto: Vin -> C -> nodo N1 -> C -> nodo X; da N1 una resistenza R/2 verso il nodo Vr. Il nodo X va all'ingresso non invertente di OA1 (inseguitore, Vout = uscita OA1). Partitore (potenziometro) con rapporto k sull'uscita Vout; la presa del partitore va a un secondo inseguitore OA2, la cui uscita è il nodo Vr. Nota: R/2 si realizza con due R in parallelo e 2C con due C in parallelo */}
+<Figura
+  src="/images/circuiti/sk-notch.svg"
+  alt="KRC notch filter."
+  caption="KRC notch filter."
+/>
+
+**What happens as the frequency varies.** Here the signal has two routes to the output, one with resistors and one with capacitors, and the filter works because the two routes do not "look" the same at all frequencies.
+
+- **Low frequency.** The capacitors are open. The high-pass T is blocked, while in the low-pass T the two resistors carry no current (the $2C$ capacitor is open and the OA input draws none): the signal reaches the output intact. Gain $1$, phase $0^\circ$.
+- **High frequency.** Mirror situation. The capacitors are short circuits: the high-pass T transmits the signal without loss, while in the low-pass T the $2C$ capacitor takes the signal that has passed through the first resistor to $V_r$, and that route is blocked. Gain $1$ again.
+- **Around $f_0$.** Both routes pass the signal only partly, but in opposite ways: the one with resistors delays the signal, the one with capacitors advances it. At $f_0$ they bring to the output node two currents of equal amplitude and opposite phase, which cancel, and the output goes to zero. In practice the depth is limited by component tolerances (with 1% you get a few tens of dB). Before $f_0$ the route with resistors dominates (phase towards $-90^\circ$), after it the route with capacitors dominates (phase from $+90^\circ$): at $f_0$ the phase jumps by $180^\circ$.
+- **The role of $k$.** The two branches going to $V_r$ subtract signal from the two routes. With $V_r$ grounded ($k=0$) they subtract a lot, even far from $f_0$, and the notch is very wide (the passive case, $Q=1/4$). If instead $V_r$ follows a fraction $k$ of the output, which far from $f_0$ is almost equal to the input, those branches see across them a voltage reduced by a factor $1-k$ and subtract less signal: the two routes transmit well even close to $f_0$ and the cancellation region narrows. This is why $1-k$ appears in the formula for $Q$. At $f_0$ the output is zero, so $V_r=k\,V_{out}=0$: at that frequency the feedback changes nothing, and that is why $k$ narrows the notch without moving it.
+
+**Setting up the calculation.** The nodes to write are $N_1$ (centre of the high-pass T), $N_2$ (centre of the low-pass T) and the output node $X$, with $V_X=V_{out}$ and $V_r=k\,V_{out}$. Remembering that $R/2$ has admittance $2/R$ and $2C$ has admittance $2sC$:
+
+$$
+\begin{cases}
+sC\,(V_{in}-V_1)=sC\,(V_1-V_X)+\dfrac{2}{R}\,(V_1-V_r) & \text{(node } N_1\text{)}\\[3mm]
+\dfrac{V_{in}-V_2}{R}=\dfrac{V_2-V_X}{R}+2sC\,(V_2-V_r) & \text{(node } N_2\text{)}\\[3mm]
+sC\,(V_1-V_X)+\dfrac{V_2-V_X}{R}=0 & \text{(node } X\text{)}
+\end{cases}
+$$
+
+Solving the system we arrive at:
+
+$$
+H_N(s)=\frac{s^2+\omega_0^2}{s^2+\dfrac{\omega_0}{Q}\,s+\omega_0^2}
+$$
+
+$$
+\omega_0=\frac{1}{RC},\qquad
+Q=\frac{1}{4\,(1-k)},\qquad
+k=1-\frac{1}{4Q}
+$$
+
+Here $0\le k\lt1$: $k=0$ is the passive case ($Q=1/4$), while for $k\to1$ the $Q$ grows without limit.
+
+{/* TODO Bode: modulo (dB, asse da circa -60 a +5) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un notch con Q = 0,25 (passivo) / 1 / 5 / 10. Il modulo ha 0 dB ai lati e un "buco" in f0. La fase scende a -90° prima di f0, salta a +90° in f0 e torna a 0° */}
+<Figura
+  src="/images/circuiti/bode-sk-notch.svg"
+  alt="Bode plots of the active twin-T notch for several values of Q"
+  caption="Bode plot of the notch: unity gain at the sides, zero at f0; the phase jumps by 180° at f0."
+/>

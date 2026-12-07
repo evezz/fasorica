@@ -1,0 +1,310 @@
+---
+title: Operational Amplifier
+description: Operating principles and applications of the ideal operational amplifier.
+---
+
+import Figura from '../../../../components/Figura.astro';
+
+The **operational amplifier** (often abbreviated as *Op-Amp* or *OA*) is a **differential** amplifier, that is, a circuit that amplifies the voltage difference between its two input pins and delivers it at the output.
+It is made of many transistors and offers many advantages over amplifiers built with a single transistor, including higher gain and input resistance, a lower output resistance and a wider bandwidth (so it can work at higher frequencies).
+It is used in a great many circuits, including filters, amplifiers and data-acquisition circuits.
+
+<Figura src="/images/opamp.svg" alt="Image: [Op-amp symbol](https://commons.wikimedia.org/wiki/File:Op-amp_symbol.svg), by [Omegatron](https://commons.wikimedia.org/wiki/User:Omegatron), distributed under the [Creative Commons Attribution-ShareAlike 3.0 International (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/) licence. Unmodified image." larghezza='30rem'>
+  Circuit symbol of the operational amplifier.<br/>The voltages $V_{S+}$ and $V_{S-}$ are the supply voltages.<br/><small>Image: [Op-amp symbol](https://commons.wikimedia.org/wiki/File:Op-amp_symbol.svg), by [Omegatron](https://commons.wikimedia.org/wiki/User:Omegatron), distributed under the [Creative Commons Attribution-ShareAlike 3.0 International (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/) licence. Unmodified image.</small>
+</Figura>
+
+The fundamental equation of the OA is the following:
+$$
+V_{out} = a \cdot V_d
+$$
+where:
+ - $a$ is the open-loop gain (ideally infinite, in real devices around a few thousand)
+ - $V_d$ is the differential voltage, that is, the difference between the voltage at the $+$ pin and the one at the $-$ pin.
+
+<Figura src="/images/vo_vd_opamp.svg" alt="Op-Amp output characteristic" larghezza='40rem'>
+    Output characteristic of a real OA. Supply $\pm 5\, \text{V}.$
+</Figura>
+
+As the output characteristic shows, the OA has three main operating regions:
+ - **Positive saturation** region: the voltage the output should reach, $a \cdot V_d$, is higher than the positive supply voltage, so the output **saturates** at the maximum value it can reach. This value is usually slightly below the positive supply voltage.
+ - **Negative saturation** region: the voltage the output should reach, $a \cdot V_d$, is lower than the negative supply voltage, so the output **saturates** at the minimum value it can reach. This value is usually slightly above the negative supply voltage.
+ - **Linear** region: the output equals $a \cdot V_d$. The line has slope $a$.
+
+> **Remark**: since $a$ is a large value (of the order of thousands, ideally infinite) the linear region is very narrow around $V_d = 0\, \text{V}$. In some OAs, the positive and negative saturation values coincide with the supply voltages: these devices are called **rail-to-rail**.
+
+## Open-loop operation
+The op-amp can be used without **feedback**, that is, in the **open-loop** configuration. In this way it simply amplifies the differential voltage, working as a comparator.
+
+### Voltage comparator circuit
+<Figura src="/images/circuiti/comparatore.svg" alt="Comparator circuit" larghezza='40rem'>
+    Comparator circuit (open-loop OA).
+</Figura>
+
+### How the comparator works
+
+The comparator compares two voltages and drives the output to one of the two saturation levels, depending on which input has the higher voltage.
+
+- If $V_+ > V_-$, the output reaches positive saturation.
+- If $V_+ < V_-$, the output reaches negative saturation.
+
+Suppose, for example, that we supply the op-amp with $\pm 5\,\text{V}$ and use a reference voltage $V_{ref}=2\,\text{V}$. Connecting the signal to be compared to the non-inverting input and the reference voltage to the inverting input, we obtain:
+
+$$
+V_{out} =
+\begin{cases}
+V_{sat+} & \text{if } V_{in}>V_{ref}\\
+V_{sat-} & \text{if } V_{in}<V_{ref}
+\end{cases}
+$$
+where $V_{sat\pm}$ is roughly equal to the supply voltages, and coincides with them in the case of a rail-to-rail OA. <br />
+In this case, when the input voltage exceeds $2\,\text{V}$, the output switches to positive saturation. When it drops below $2\,\text{V}$, the output switches to negative saturation.
+The reference voltage therefore sets the switching threshold. This principle is useful, for example, to activate a circuit when a measured quantity exceeds a given value.
+Swapping the connections, that is, applying the signal to the inverting input and the reference voltage to the non-inverting one, also inverts the behaviour of the output.
+
+## OA with feedback
+
+The op-amp is mostly used with **feedback**, that is, a connection that brings part of the output signal back to one of the inputs.
+Feedback makes it possible to control the gain of the circuit and obtain more predictable behaviour.
+There are two main types of feedback:
+
+- **Negative feedback**: the output is fed back to the inverting input. It is the most widely used configuration in linear amplifiers.
+- **Positive feedback**: the output is fed back to the non-inverting input. It can favour switching and is used, for example, in Schmitt triggers.
+
+To study circuits with negative feedback, it is useful to start from the ideal model of the op-amp.
+
+### Rules of the ideal op-amp
+
+An ideal op-amp has three fundamental characteristics:
+
+- Infinite open-loop gain.
+- Infinite input resistance.
+- Zero output resistance.
+
+Two practical rules follow from these characteristics, valid when negative feedback keeps the circuit in linear operation:
+
+**1. The input currents are zero**
+
+The infinite input resistance implies that no current flows into the two terminals:
+
+$$
+\boxed{I_+=I_-=0}
+$$
+
+**2. The voltages at the two inputs are equal**
+
+Since the gain is ideally infinite, an infinitesimal voltage difference would be enough to produce a significant change in the output. In linear conditions with negative feedback, therefore:
+
+$$
+\boxed{V_+ = V_-}
+$$
+
+This condition is called a *virtual short circuit*: the two inputs have practically the same voltage, but they are electrically separate and no current flows from one to the other.
+These rules are very useful approximations for analysing circuits and are a **consequence of feedback**. To apply them, the op-amp **must** work in its **linear region** (that is, the output must not be saturated).
+
+## Inverting amplifier
+
+The inverting amplifier is one of the fundamental op-amp configurations. It amplifies a signal and inverts its sign, using two resistors to set the gain.
+The input signal is applied to the inverting terminal through a resistor $R_{in}$. A second resistor, $R_f$, connects the output to the inverting terminal and provides the **negative feedback**. The non-inverting terminal is connected to ground.
+
+<Figura src="/images/circuiti/oa-invertente.svg" alt="Amplifier in inverting configuration" larghezza='40rem'>
+    Amplifier in inverting configuration.
+</Figura>
+
+### Analysis of the circuit
+Since the non-inverting input is connected to ground, its voltage is:
+$$
+V_+=0\,\text{V}
+$$
+There is negative feedback, so we assume that the OA works in its linear region and apply the virtual short-circuit rules:
+$$
+V_- = V_+=0\,\text{V}
+$$
+
+The inverting terminal is therefore at zero voltage, even though it is "connected" to ground only through the virtual short. This point is called the **virtual ground**.
+The virtual ground simplifies the calculations: we can take $V_-= 0$ and apply Ohm's law to the two resistors.
+Moreover, the ideally infinite input impedance of the op-amp implies that no current flows into its terminals:
+
+$$
+I_+=I_-=0
+$$
+
+As a consequence, the current through $R_{in}$ must continue through $R_f$. Applying Ohm's law, the current through the input resistor is:
+
+$$
+I=\frac{V_{in}-V_-}{R_{in}} = \frac{V_{in}}{R_{in}}
+$$
+
+The current through the feedback resistor, taken from the inverting terminal towards the output, is:
+
+$$
+I=\frac{V_--V_{out}}{R_f} =-\frac{V_{out}}{R_f}
+$$
+
+Now we equate the two expressions, since no current flows into the OA. We obtain:
+
+$$
+\frac{V_{in}}{R_{in}}=-\frac{V_{out}}{R_f}
+$$
+
+Solving for the output voltage:
+
+$$
+\boxed{V_{out}=-\frac{R_f}{R_{in}}V_{in}}
+$$
+
+The **voltage gain** is defined as the ratio between the output voltage and the input voltage:
+
+$$
+\boxed{A_v=\frac{V_{out}}{V_{in}}=-\frac{R_f}{R_{in}}}
+$$
+
+The gain therefore depends only on the ratio between the two resistors, according to the ideal model.
+The negative sign indicates the inversion of the signal. The absolute value of the gain determines how much the amplitude of the signal is amplified.
+
+### Numerical example
+
+Consider a circuit with $R_{in}=10\,\text{k}\Omega$, $R_f=100\,\text{k}\Omega$ and an input voltage $V_{in}=0.2\,\text{V}$.
+The gain is:
+
+$$
+A_v=-\frac{100\,\text{k}\Omega}{10\,\text{k}\Omega}=-10
+$$
+
+The output voltage is:
+
+$$
+V_{out}=-10\cdot 0.2=-2\,\text{V}
+$$
+
+The circuit therefore amplifies the signal by a factor of 10 and inverts its sign. To obtain this result, the op-amp must be able to reach an output voltage of $-2\,\text{V}$ with the supply used, so as not to be in saturation (which would invalidate the virtual short assumptions).
+
+## Non-inverting amplifier
+
+The non-inverting amplifier amplifies a signal while keeping its sign. The input signal is applied directly to the non-inverting terminal, while the inverting terminal is connected to a resistive divider.
+The divider is made of two resistors: $R_f$, connected between the output and the inverting input, and $R_g$, connected between the inverting input and ground.
+
+<Figura src="/images/circuiti/oa-non-invertente.svg" alt="Amplifier in non-inverting configuration" larghezza='40rem'>
+    Amplifier in non-inverting configuration.
+</Figura>
+
+### Analysis of the circuit
+
+Since the signal is applied to the non-inverting terminal:
+$$
+V_+=V_{in}
+$$
+There is negative feedback, so we assume that the OA works in its linear region and apply the virtual short-circuit rules:
+$$
+V_- = V_+=V_{in}
+$$
+The voltage $V_-$ is set by the divider formed by $R_f$ and $R_g$. Since ideally no current flows into the inverting input, the same current flows through the two resistors. Applying the voltage divider formula:
+$$
+V_-=V_{out}\frac{R_g}{R_f+R_g}
+$$
+
+Substituting $V_- = V_{in}$:
+
+$$
+V_{in}=V_{out}\frac{R_g}{R_f+R_g}
+$$
+
+Solving for the output voltage:
+
+$$
+\boxed{V_{out}=\left(1+\frac{R_f}{R_g}\right)V_{in}}
+$$
+
+The voltage gain is therefore:
+
+$$
+\boxed{A_v=1+\frac{R_f}{R_g}}
+$$
+
+The gain is positive: input and output have the same sign. Its value depends on the ratio between the resistors and is always greater than or equal to one.
+
+### Numerical example
+
+Consider a circuit with $R_f=90\,\text{k}\Omega$, $R_g=10\,\text{k}\Omega$ and $V_{in}=0.2\,\text{V}$.
+The gain is:
+
+$$
+A_v=1+\frac{90\,\text{k}\Omega}{10\,\text{k}\Omega}=10
+$$
+
+The output voltage is:
+
+$$
+V_{out}=10\cdot 0.2=2\,\text{V}
+$$
+
+The output is ten times the input and keeps the same sign. As with the inverting amplifier, the result requires the output to stay within the limits allowed by the supply and by the characteristics of the op-amp.
+
+## Voltage follower
+
+The voltage follower is a special case of the non-inverting amplifier. The input signal is applied to the non-inverting terminal, while the output is connected directly to the inverting terminal.
+
+<Figura src="/images/circuiti/oa-buffer.svg" alt="Amplifier in buffer configuration" larghezza='20rem'>
+    Amplifier in voltage follower (buffer) configuration.
+</Figura>
+
+Thanks to negative feedback, the output voltage follows the input voltage:
+
+$$
+V_{out} = V_{in}
+$$
+
+The voltage gain is unity:
+
+$$
+\boxed{A_v = 1}
+$$
+
+In this configuration, the output ideally keeps the same voltage as the input. The circuit therefore preserves the amplitude of the signal and provides an important isolation function between two stages.
+The ideally infinite input resistance makes it possible to pick up a signal while drawing a negligible current from the source. The ideally zero output resistance, on the other hand, makes it possible to drive a load while keeping the voltage stable.
+The follower is therefore used as a **buffer**, for example between a sensor and an acquisition circuit. It is essential for eliminating the loading effect, always within the limits of the op-amp, of course.
+
+## Summing amplifier
+
+The op-amp can also be used to sum several signals, with different weights set by the input resistors.
+
+<Figura src="/images/circuiti/oa-sommatore.svg" alt="Amplifier in summing configuration" larghezza='35rem'>
+    Amplifier in summing configuration.
+</Figura>
+
+The solution is exactly the same as for the inverting amplifier, applying the [superposition principle](/en/fondamenti/pse).
+
+$$
+V_{out} = - \left( \frac{R_f}{R_1}\cdot V_1 + \frac{R_f}{R_2}\cdot V_2 + \frac{R_f}{R_3}\cdot V_3\right)
+$$
+
+## Difference amplifier
+This circuit is used to compute the difference between two voltages and set its gain with two resistors.
+
+<Figura src="/images/circuiti/oa-differenze.svg" alt="Amplifier in difference amplifier configuration" larghezza='35rem'>
+    Amplifier in difference amplifier configuration.
+</Figura>
+
+To solve the circuit, we can apply the superposition principle:
+- Keeping only $V_1$ active we obtain:
+$$
+V'_{out} = -\frac{R_2}{R_1}\cdot V_1
+$$
+- Keeping only $V_2$ active we find the voltage at the $+$ pin with a voltage divider:
+$$
+V_+ = V_2 \cdot \frac{R_4}{R_3+R_4}
+$$
+this voltage is then applied to a non-inverting stage:
+$$
+V''_{out} = V_+ \cdot \left(1 + \frac{R_2}{R_1}\right) = V_2 \cdot \frac{R_4}{R_3+R_4} \cdot \left(1 + \frac{R_2}{R_1}\right)
+$$
+
+So the output voltage is the sum of the two contributions:
+$$
+V_{out} = V_2 \cdot \frac{R_4}{R_3+R_4} \cdot \left(1 + \frac{R_2}{R_1}\right) - \frac{R_2}{R_1}\cdot V_1
+$$
+
+If we impose $R_1 = R_3$ and $R_2 = R_4$:
+
+$$
+V_{out} = \frac{R_2}{R_1}(V_2-V_1)
+$$

@@ -16,7 +16,7 @@ Come abbiamo visto, un filtro si può costruire anche solo con resistenze e cond
 - **Effetto di carico**: l'uscita di una rete RC ha un'impedenza non nulla, quindi quello che colleghiamo dopo il filtro ne cambia la risposta: guadagno e frequenza di taglio non sono più quelli del progetto.
 - **Non amplificano**: un filtro passivo può solo attenuare: il guadagno in banda passante è al massimo 1 (0 dB).
 - **Non sono selettivi**: una rete fatta solo di R e C ha poli esclusivamente reali e negativi, e questo si traduce con il "ginocchio" della risposta sempre dolce e arrotondato. Per avere una risposta più ripida servirebbero induttori (ma a basse frequenze servono valori enormi, sono ingombranti, costosi, captano disturbi magnetici e non si integrano su silicio).
-- **Non si mettono in cascata**: ue colleghiamo due filtri RC uno dopo l'altro, il secondo carica il primo e la risposta complessiva non è il prodotto delle due.
+- **Non si mettono in cascata**: se colleghiamo due filtri RC uno dopo l'altro, il secondo carica il primo e la risposta complessiva non è il prodotto delle due.
 
 **Cosa ci dà l'OA (filtri attivi)**
 
@@ -307,7 +307,7 @@ I due casi estremi:
 
 > **Cosa cambiano i componenti:** $R_1$ e $C$ fissano il taglio ($\omega_c=1/R_1C$); $R_2$ regola il guadagno ($R_2/R_1$) e la retta del derivatore ideale (la sua $f_u=1/2\pi R_2C$). Diminuire $R_1$ alza il taglio, quindi allarga la zona in cui il circuito deriva, ma lascia anche crescere di più il guadagno ad alta frequenza.
 
-> **Esempio:** Con $C=10\, \text{nf}$, $R_2=10\, \text{k}\Omega$ e $R_1=1\, \text{k}\Omega$ si ottiene una frequenza di guadagno unitario $f_u=\dfrac{1}{2\pi R_2C}\approx1{,}59\, \text{kHz}$, un taglio $f_c=\dfrac{1}{2\pi R_1C}\approx15{,}9\, \text{kHz}$ e un guadagno massimo $R_2/R_1=10$ (20 dB). Il circuito deriva bene fino a circa $1{,}6\, \text{kHz}$, una decade sotto il taglio.
+> **Esempio:** Con $C=10\, \text{nF}$, $R_2=10\, \text{k}\Omega$ e $R_1=1\, \text{k}\Omega$ si ottiene una frequenza di guadagno unitario $f_u=\dfrac{1}{2\pi R_2C}\approx1{,}59\, \text{kHz}$, un taglio $f_c=\dfrac{1}{2\pi R_1C}\approx15{,}9\, \text{kHz}$ e un guadagno massimo $R_2/R_1=10$ (20 dB). Il circuito deriva bene fino a circa $1{,}6\, \text{kHz}$, una decade sotto il taglio.
 
 ## I filtri Sallen-Key
 
