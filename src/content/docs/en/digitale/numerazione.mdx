@@ -1,0 +1,181 @@
+---
+title: "Number systems: binary, hexadecimal and conversions"
+description: "How computers represent numbers and how to convert from decimal to binary and hexadecimal (and back)."
+---
+We count in **base 10** (the decimal system), probably because we have ten fingers. Electronic circuits, on the other hand, can reliably tell apart only two situations: *there is a voltage* or *there is no voltage*. That is why computers work in **base 2** (the binary system), with only two digits: `0` and `1`.
+
+Binary, however, becomes very long to write and to read for a person. That is why **base 16** (the hexadecimal system) is often used too: it is a compact shorthand for writing binary numbers.
+
+## How a positional system works
+
+In a **positional** system a digit is worth more or less depending on the position it occupies. A decimal example:
+
+```
+472 = 4·10² + 7·10¹ + 2·10⁰
+    = 400   + 70    + 2
+```
+
+Each position has a **weight**, which is a power of the base. In general, in base `b`:
+
+- the digits from `0` to `b−1` are used;
+- the digit in position `i` (counting from 0, from the right) is worth `digit · bⁱ`.
+
+**Notation:** To avoid confusing decimal `101` with binary `101`, the base is written as a subscript: `101₂`, `101₁₀`, `101₁₆`. In programming languages the prefixes `0b` (binary) and `0x` (hexadecimal) are used instead: `0b101`, `0x2F`.
+
+## The binary system
+
+A binary digit is called a **bit** (from *<u>b</u>inary dig<u>it</u>*). Some useful names:
+
+- **nibble**: a group of 4 bits;
+- **byte**: a group of 8 bits;
+- **MSB** (*most significant bit*): the leftmost bit, the one with the greatest weight;
+- **LSB** (*least significant bit*): the rightmost bit, the one with the smallest weight.
+
+The weights of the positions are the powers of 2:
+
+| Position | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weight | 2⁷ | 2⁶ | 2⁵ | 2⁴ | 2³ | 2² | 2¹ | 2⁰ |
+| Value | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+> **Remember:** with `n` bits you can represent `2ⁿ` different values, from `0` to `2ⁿ − 1`.
+
+| Number of bits | Possible values | Maximum value |
+| --- | --- | --- |
+| 4 | 16 | 15 |
+| 8 | 256 | 255 |
+| 16 | 65,536 | 65,535 |
+
+## From binary to decimal
+
+**Method:** write the weights under each bit and add up the weights of the bits that are `1`.
+
+Example: convert `1011010₂`.
+
+| Bit | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Weight | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+```
+64 + 16 + 8 + 2 = 90
+```
+
+So `1011010₂ = 90₁₀`.
+
+## From decimal to binary
+
+Divide the number by 2, write down the **remainder**, and repeat on the quotient until you reach 0. The binary number is read from the remainders **from bottom to top**.
+
+Example: convert `45`.
+
+| Division | Quotient | Remainder |
+| --- | --- | --- |
+| 45 : 2 | 22 | 1 |
+| 22 : 2 | 11 | 0 |
+| 11 : 2 | 5 | 1 |
+| 5 : 2 | 2 | 1 |
+| 2 : 2 | 1 | 0 |
+| 1 : 2 | 0 | 1 |
+
+Reading the remainders from the bottom: `101101₂`.
+
+Check: `32 + 8 + 4 + 1 = 45` ✓
+
+## The hexadecimal system
+
+Hexadecimal uses 16 digits. After 9 the first letters of the alphabet are used:
+
+| Decimal | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hexadecimal | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
+| Binary | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
+
+**Why is it convenient?** Because 16 = 2⁴: **one hexadecimal digit corresponds exactly to 4 bits**. A byte (8 bits) can therefore be written with just two hexadecimal digits.
+
+Example: the byte `11010111₂` is long to read, but in hexadecimal it is `D7₁₆`.
+
+## From binary to hexadecimal (and back)
+
+It is the simplest conversion, because no calculations are needed.
+
+**Binary → hexadecimal:** group the bits in fours, **starting from the right**. If the last group on the left is incomplete, add zeros on the left. Then replace each group with its hexadecimal digit.
+
+Example: `10110111101₂`
+
+```
+0101   1011   1101      (I added a 0 on the left)
+  5      B      D
+```
+
+So `10110111101₂ = 5BD₁₆`.
+
+**Hexadecimal → binary:** replace each digit with its group of 4 bits.
+
+Example: `3C₁₆` → `0011` `1100` → `00111100₂`.
+
+## From hexadecimal to decimal
+
+As for binary, but with the weights being powers of 16 (1, 16, 256, 4096, …).
+
+Example: `2F3₁₆`
+
+```
+2·256 + 15·16 + 3·1 = 512 + 240 + 3 = 755
+```
+
+(remember that `F = 15`).
+
+## From decimal to hexadecimal
+
+Successive divisions by **16**, writing down the remainders (to be written in hexadecimal) and reading them from bottom to top.
+
+Example: convert `500`.
+
+| Division | Quotient | Remainder |
+| --- | --- | --- |
+| 500 : 16 | 31 | 4 |
+| 31 : 16 | 1 | 15 → F |
+| 1 : 16 | 0 | 1 |
+
+Reading from the bottom: `1F4₁₆`.
+
+Check: `1·256 + 15·16 + 4 = 256 + 240 + 4 = 500` ✓
+
+> **Shortcut:** to go from decimal to hexadecimal it is often easier to convert to binary first and then group the bits in fours.
+
+## Binary addition
+
+It is done like column addition in primary school, but with these rules:
+
+| Operation | Result |
+| --- | --- |
+| `0 + 0` | 0 |
+| `0 + 1` | 1 |
+| `1 + 1` | 0 with a carry of 1 |
+| `1 + 1 + 1` (with the carry) | 1 with a carry of 1 |
+
+Example: `1011₂ + 0110₂` (that is, 11 + 6).
+
+```
+  1 1 1        ← carries
+    1 0 1 1
+  + 0 1 1 0
+  ---------
+  1 0 0 0 1
+```
+
+Risultato: `10001₂ = 17₁₀` ✓
+
+> **Beware of overflow:** if the result does not fit in the available number of bits (for example the sum of two 8-bit numbers exceeding 255), the extra bit is lost. This is why numbers in computers always have a maximum limit.
+
+## A brief note on negative numbers
+
+To represent negative numbers in binary, **two's complement** is almost always used. To obtain `−N` on `n` bits:
+
+1. write `N` in binary;
+2. invert all the bits (0 ↔ 1);
+3. add 1.
+
+Example on 8 bits, `−5`: `00000101` → `11111010` → `11111011`.
+
+The leftmost bit indicates the sign (`0` positive, `1` negative). With 8 bits you can represent the numbers from `−128` to `+127`.
