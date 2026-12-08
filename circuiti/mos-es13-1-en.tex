@@ -1,0 +1,33 @@
+% mos-es13-1.svg: circuito modellizzato: D1 e D2 accesi, con i potenziali noti
+\begin{tikzpicture}[transform shape]
+    % Paths, nodes and wires:
+    \node[nmos] (M) at (14, 4.4) {};
+    \draw (10.5, 8.2) to[short] (14, 8.2);
+    \draw (10.5, 8.2) to[american resistor, l={$R_1$}, v<=$V_{R_1}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (10.5, 6.6);
+    \draw (10.5, 6.6) to[short, i>^=$I_1$] (10.5, 4.4);
+    \draw (10.5, 4.4) to[short] (M.G);
+    \draw (10.5, 4.4) to[american resistor, l={$R_2$}, v<=$V_{R_2}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (10.5, 1.1);
+    \draw (10.5, 1.1) to[short, i>^=$I_{D_1}$] (11.2, 1.1);
+    \draw (11.2, 1.1) to[battery1, l={$V_\gamma$}] (14, 1.1);
+    \draw (14, 8.2) to[american resistor, l_={$R_D$}, label distance=-0.05cm, v^<=$V_{R_D}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (14, 6.4);
+    \draw (14, 6.4) to[short, i>^=$I_{DS}$] (M.D);
+    \draw (M.D) to[short] (14.9, 5.17);
+    \draw (14.9, 5.17) to[open, v^<=$5\,\mathrm{V}$] (14.9, 3.63);
+    \draw (14.9, 3.63) to[short] (M.S);
+    \draw (M.S) to[short] (14, 3.25);
+    \draw (14, 3.25) to[american resistor, l_={$R_S$}, label distance=-0.05cm, v^<=$V_{R_S}$, voltage/distance from node=0.4, voltage/bump b=0.7, voltage/shift=0.8] (14, 1.1);
+    \draw (14, 1.1) to[battery1, l={$V_\gamma$}, i>^=$I_{D_2}$] (14, -1.5);
+    \node[ground] at (14, -1.5){};
+    \draw[-{Stealth[length=1.6mm]}, line width=0.4pt] (13.65, 3.45) .. controls (12.9, 3.5) and (12.6, 3.9) .. (12.7, 4.3);
+    \node[anchor=east, inner sep=1pt] at (12.7, 3.55){$V_{GS}$};
+    \node[circ](N1) at (12.25, 8.2){} node[anchor=south] at (N1.north){$V_{CC}$};
+    \node[circ] at (10.5, 4.4){};
+    \node[circ] at (10.5, 1.1){};
+    \node[circ] at (14, 1.1){};
+    
+    \node[circ] at (14, 3.25){};
+    \node[anchor=east, inner sep=2pt, text={rgb,255:red,47;green,111;blue,189}] at (13.85, 5.5){$7\,\mathrm{V}$};
+    \node[anchor=east, inner sep=2pt, text={rgb,255:red,47;green,111;blue,189}] at (14, 3.1){$2\,\mathrm{V}$};
+    \node[anchor=north east, inner sep=2pt, text={rgb,255:red,47;green,111;blue,189}] at (10.5, 1.05){$1.4\,\mathrm{V}$};
+    \node[anchor=south east, inner sep=2pt, text={rgb,255:red,47;green,111;blue,189}] at (13.92, 1.15){$0.7\,\mathrm{V}$};
+\end{tikzpicture}

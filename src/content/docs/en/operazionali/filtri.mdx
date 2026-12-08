@@ -56,7 +56,7 @@ The higher the order, the more the real response resembles the ideal "step" one.
 
 {/* TODO: figura con le quattro risposte in frequenza IDEALI affiancate (LPF, HPF, BPF, notch): guadagno in funzione della frequenza, con banda passante e banda attenuata evidenziate; in sovrimpressione, tratteggiata, la risposta reale di un filtro del primo ordine per confronto */}
 <Figura
-  src="/images/circuiti/risposte-ideali.svg"
+  src="/images/circuiti/risposte-ideali-en.svg"
   alt="Ideal frequency responses of a low-pass, high-pass, band-pass and notch filter"
   caption="The four ideal responses. Real filters approximate them: the higher the order, the closer the real response is to the ideal one."
   larghezza='60rem'
@@ -136,7 +136,7 @@ $$
 
 {/* TODO Bode: integratore ideale. Modulo (dB) in funzione di f/fu da 0,01 a 100: retta a -20 dB/dec che passa per 0 dB in fu. Fase (gradi): retta orizzontale a +90° */}
 <Figura
-  src="/images/circuiti/bode-integratore.svg"
+  src="/images/circuiti/bode-integratore-en.svg"
   alt="Bode plot of the ideal integrator"
   caption="Bode plot of the ideal integrator: slope −20 dB/dec and constant phase of +90°."
 />
@@ -192,7 +192,7 @@ Let us look at the two extreme cases.
 
 {/* TODO Bode: integratore con perdita. Modulo (dB) in funzione di f/fc da 0,01 a 1000: tratto piatto a 20log(Rf/R) fino a fc, poi -20 dB/dec. Sovrapporre, tratteggiata, la retta dell'integratore ideale (che coincide con la discesa e prosegue verso sinistra). Fase: da 180° a 90° passando per 135° in fc, con la fase costante +90° dell'integratore ideale tratteggiata */}
 <Figura
-  src="/images/circuiti/bode-integratore-perdita.svg"
+  src="/images/circuiti/bode-integratore-perdita-en.svg"
   alt="Bode plot of the lossy integrator compared with the ideal one"
   caption="Bode plot of the lossy integrator (solid line) and of the ideal one (dashed)."
 />
@@ -245,7 +245,7 @@ With $\omega_u=\dfrac{1}{RC}$ it can also be written $H(j\omega)=-j\dfrac{\omega
 
 {/* TODO Bode: derivatore ideale. Modulo (dB) in funzione di f/fu da 0,01 a 100: retta a +20 dB/dec che passa per 0 dB in fu. Fase (gradi): retta orizzontale a -90° */}
 <Figura
-  src="/images/circuiti/bode-derivatore.svg"
+  src="/images/circuiti/bode-derivatore-en.svg"
   alt="Bode plot of the ideal differentiator"
   caption="Bode plot of the ideal differentiator: slope +20 dB/dec and constant phase of −90°."
 />
@@ -298,7 +298,7 @@ The two extreme cases:
 
 {/* TODO Bode: derivatore con perdita. Modulo (dB) in funzione di f/fc da 0,001 a 100: salita a +20 dB/dec fino a fc, poi tratto piatto a 20log(Rf/Rs). Sovrapporre, tratteggiata, la retta del derivatore ideale (che coincide con la salita e prosegue verso destra). Fase: da -90° a -180° passando per -135° in fc, con la fase costante -90° del derivatore ideale tratteggiata */}
 <Figura
-  src="/images/circuiti/bode-derivatore-perdita.svg"
+  src="/images/circuiti/bode-derivatore-perdita-en.svg"
   alt="Bode plot of the lossy differentiator compared with the ideal one"
   caption="Bode plot of the lossy differentiator (solid line) and of the ideal one (dashed)."
 />
@@ -408,7 +408,7 @@ $\omega_0$ coincides with the $-3$ dB cutoff frequency only for $Q=1/\sqrt2$ (Bu
 
 {/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un LPF con K=1 e più valori di Q: 0,5 / 0,707 / 1 / 2 / 5, sulla stessa figura. Asintoti: 0 dB fino a f0, poi -40 dB/dec. Fase da 0° a -180°, sempre -90° in f0 */}
 <Figura
-  src="/images/circuiti/bode-sk-lpf.svg"
+  src="/images/circuiti/bode-sk-lpf-en.svg"
   alt="Bode plots of the low-pass Sallen-Key for several values of Q"
   caption="Bode plots of the low-pass Sallen-Key for Q = 0.5, 0.707, 1, 2, 5."
 />
@@ -459,7 +459,7 @@ It is the mirror image of the low-pass: the $-3$ dB cutoff coincides with $\omeg
 
 {/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un HPF con K=1 e più valori di Q: 0,5 / 0,707 / 1 / 2 / 5. Asintoti: +40 dB/dec fino a f0, poi 0 dB. Fase da +180° a 0°, sempre +90° in f0 */}
 <Figura
-  src="/images/circuiti/bode-sk-hpf.svg"
+  src="/images/circuiti/bode-sk-hpf-en.svg"
   alt="Bode plots of the high-pass Sallen-Key for several values of Q"
   caption="Bode plots of the high-pass Sallen-Key for Q = 0.5, 0.707, 1, 2, 5."
 />
@@ -506,7 +506,7 @@ It is inverted as $K=6-\dfrac{2}{Q}$. The circuit is stable only for $K\lt6$. Th
 
 {/* TODO Bode: modulo (dB) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un BPF con Q = 1 / 2 / 5 / 10; segnare i punti a -3 dB e la larghezza di banda B = f0/Q; asintoti +20 e -20 dB/dec. Fase da +90° a -90° passando per 0° in f0 */}
 <Figura
-  src="/images/circuiti/bode-sk-bpf.svg"
+  src="/images/circuiti/bode-sk-bpf-en.svg"
   alt="Bode plots of the band-pass Sallen-Key for several values of Q"
   caption="Bode plot of the band-pass Sallen-Key: slopes ±20 dB/dec, bandwidth B = f0/Q, phase from +90° to −90°."
 />
@@ -560,7 +560,7 @@ Here $0\le k\lt1$: $k=0$ is the passive case ($Q=1/4$), while for $k\to1$ the $Q
 
 {/* TODO Bode: modulo (dB, asse da circa -60 a +5) e fase (gradi) in funzione di f/f0 (da 0,1 a 10) per un notch con Q = 0,25 (passivo) / 1 / 5 / 10. Il modulo ha 0 dB ai lati e un "buco" in f0. La fase scende a -90° prima di f0, salta a +90° in f0 e torna a 0° */}
 <Figura
-  src="/images/circuiti/bode-sk-notch.svg"
+  src="/images/circuiti/bode-sk-notch-en.svg"
   alt="Bode plots of the active twin-T notch for several values of Q"
   caption="Bode plot of the notch: unity gain at the sides, zero at f0; the phase jumps by 180° at f0."
 />
