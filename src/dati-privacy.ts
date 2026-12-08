@@ -2,7 +2,7 @@
 
 export const privacy = {
   // Chi è il titolare del trattamento. Per indicare anche il cognome: 'Emanuele Rossi'.
-  titolare: 'Emanuele',
+  titolare: 'Emanuele Vezzoli',
 
   email: 'info@fasorica.org',
 
