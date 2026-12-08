@@ -23,8 +23,8 @@ const data = dataLunga(aggiornamento, 'it');
       <ul>
         <li>Per usare il sito non devi registrarti e non ti chiedo nessun dato.</li>
         <li>
-          Non ci sono pubblicità, statistiche sulle visite né strumenti che ti seguono da un sito
-          all’altro.
+          Non ci sono pubblicità né strumenti che ti seguono da un sito all’altro. Vedo solo numeri
+          complessivi sulle visite (quante, da quali paesi), mai chi sei.
         </li>
         <li>
           Fasorica non usa cookie. Sul tuo dispositivo ricorda soltanto due cose: se preferisci il
@@ -36,16 +36,6 @@ const data = dataLunga(aggiornamento, 'it');
   </section>
 
   <section class="pi-sezione">
-    <h2>Titolare del trattamento</h2>
-    <div class="pi-testo">
-      <p>
-        {titolare}.
-      </p>
-      <p>Per qualsiasi domanda sui tuoi dati scrivimi a <a href={`mailto:${email}`}>{email}</a>.</p>
-    </div>
-  </section>
-
-  <section class="pi-sezione">
     <h2>Quali dati tratto e perché</h2>
     <div class="pi-testo">
       <h3>Quando visiti il sito</h3>
@@ -53,8 +43,9 @@ const data = dataLunga(aggiornamento, 'it');
         Fasorica è ospitato da Cloudflare. Ogni volta che apri una pagina, i server di Cloudflare
         registrano in automatico alcuni dati tecnici: il tuo indirizzo IP, la data e l’ora, la pagina
         richiesta e il tipo di browser. Servono a far funzionare il sito e a proteggerlo da abusi e
-        attacchi. Non li uso per riconoscerti, per fare statistiche o per mostrarti pubblicità, e
-        Cloudflare li conserva soltanto per un tempo limitato.
+        attacchi. Non li uso per riconoscerti né per mostrarti pubblicità: guardo soltanto i numeri
+        complessivi che Cloudflare ricava da questi dati (quante visite, da quali paesi), senza
+        sapere chi sei. Cloudflare conserva i dati soltanto per un tempo limitato.
       </p>
       <p>
         Il motivo per cui è lecito trattarli (la «base giuridica») è il mio legittimo interesse a
@@ -119,14 +110,16 @@ const data = dataLunga(aggiornamento, 'it');
     <h2>Chi riceve i dati</h2>
     <div class="pi-testo">
       <p>
-        I dati tecnici delle visite sono gestiti da Cloudflare, Inc., che ospita il sito. Le email le
-        ricevo con un normale servizio di posta elettronica (Gmail). Non do i tuoi dati a nessun altro.
+        I dati tecnici delle visite sono gestiti da Cloudflare, Inc., che ospita il sito. Le email
+        inviate a {email} passano da Cloudflare (servizio Email Routing), che le inoltra a Gmail, il
+        servizio di posta di Google, dove le ricevo e le conservo. Cloudflare dichiara di non
+        conservare né leggere le email che inoltra. Non do i tuoi dati a nessun altro.
       </p>
       <p>
-        Cloudflare è un’azienda statunitense, quindi i dati tecnici possono essere trattati anche
-        negli Stati Uniti. Cloudflare aderisce al Data Privacy Framework tra Unione europea e Stati
-        Uniti e usa le clausole contrattuali standard approvate dalla Commissione europea: servono a
-        proteggere i dati anche fuori dall’UE.
+        Cloudflare e Google sono aziende statunitensi, quindi i dati possono essere trattati anche
+        negli Stati Uniti. Entrambe aderiscono al Data Privacy Framework tra Unione europea e Stati
+        Uniti, e Cloudflare usa anche le clausole contrattuali standard approvate dalla Commissione
+        europea: servono a proteggere i dati anche fuori dall’UE.
       </p>
     </div>
   </section>
@@ -186,10 +179,20 @@ const data = dataLunga(aggiornamento, 'it');
     <h2>Modifiche</h2>
     <div class="pi-testo">
       <p>
-        Se qualcosa cambia, per esempio se un giorno aggiungessi pubblicità o statistiche sulle
-        visite, aggiorno questa pagina e la data qui sotto.
+        Se qualcosa cambia, per esempio se un giorno aggiungessi pubblicità o strumenti per
+        analizzare le visite, aggiorno questa pagina e la data qui sotto.
       </p>
       <p>Ultimo aggiornamento: {data}.</p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Titolare del trattamento</h2>
+    <div class="pi-testo">
+      <p>
+        {titolare}.
+      </p>
+      <p>Per qualsiasi domanda sui tuoi dati scrivimi a <a href={`mailto:${email}`}>{email}</a>.</p>
     </div>
   </section>
 

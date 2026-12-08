@@ -22,23 +22,16 @@ const data = dataLunga(aggiornamento, 'en');
     <div class="pi-testo">
       <ul>
         <li>To use the site you don’t need to sign up, and I don’t ask you for any data.</li>
-        <li>There are no ads, no visit statistics and no tools that follow you from site to site.</li>
+        <li>
+          There are no ads and no tools that follow you from site to site. I only see overall
+          numbers about visits (how many, from which countries), never who you are.
+        </li>
         <li>
           Fasorica doesn’t use cookies. It only remembers two things on your device: whether you
           prefer the light or dark theme and how you left the side menu of the lessons.
         </li>
         <li>If you email me, I use your address and your message only to reply to you.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="pi-sezione">
-    <h2>Who is in charge</h2>
-    <div class="pi-testo">
-      <p>
-        {titolare}.
-      </p>
-      <p>For any question about your data, write to me at <a href={`mailto:${email}`}>{email}</a>.</p>
     </div>
   </section>
 
@@ -50,8 +43,9 @@ const data = dataLunga(aggiornamento, 'en');
         Fasorica is hosted by Cloudflare. Every time you open a page, Cloudflare’s servers
         automatically record some technical data: your IP address, the date and time, the page
         requested and the type of browser. This is needed to keep the site running and to protect it
-        from abuse and attacks. I don’t use it to identify you, to compile statistics or to show you
-        ads, and Cloudflare keeps it only for a limited time.
+        from abuse and attacks. I don’t use it to identify you or to show you ads: I only look at
+        the overall numbers Cloudflare derives from this data (how many visits, from which
+        countries), without knowing who you are. Cloudflare keeps the data only for a limited time.
       </p>
       <p>
         The reason it is lawful to handle this data (the “legal basis”) is my legitimate interest in
@@ -117,14 +111,16 @@ const data = dataLunga(aggiornamento, 'en');
     <h2>Who receives the data</h2>
     <div class="pi-testo">
       <p>
-        The technical data about visits is handled by Cloudflare, Inc., which hosts the site. I
-        receive emails through an ordinary email service (Gmail). I don’t give your data to anyone else.
+        The technical data about visits is handled by Cloudflare, Inc., which hosts the site. Emails
+        sent to {email} go through Cloudflare (its Email Routing service), which forwards them to
+        Gmail, Google’s email service, where I receive and keep them. Cloudflare states that it does
+        not store or access the emails it forwards. I don’t give your data to anyone else.
       </p>
       <p>
-        Cloudflare is a US company, so the technical data may also be processed in the United States.
-        Cloudflare takes part in the EU–US Data Privacy Framework and uses the standard contractual
-        clauses approved by the European Commission, which are there to protect data outside the EU
-        as well.
+        Cloudflare and Google are US companies, so data may also be processed in the United States.
+        Both take part in the EU–US Data Privacy Framework, and Cloudflare also uses the standard
+        contractual clauses approved by the European Commission, which are there to protect data
+        outside the EU as well.
       </p>
     </div>
   </section>
@@ -182,10 +178,20 @@ const data = dataLunga(aggiornamento, 'en');
     <h2>Changes</h2>
     <div class="pi-testo">
       <p>
-        If something changes, for example if one day I add ads or visit statistics, I will update
-        this page and the date below.
+        If something changes, for example if one day I add ads or tools to analyse visits, I will
+        update this page and the date below.
       </p>
       <p>Last updated: {data}.</p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Data controller</h2>
+    <div class="pi-testo">
+      <p>
+        {titolare}.
+      </p>
+      <p>For any question about your data, write to me at <a href={`mailto:${email}`}>{email}</a>.</p>
     </div>
   </section>
 
