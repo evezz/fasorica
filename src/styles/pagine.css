@@ -132,6 +132,33 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+/* sottotitoli, elenchi e nomi tecnici nei testi lunghi (Privacy) */
+
+.pi-testo h3 {
+  margin: 2rem 0 0.25rem;
+
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.pi-testo h3 + p {
+  margin-top: 0;
+}
+
+.pi-testo ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.pi-testo li + li {
+  margin-top: 0.6rem;
+}
+
+.pi-testo code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
 
 /* ---------- elenco di voci ---------- */
 
