@@ -3,6 +3,7 @@
 // solo la navbar, nessuna barra laterale.
 import Navbar from '../components/Navbar.astro';
 import ScriptTema from '../components/ScriptTema.astro';
+import LinguaAlternative from '../components/LinguaAlternative.astro';
 import { linguaDi, menu, pagine } from '../i18n';
 import '../styles/pagine.css';
 
@@ -26,6 +27,7 @@ const voci = [{ nome: lingua === 'it' ? 'Lezioni' : 'Lessons', href: pagine.lezi
     <title>{titolo} | Fasorica</title>
     <meta name="description" content={descrizione} />
     {noindex && <meta name="robots" content="noindex" />}
+    <LinguaAlternative />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
 

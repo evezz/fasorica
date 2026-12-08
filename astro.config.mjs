@@ -7,6 +7,8 @@ import starlight from '@astrojs/starlight';
 // import cloudflare from '@astrojs/cloudflare';  <-- Metti due barre qui
 
 export default defineConfig({
+    // Indirizzo pubblico del sito: serve a sitemap, indirizzi canonici e lingue alternative.
+    site: 'https://fasorica.org',
     markdown: {
         processor: unified({
             remarkPlugins: [remarkMath],

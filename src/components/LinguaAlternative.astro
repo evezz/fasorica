@@ -1,0 +1,14 @@
+---
+// Indirizzo canonico e versioni nelle altre lingue, per le pagine che non sono lezioni
+// (home, Chi sono, Contatti, Privacy). Le lezioni li ricevono già da Starlight.
+// Serve che in astro.config.mjs sia impostato `site`.
+import { stessaPaginaIn } from '../i18n';
+
+const percorso = Astro.url.pathname;
+const assoluto = (p: string) => new URL(p, Astro.site).href;
+---
+
+<link rel="canonical" href={assoluto(percorso)} />
+<link rel="alternate" hreflang="it" href={assoluto(stessaPaginaIn(percorso, 'it'))} />
+<link rel="alternate" hreflang="en" href={assoluto(stessaPaginaIn(percorso, 'en'))} />
+<link rel="alternate" hreflang="x-default" href={assoluto(stessaPaginaIn(percorso, 'it'))} />
