@@ -1,19 +1,18 @@
 ---
-// Un vettore rotante e la sua parte immaginaria, che disegna la sinusoide. Usato in "Chi sono".
+// Un vettore rotante e la sua parte reale, riportata sull'asse verticale (con l'arco di compasso, come nella
+// lezione sui fasori), che disegna la sinusoide. Usato in "Chi sono".
 interface Props {
   lingua?: 'it' | 'en';
 }
 const { lingua = 'it' } = Astro.props;
 const t = {
   it: {
-    alt: 'Un vettore rotante: la sua parte immaginaria disegna una sinusoide.',
-    didascalia: 'A destra scorre la parte immaginaria del vettore rotante, V sin ωt. Nelle lezioni uso la parte reale, V cos ωt: la stessa onda, anticipata di 90°.',
+    alt: 'Un vettore rotante: la sua parte reale, riportata sull’asse verticale, disegna una sinusoide.',
     ferma: 'Ferma l’animazione',
     riprendi: 'Riprendi l’animazione',
   },
   en: {
-    alt: 'A rotating vector: its imaginary part traces a sine wave.',
-    didascalia: 'The wave on the right is the imaginary part of the rotating vector, V sin ωt. The lessons use the real part, V cos ωt: the same wave, 90° ahead.',
+    alt: 'A rotating vector: its real part, carried over to the vertical axis, traces a sine wave.',
     ferma: 'Pause animation',
     riprendi: 'Resume animation',
   },
@@ -26,14 +25,21 @@ const X1 = 410;
 const ANGOLO_FERMO = (40 * Math.PI) / 180;
 
 const punto = (a: number) => ({ x: CX + R * Math.cos(a), y: CY - R * Math.sin(a) });
+// La parte reale è R cos(a): sta sull'asse orizzontale. L'arco di compasso la riporta sull'asse verticale.
+const arco = (v: number) => {
+  const r = Math.abs(v);
+  return r < 0.5 ? '' : `M${(CX + v).toFixed(1)} ${CY} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${CX} ${(CY - v).toFixed(1)}`;
+};
 const onda = (a: number) =>
   Array.from({ length: 111 }, (_, i) => {
     const x = X0 + ((X1 - X0) * i) / 110;
-    const y = CY - R * Math.sin(a - ((x - X0) / (X1 - X0)) * 3 * Math.PI);
+    const y = CY - R * Math.cos(a - ((x - X0) / (X1 - X0)) * 3 * Math.PI);
     return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
   }).join('');
 
 const p = punto(ANGOLO_FERMO);
+const re = R * Math.cos(ANGOLO_FERMO);
+const yRe = CY - re;
 ---
 
 <figure class="fsn">
@@ -42,15 +48,17 @@ const p = punto(ANGOLO_FERMO);
     <line class="fsn-asse" x1={CX} y1="8" x2={CX} y2="172" />
     <circle class="fsn-cerchio" cx={CX} cy={CY} r={R} />
     <path class="fsn-onda" data-fsn="onda" d={onda(ANGOLO_FERMO)} />
-    <line class="fsn-guida" data-fsn="guida" x1={CX} y1={p.y} x2={X0} y2={p.y} />
-    <line class="fsn-im" data-fsn="im" x1={CX} y1={CY} x2={CX} y2={p.y} />
+    <line class="fsn-guida" data-fsn="guida" x1={CX} y1={yRe} x2={X0} y2={yRe} />
+    <line class="fsn-guida" data-fsn="proiezione" x1={p.x} y1={p.y} x2={p.x} y2={CY} />
+    <path class="fsn-guida" data-fsn="arco" d={arco(re)} />
     <text class="fsn-sigla" x={CX - 8} y="14" text-anchor="end">Im</text>
     <text class="fsn-sigla" x={CX + R + 6} y={CY + 15}>Re</text>
     <line class="fsn-fasore" data-fsn="fasore" x1={CX} y1={CY} x2={p.x} y2={p.y} />
     <circle class="fsn-punto" data-fsn="punta" cx={p.x} cy={p.y} r="5" />
-    <circle class="fsn-punto" data-fsn="traccia" cx={X0} cy={p.y} r="4" />
+    <circle class="fsn-punto" data-fsn="punto-re" cx={p.x} cy={CY} r="3" />
+    <circle class="fsn-punto" data-fsn="punto-im" cx={CX} cy={yRe} r="3" />
+    <circle class="fsn-punto" data-fsn="traccia" cx={X0} cy={yRe} r="4" />
   </svg>
-  <figcaption>{t.didascalia}</figcaption>
   <button type="button" class="fsn-pausa" data-fsn="pausa" data-ferma={t.ferma} data-riprendi={t.riprendi} hidden>{t.ferma}</button>
 </figure>
 
@@ -60,12 +68,10 @@ const p = punto(ANGOLO_FERMO);
   .fsn-asse { stroke: var(--pi-rule); stroke-width: 1; }
   .fsn-cerchio { fill: none; stroke: var(--pi-rule); stroke-width: 1.5; }
   .fsn-onda { fill: none; stroke: var(--pi-signal); stroke-width: 2.5; stroke-linejoin: round; }
-  .fsn-guida { stroke: var(--pi-signal); stroke-width: 1; stroke-dasharray: 4 4; }
+  .fsn-guida { fill: none; stroke: var(--pi-signal); stroke-width: 1; stroke-dasharray: 4 4; }
   .fsn-fasore { stroke: var(--pi-ink); stroke-width: 3; stroke-linecap: round; }
   .fsn-punto { fill: var(--pi-signal); }
-  .fsn-im { stroke: var(--pi-signal); stroke-width: 5; stroke-linecap: round; }
   .fsn-sigla { fill: var(--pi-muted); font-size: 12px; }
-  .fsn figcaption { margin-top: 0.75rem; color: var(--pi-muted); font-size: 0.85rem; line-height: 1.5; }
   .fsn-pausa {
     display: block;
     margin: 0.5rem 0 0 auto;
@@ -94,10 +100,13 @@ const p = punto(ANGOLO_FERMO);
     const disegna = () => {
       const x = CX + R * Math.cos(angolo);
       const y = CY - R * Math.sin(angolo);
+      const re = R * Math.cos(angolo); // parte reale: sull'asse orizzontale
+      const yRe = CY - re; // riportata sull'asse verticale con l'arco di compasso
+      const r = Math.abs(re);
       let d = '';
       for (let i = 0; i <= 110; i++) {
         const px = X0 + ((X1 - X0) * i) / 110;
-        const py = CY - R * Math.sin(angolo - ((px - X0) / (X1 - X0)) * 3 * Math.PI);
+        const py = CY - R * Math.cos(angolo - ((px - X0) / (X1 - X0)) * 3 * Math.PI);
         d += `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`;
       }
       q('onda').setAttribute('d', d);
@@ -105,10 +114,15 @@ const p = punto(ANGOLO_FERMO);
       q('fasore').setAttribute('y2', y);
       q('punta').setAttribute('cx', x);
       q('punta').setAttribute('cy', y);
-      q('traccia').setAttribute('cy', y);
-      q('im').setAttribute('y2', y);
-      q('guida').setAttribute('y1', y);
-      q('guida').setAttribute('y2', y);
+      q('proiezione').setAttribute('x1', x);
+      q('proiezione').setAttribute('y1', y);
+      q('proiezione').setAttribute('x2', x);
+      q('punto-re').setAttribute('cx', x);
+      q('arco').setAttribute('d', r < 0.5 ? '' : `M${(CX + re).toFixed(1)} ${CY} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${CX} ${yRe.toFixed(1)}`);
+      q('punto-im').setAttribute('cy', yRe);
+      q('traccia').setAttribute('cy', yRe);
+      q('guida').setAttribute('y1', yRe);
+      q('guida').setAttribute('y2', yRe);
     };
 
     const passo = (t) => {
