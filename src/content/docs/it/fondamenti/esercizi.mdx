@@ -6,7 +6,7 @@ description: Esercizi
 import FiguraLato from '../../../../components/FiguraLato.astro';
 import Figura from '../../../../components/Figura.astro';
 
-In questa pagina sono riportati e svolti alcuni esercizi riguardanti i fondamenti dell'elettronica, partendo dalle resistenze equivalenti, leggi di Ohm e di Kircchhoff e arrivando a PSE, Thevenin e Norton.
+In questa pagina sono riportati e svolti alcuni esercizi riguardanti i fondamenti dell'elettronica, partendo dalle resistenze equivalenti, leggi di Ohm e di Kirchhoff e arrivando a PSE, Thevenin e Norton.
 
 ## Esercizio 1.0 
   <Figura src="/images/circuiti/fondamenti-es0.svg" alt="Fondamenti - Esercizio 0" larghezza='30rem'>
@@ -20,7 +20,7 @@ Dato il circuito in figura, calcolare la resistenza equivalente vista da sinistr
   </summary>
   <div style={{ marginTop: '1rem' }}>
     * **Calcolo di $R_S$**: 
-        $R_2$ e $R_3$ sono in serie, poichè nel terminale in alto a destra non scorre corrente. La serie fra $R_2$ e $R_3$ è in parallelo con $R_1$. La resistenza risultante è poi in serie con $R_4$.
+        $R_2$ e $R_3$ sono in serie, poiché nel terminale in alto a destra non scorre corrente. La serie fra $R_2$ e $R_3$ è in parallelo con $R_1$. La resistenza risultante è poi in serie con $R_4$.
         $$
         R_S = R_1 \parallel (R_2 + R_3) + R_4 = 4{,}22\, \text{k}\Omega
         $$
@@ -61,9 +61,9 @@ Dato il circuito in figura, calcolare la tensione sul nodo A e la corrente che s
         $$
         Alternativamente, avendo la tensione ai capi di $R_3$ (che è $V_A$) possiamo calcolare $I_3$ con la legge di Ohm: $I_3 = \frac{V_A}{R_3} = 0{,}588\, \text{mA}$
 
-    > **Osservazioni delle leggi di Kircchoff**: 
-        * Dato che sul parallelo $R_2 \parallel R_3$ cadono $2{,}94\, \text{V}$, sulla resistenza $R_1$ *devono* cadere i restanti $5-2{,}94=2{,}06\, \text{V}$ per rispettare la [legge di Kircchhoff delle tensioni](/it/fondamenti/kirchhoff/#legge-di-kirchhoff-delle-tensioni-kvl).
-        * Dato che nella resistenza $R_3$ scorrono $0{,}588\, \text{mA}$, nella resistenza $R_2$ *devono* scorrere i restanti $2{,}06-0{,}588=1{,}472\, \text{mA}$ per rispettare la [legge di Kircchhoff delle correnti](/it/fondamenti/kirchhoff/#legge-di-kirchhoff-delle-correnti-kcl).
+    > **Osservazioni delle leggi di Kirchhoff**: 
+        * Dato che sul parallelo $R_2 \parallel R_3$ cadono $2{,}94\, \text{V}$, sulla resistenza $R_1$ *devono* cadere i restanti $5-2{,}94=2{,}06\, \text{V}$ per rispettare la [legge di Kirchhoff delle tensioni](/it/fondamenti/kirchhoff/#legge-di-kirchhoff-delle-tensioni-kvl).
+        * Dato che nella resistenza $R_3$ scorrono $0{,}588\, \text{mA}$, nella resistenza $R_2$ *devono* scorrere i restanti $2{,}06-0{,}588=1{,}472\, \text{mA}$ per rispettare la [legge di Kirchhoff delle correnti](/it/fondamenti/kirchhoff/#legge-di-kirchhoff-delle-correnti-kcl).
 
   </div>
 </details>

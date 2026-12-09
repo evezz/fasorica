@@ -1,0 +1,386 @@
+---
+title: PN junction
+description: Physical and quantitative analysis of the PN junction starting from doped semiconductors, formation of the depletion region and conduction under forward and reverse bias.
+---
+
+import Figura from '../../../../components/Figura.astro';
+
+We begin this lesson by introducing **semiconductors**: materials whose ability to conduct electricity lies between that of conductors and that of insulators.
+They do not conduct as well as conductors, but they can be put in specific conditions (for example by raising or lowering their temperature) that make them conduct more or less.
+This is why semiconductors are among the most widely used materials in electronics; the most common of them is **silicon**. <br />
+The most important technique for working with semiconductors is **doping**. Thanks to it, an interface between two regions of the same crystal can behave in a one-way fashion, that is, let current flow in one direction only.
+On this page we start from doping and arrive at the foundation of all electronic devices: the PN junction.
+
+## From the intrinsic semiconductor to doping
+
+Doping consists in introducing a small percentage of other atoms to change the electronic properties of the starting semiconductor. Consider a piece of **silicon**: it is a material with 4 electrons in its outermost energy level, which form 4 covalent bonds with other silicon atoms.
+If we introduce atoms with one valence electron fewer than silicon (for example boron), such an atom takes the place of a silicon atom and all three of its valence electrons form bonds, but a "gap" remains, called a **hole** (a missing electron).
+Conversely, if we introduce atoms with one valence electron more than silicon (for example phosphorus or antimony), their valence electrons bond with the 4 surrounding atoms, leaving one electron free to contribute to conduction. <br />
+The first kind of doping is called **P-type** and produces silicon with many "positive" charges (the holes, which are by convention opposite to electrons and therefore positive). <br />
+The second kind of doping is called **N-type** and produces silicon with many negative charges (far more electrons than in the undoped case).
+
+<Figura src="/images/silicon_doping-en.svg" alt="Image adapted from [Silicon doping - Type P and N - it](https://commons.wikimedia.org/wiki/File:Silicon_doping_-_Type_P_and_N_-_it.svg), by [VectorVoyager](https://commons.wikimedia.org/wiki/User:VectorVoyager), released under the [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/) licence. Modified: labels translated into English." larghezza='50rem'>
+  Comparison between N-type and P-type doping in silicon.<br/><small>Image adapted from [Silicon doping - Type P and N - it](https://commons.wikimedia.org/wiki/File:Silicon_doping_-_Type_P_and_N_-_it.svg), by [VectorVoyager](https://commons.wikimedia.org/wiki/User:VectorVoyager), released under the [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/) licence. Modified: labels translated into English.</small>
+</Figura>
+
+
+### Donors, acceptors and the law of mass action
+When P-type doping is carried out, the introduced atom becomes an **acceptor** of a further electron: having only three bonded electrons, it creates a hole and can *accept* another electron. The concentration of these atoms is written $N_A$. The holes naturally present in pure silicon are very few. The holes created by P-type doping vastly outnumber the natural ones, so the total hole concentration ($p$) is almost exactly equal to the number of acceptor atoms introduced ($N_A$).
+$$
+p \approx N_A
+$$
+When N-type doping is carried out, the introduced atom becomes a **donor** of one of its electrons, because that electron finds no bond in the silicon crystal structure. The concentration of these atoms is written $N_D$. For electrons too, their number in pure silicon is extremely low. The electrons freed by N-type doping vastly outnumber the natural ones, so the total electron concentration ($n$) is almost exactly equal to the number of donor atoms introduced ($N_D$).
+
+$$
+n \approx N_D 
+$$
+
+Two processes are always going on in the material:
+ - **Generation**: heat keeps creating electron-hole pairs. In short, electrons leave their place, creating a hole.
+ - **Recombination**: when a free electron meets an empty hole, it falls into it and both "disappear" as free charges (the bond is filled and they cancel each other out).
+
+Now, what happens if we enormously increase the number of electrons (N-type doping)?<br />
+With a huge number of electrons around, it becomes very easy for a poor hole to bump into one of them and recombine. As a consequence, the number of holes drops drastically. At equilibrium and constant temperature, the amount of charge obeys a strict mathematical rule, called the **law of mass action**: the product of electrons ($n$) and holes ($p$) must always remain a constant, written $n_i^2$ (where $n_i$ is the intrinsic concentration of the pure material):
+$$
+n \cdot p = n_i^2
+$$
+
+For example, if $n_i = 10^{10}\, \text{cm}^{-3}$ and we dope with phosphorus so that $n \approx N_D = 10^{16}\, \text{cm}^{-3}$, then: $p = \frac{n_i^2}{N_D} = \frac{10^{20}}{10^{16}} = 10^{4}\, \text{cm}^{-3}$ (that is $n \gg p$).
+
+## Putting N and P silicon side by side
+
+<svg viewBox="-160 0 1000 220" width="100%" role="img" aria-labelledby="pn1-t pn1-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="pn1-t">P-type and N-type semiconductors side by side</title>
+  <desc id="pn1-d">On the left the P region, on the right the N region, separated by the dashed junction. The hole concentration in P is 10 to the 16 per cubic centimetre, and the electron concentration in N is the same.</desc>
+  <rect x="80" y="60" width="260" height="140" fill="#fdeceb"/>
+  <rect x="340" y="60" width="260" height="140" fill="#e7f0fd"/>
+  <rect x="80" y="60" width="520" height="140" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="340" y1="60" x2="340" y2="200" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="210" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">P-type semiconductor</text>
+  <text x="470" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">N-type semiconductor</text>
+  <text x="94" y="92" font-family="Georgia, Times New Roman, serif" font-size="18" fill="#d1342b"><tspan font-style="italic">p</tspan> = 10<tspan dy="-7" font-size="12">16</tspan><tspan dy="7" dx="4">cm</tspan><tspan dy="-7" font-size="12">−3</tspan></text>
+  <text x="586" y="92" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-size="18" fill="#1d5fd1"><tspan font-style="italic">n</tspan> = 10<tspan dy="-7" font-size="12">16</tspan><tspan dy="7" dx="4">cm</tspan><tspan dy="-7" font-size="12">−3</tspan></text>
+</svg>
+
+When a $P$-doped region and an $N$-doped region of the same crystal are brought into ideal contact, a strong **concentration gradient** appears:
+* Holes tend to diffuse from the $P$ region to the $N$ region.
+* Electrons tend to diffuse from the $N$ region to the $P$ region.
+
+So as soon as the two regions are put in contact, electrons jump into the $P$ region and holes jump into the $N$ region. This goes on for a very short time, until an electron in the $N$ region would have to make "too long" a jump to reach holes not already taken by other electrons. A new equilibrium is thus reached.
+
+<svg viewBox="-160 0 1000 220" width="100%" role="img" aria-labelledby="pn2-t pn2-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="pn2-t">Diffusion of an electron and a hole across the junction</title>
+  <desc id="pn2-d">Same structure as figure 1. An electron, a blue circle with a minus sign, moves from the N region to the P region. A hole, a red circle with a plus sign, moves from the P region to the N region.</desc>
+  <defs>
+    <marker id="pn2-ae" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d5fd1"/></marker>
+    <marker id="pn2-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d1342b"/></marker>
+  </defs>
+  <rect x="80" y="60" width="260" height="140" fill="#fdeceb"/>
+  <rect x="340" y="60" width="260" height="140" fill="#e7f0fd"/>
+  <rect x="80" y="60" width="520" height="140" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="340" y1="60" x2="340" y2="200" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="210" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">P-type semiconductor</text>
+  <text x="470" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">N-type semiconductor</text>
+  <circle cx="400" cy="100" r="14" fill="#1d5fd1"/>
+  <path d="M393 100H407" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="382" y1="100" x2="286" y2="100" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#pn2-ae)"/>
+  <text x="400" y="80" font-size="14" font-weight="600" text-anchor="middle" fill="#1d5fd1">electron</text>
+  <circle cx="280" cy="160" r="14" fill="#fff" stroke="#d1342b" stroke-width="2.5"/>
+  <path d="M273 160H287M280 153V167" fill="none" stroke="#d1342b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="298" y1="160" x2="394" y2="160" stroke="#d1342b" stroke-width="3.5" marker-end="url(#pn2-ah)"/>
+  <text x="280" y="190" font-size="14" font-weight="600" text-anchor="middle" fill="#d1342b">hole</text>
+</svg>
+
+In this situation, the electrons that moved into the $P$ region have left behind silicon atoms missing an electron, therefore with a partial positive charge ($N_D^+$). Conversely, the holes have left behind a negative charge ($N_A^-$). This creates the **space charge region** (or **depletion region**). In this region there are no *mobile carriers* (that is, electrons and holes), only **fixed** charge.
+The presence of fixed charges generates an **internal electric field** $\textcolor{green}{\overrightarrow{E}}$ pointing from the $N$ region to the $P$ region (from the positive fixed charge to the negative fixed charge). This electric field opposes the diffusion described above, ensuring equilibrium.
+The electric field is the integral of the accumulated charge, so it has the shape shown in the figure and reaches its maximum value ($E_{max}$) exactly at the point of contact between the regions.
+From the electric field, integrating once more, we can compute the electric potential across the junction, shown below. We then compute the change in potential, obtaining:
+
+$$
+V_0 = V_T \ln \left( \frac{N_A \cdot N_D}{n_i^2} \right)
+$$
+
+where $V_T = \frac{k_B T}{q} \approx 25.9\text{ mV}$ at $T = 300\text{ K}$ is the thermal voltage. This potential is generally called the **potential barrier** and is about $0.6 - 0.7\, \text{V}$.
+
+<svg viewBox="-160 0 1000 660" width="100%" role="img" aria-labelledby="pn3-t pn3-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="pn3-t">Space charge region, electric field and potential in a PN junction</title>
+  <desc id="pn3-d">Around the junction lies the space charge region, with negative acceptor ions on the P side and positive donor ions on the N side. Above it an arrow shows the electric field, pointing from N to P. Below are the plot of the electric field, negative with its minimum at x = 0, and the plot of the potential, which rises from the value of the P region to that of the N region, with a difference V0.</desc>
+  <defs>
+    <marker id="pn3-af" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+    <marker id="pn3-ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+    <marker id="pn3-dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+  </defs>
+  <rect x="80" y="60" width="260" height="140" fill="#fdeceb"/>
+  <rect x="340" y="60" width="260" height="140" fill="#e7f0fd"/>
+  <rect x="285" y="60" width="110" height="140" fill="#fff2c2"/>
+  <rect x="80" y="60" width="520" height="140" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="340" y1="60" x2="340" y2="200" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="285" y1="60" x2="285" y2="620" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="395" y1="60" x2="395" y2="620" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="340" y1="275" x2="340" y2="620" stroke="#6b7785" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
+  <text x="210" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">P-type semiconductor</text>
+  <text x="470" y="46" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">N-type semiconductor</text>
+  <line x1="380" y1="16" x2="300" y2="16" stroke="#15803d" stroke-width="4.5" marker-end="url(#pn3-af)"/>
+  <text x="392" y="23" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="20" fill="#15803d">E</text>
+  <text x="316" y="138" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#1d5fd1">N</text>
+  <text x="317" y="144" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">A</text>
+  <text x="317" y="130" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">−</text>
+  <text x="371" y="138" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#d1342b">N</text>
+  <text x="372" y="144" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">D</text>
+  <text x="372" y="130" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">+</text>
+  <line x1="288" y1="216" x2="392" y2="216" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pn3-dm)" marker-end="url(#pn3-dm)"/>
+  <text x="340" y="238" font-size="14" text-anchor="middle" fill="#1f2933">space charge</text>
+  <text x="340" y="255" font-size="14" text-anchor="middle" fill="#1f2933">region</text>
+  <line x1="50" y1="390" x2="50" y2="275" stroke="#1f2933" stroke-width="2" marker-end="url(#pn3-ax)"/>
+  <line x1="50" y1="320" x2="652" y2="320" stroke="#1f2933" stroke-width="2" marker-end="url(#pn3-ax)"/>
+  <text x="50" y="265" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">E</text>
+  <text x="664" y="326" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">x</text>
+  <path d="M285 320L340 375L395 320" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="50" y1="375" x2="340" y2="375" stroke="#6b7785" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
+  <text x="40" y="381" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">E<tspan dy="5" font-size="12">max</tspan></text>
+  <line x1="50" y1="620" x2="50" y2="440" stroke="#1f2933" stroke-width="2" marker-end="url(#pn3-ax)"/>
+  <line x1="50" y1="620" x2="652" y2="620" stroke="#1f2933" stroke-width="2" marker-end="url(#pn3-ax)"/>
+  <text x="50" y="430" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V</text>
+  <text x="664" y="626" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">x</text>
+  <line x1="50" y1="480" x2="395" y2="480" stroke="#6b7785" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
+  <line x1="395" y1="580" x2="560" y2="580" stroke="#6b7785" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
+  <text x="40" y="486" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V<tspan dy="5" font-size="12">N</tspan></text>
+  <text x="40" y="586" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V<tspan dy="5" font-size="12">P</tspan></text>
+  <path d="M50 580H285Q312.5 580 340 530Q367.5 480 395 480H600" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="570" y1="484" x2="570" y2="576" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pn3-dm)" marker-end="url(#pn3-dm)"/>
+  <text x="582" y="538" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V<tspan dy="5" font-size="12">0</tspan></text>
+  <path d="M285 614V626M340 614V626M395 614V626" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <text x="285" y="644" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">−x<tspan dy="5" font-size="12">p</tspan></text>
+  <text x="340" y="644" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">0</text>
+  <text x="395" y="644" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">x<tspan dy="5" font-size="12">n</tspan></text>
+</svg>
+
+The total positive charge in the $N$ region must equal the total negative charge in the $P$ region:
+
+$$
+q N_A x_p = q N_D x_n \implies \frac{x_p}{x_n} = \frac{N_D}{N_A}
+$$
+
+So **the space charge region extends further into the more lightly doped region**. If the two are doped equally, the space charge region extends by the same amount on both sides (as in the picture).
+
+## Biasing the junction $\rightarrow$ the diode
+Let's now bias the junction, that is, change the external conditions. We apply a voltage across the junction:
+$$
+V = V_P - V_N
+$$
+and study what happens when $V\gt0$ and when $V\lt0$.
+
+### Forward bias ($V\gt0$)
+Imagine taking a voltage source and connecting its positive terminal to the $P$ region and its negative terminal to the $N$ region (so $V \gt 0$):
+* The external electric field **opposes** the internal field $\textcolor{green}{\overrightarrow{E}}$.
+* The potential barrier is lowered to $(V_0 - V)$.
+* The width of the space charge region decreases, so it becomes easier for charges to jump to the other side.
+* With a lower barrier, a large number of majority carriers can **diffuse** across the junction: the electrons injected into $P$ and the holes injected into $N$ become excess minority carriers and give rise to a large **forward current that grows exponentially**.
+
+<svg viewBox="-100 0 1200 772" width="100%" role="img" aria-labelledby="pf-t pf-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="pf-t">PN junction under forward bias</title>
+<desc id="pf-d">With voltage V greater than zero the space charge region narrows and the potential barrier becomes φ0 − V. Electrons and holes cross the junction and recombine, while the battery and the contacts replace the carriers. Below, the plots of potential and electric field with and without the applied voltage.</desc>
+<defs>
+<marker id="pf-ae" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d5fd1"/></marker>
+<marker id="pf-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d1342b"/></marker>
+<marker id="pf-af" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="pf-ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="pf-dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="pf-lk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7785"/></marker>
+<pattern id="pf-ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1f2933" stroke-width="2"/></pattern>
+<g id="pf-e"><circle r="12" fill="#1d5fd1"/><path d="M-6 0H6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="pf-h"><circle r="12" fill="#fff" stroke="#d1342b" stroke-width="2.5"/><path d="M-6 0H6M0 -6V6" fill="none" stroke="#d1342b" stroke-width="3" stroke-linecap="round"/></g>
+<g id="pf-hs"><circle r="8" fill="#fff" stroke="#d1342b" stroke-width="2"/><path d="M-4 0H4M0 -4V4" fill="none" stroke="#d1342b" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="pf-es"><circle r="8" fill="#1d5fd1"/><path d="M-4 0H4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="pf-c1"><use href="#pf-e"/><use href="#pf-hs" x="24" y="0"/><use href="#pf-hs" x="12" y="21"/><use href="#pf-hs" x="-12" y="21"/><use href="#pf-hs" x="-24" y="0"/><use href="#pf-hs" x="-12" y="-21"/><use href="#pf-hs" x="12" y="-21"/></g>
+<g id="pf-c2"><use href="#pf-h"/><use href="#pf-es" x="24" y="0"/><use href="#pf-es" x="12" y="21"/><use href="#pf-es" x="-12" y="21"/><use href="#pf-es" x="-24" y="0"/><use href="#pf-es" x="-12" y="-21"/><use href="#pf-es" x="12" y="-21"/></g>
+</defs>
+<rect x="230" y="108" width="270" height="244" fill="#fdeceb"/>
+<rect x="500" y="108" width="270" height="244" fill="#e7f0fd"/>
+<rect x="461" y="108" width="78" height="244" fill="#fff2c2"/>
+<rect x="230" y="108" width="540" height="244" fill="none" stroke="#1f2933" stroke-width="2"/>
+<rect x="218" y="108" width="12" height="244" fill="url(#pf-ht)" stroke="#1f2933" stroke-width="2"/>
+<rect x="770" y="108" width="12" height="244" fill="url(#pf-ht)" stroke="#1f2933" stroke-width="2"/>
+<line x1="500" y1="108" x2="500" y2="352" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="461" y1="108" x2="461" y2="352" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="539" y1="108" x2="539" y2="352" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="96" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2933">P-type semiconductor</text>
+<text x="670" y="96" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2933">N-type semiconductor</text>
+<line x1="540" y1="22" x2="460" y2="22" stroke="#15803d" stroke-width="4.5" marker-end="url(#pf-af)"/>
+<text x="552" y="29" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="20" font-weight="700" fill="#15803d">E</text>
+<line x1="464" y1="64" x2="536" y2="64" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pf-dm)" marker-end="url(#pf-dm)"/>
+<text x="500" y="54" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">W</text>
+<text x="482" y="222" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#1d5fd1">N</text>
+<text x="483" y="228" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">A</text>
+<text x="483" y="214" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">−</text>
+<text x="520" y="222" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#d1342b">N</text>
+<text x="521" y="228" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">D</text>
+<text x="521" y="214" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">+</text>
+<use href="#pf-c1" x="385" y="150"/>
+<use href="#pf-c2" x="615" y="290"/>
+<line x1="278" y1="150" x2="350" y2="150" stroke="#d1342b" stroke-width="3.5" marker-end="url(#pf-ah)"/>
+<line x1="730" y1="150" x2="424" y2="150" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#pf-ae)"/>
+<line x1="278" y1="290" x2="576" y2="290" stroke="#d1342b" stroke-width="3.5" marker-end="url(#pf-ah)"/>
+<line x1="730" y1="290" x2="654" y2="290" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#pf-ae)"/>
+<use href="#pf-h" x="262" y="150"/>
+<use href="#pf-e" x="745" y="150"/>
+<use href="#pf-h" x="262" y="290"/>
+<use href="#pf-e" x="745" y="290"/>
+<text x="360" y="212" font-size="16" text-anchor="middle" fill="#374151">recombines with a</text>
+<text x="360" y="230" font-size="16" text-anchor="middle" fill="#374151">hole and disappears</text>
+<text x="640" y="228" font-size="16" text-anchor="middle" fill="#374151">recombines with an</text>
+<text x="640" y="246" font-size="16" text-anchor="middle" fill="#374151">electron and disappears</text>
+<text x="20" y="146" font-size="16" fill="#374151">The hole is</text>
+<text x="20" y="166" font-size="16" fill="#374151">replaced</text>
+<line x1="130" y1="156" x2="248" y2="152" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+<text x="20" y="262" font-size="16" fill="#374151">Hole replacement</text>
+<text x="20" y="282" font-size="16" fill="#374151">(electrons moving</text>
+<text x="20" y="302" font-size="16" fill="#374151">to the left)</text>
+<line x1="172" y1="288" x2="248" y2="290" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+<text x="796" y="146" font-size="16" fill="#374151">Electron supplied</text>
+<text x="796" y="166" font-size="16" fill="#374151">by the battery</text>
+<line x1="790" y1="154" x2="760" y2="150" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+<text x="796" y="282" font-size="16" fill="#374151">Electron supplied</text>
+<text x="796" y="302" font-size="16" fill="#374151">by the battery</text>
+<line x1="790" y1="290" x2="760" y2="290" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+<path d="M218 330H150V392H494" fill="none" stroke="#1f2933" stroke-width="2"/>
+<path d="M782 330H850V392H506" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="494" y1="370" x2="494" y2="414" stroke="#1f2933" stroke-width="3"/>
+<line x1="506" y1="380" x2="506" y2="404" stroke="#1f2933" stroke-width="3"/>
+<text x="478" y="386" font-size="20" text-anchor="middle" fill="#1f2933">+</text>
+<text x="522" y="386" font-size="20" text-anchor="middle" fill="#1f2933">−</text>
+<line x1="150" y1="378" x2="150" y2="344" stroke="#1f2933" stroke-width="3.5" marker-end="url(#pf-ax)"/>
+<line x1="850" y1="342" x2="850" y2="376" stroke="#1f2933" stroke-width="3.5" marker-end="url(#pf-ax)"/>
+<text x="134" y="364" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="end" fill="#1f2933">I</text>
+<text x="866" y="364" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">I</text>
+<text x="546" y="424" font-family="Georgia, Times New Roman, serif" font-size="20" fill="#1f2933"><tspan font-style="italic">V</tspan> &gt; 0</text>
+<line x1="461" y1="470" x2="461" y2="758" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="539" y1="470" x2="539" y2="758" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="232" y1="640" x2="778" y2="640" stroke="#1f2933" stroke-width="2" marker-end="url(#pf-ax)"/>
+<line x1="500" y1="756" x2="500" y2="616" stroke="#1f2933" stroke-width="2" marker-end="url(#pf-ax)"/>
+<text x="500" y="606" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">φ(x)</text>
+<text x="790" y="646" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">x</text>
+<text x="455" y="630" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="end" fill="#1f2933">−l<tspan dy="5" font-size="12" font-style="normal">p</tspan></text>
+<text x="545" y="630" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">l<tspan dy="5" font-size="12" font-style="normal">n</tspan></text>
+<path d="M250 700H445Q472.5 700 500 670Q527.5 640 555 640H770" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M250 670H461Q480.5 670 500 655Q519.5 640 539 640H770" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+<line x1="330" y1="643" x2="330" y2="667" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pf-dm)" marker-end="url(#pf-dm)"/>
+<text x="342" y="663" font-family="Georgia, Times New Roman, serif" font-size="18" fill="#1f2933"><tspan font-style="italic">φ</tspan><tspan dy="5" font-size="12" font-style="normal">0</tspan><tspan dy="-5" dx="4">−</tspan><tspan font-style="italic" dx="4">V</tspan></text>
+<text x="240" y="704" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" text-anchor="end" fill="#1f2933">V = 0</text>
+<text x="240" y="674" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" text-anchor="end" fill="#0f766e">V &gt; 0</text>
+<line x1="232" y1="492" x2="778" y2="492" stroke="#1f2933" stroke-width="2" marker-end="url(#pf-ax)"/>
+<line x1="500" y1="580" x2="500" y2="466" stroke="#1f2933" stroke-width="2" marker-end="url(#pf-ax)"/>
+<text x="500" y="456" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">E(x)</text>
+<text x="790" y="498" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">x</text>
+<path d="M445 492L500 547L555 492" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M461 492L500 531L539 492" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+<text x="612" y="554" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V = 0</text>
+<line x1="606" y1="548" x2="521" y2="528" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+<text x="612" y="520" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#0f766e">V &gt; 0</text>
+<line x1="606" y1="514" x2="512" y2="514" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pf-lk)"/>
+</svg>
+
+### Reverse bias ($V\lt0$)
+If we now connect the positive terminal to the $N$ region and the negative one to the $P$ region (so $V\lt0$):
+* The external electric field **adds to** the internal field $\textcolor{green}{\overrightarrow{E}}$.
+* The potential barrier increases to $(V_0 + |V|)$.
+* The width of the space charge region increases, so it becomes harder for charges to jump to the other side.
+* The diffusion of majority carriers is completely blocked.
+* The only current left is due to the minority carriers thermally generated at the edges of the space charge region, which are swept along by the electric field, producing the small **reverse saturation current $I_S$**.
+
+<svg viewBox="-100 0 1200 772" width="100%" role="img" aria-labelledby="pr-t pr-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="pr-t">PN junction under reverse bias</title>
+<desc id="pr-d">With voltage V less than zero the electric field pushes holes and electrons away, the space charge region widens and the potential barrier becomes φ0 + |V|. The pairs generated in the depleted region give a small reverse current. Below, the plots of potential and electric field with and without the applied voltage.</desc>
+<defs>
+<marker id="pr-ae" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d5fd1"/></marker>
+<marker id="pr-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d1342b"/></marker>
+<marker id="pr-af" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="pr-ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="pr-dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="pr-lk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7785"/></marker>
+<pattern id="pr-ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1f2933" stroke-width="2"/></pattern>
+<g id="pr-e"><circle r="12" fill="#1d5fd1"/><path d="M-6 0H6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="pr-h"><circle r="12" fill="#fff" stroke="#d1342b" stroke-width="2.5"/><path d="M-6 0H6M0 -6V6" fill="none" stroke="#d1342b" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<rect x="230" y="108" width="270" height="244" fill="#fdeceb"/>
+<rect x="500" y="108" width="270" height="244" fill="#e7f0fd"/>
+<rect x="429" y="108" width="142" height="244" fill="#fff2c2"/>
+<rect x="230" y="108" width="540" height="244" fill="none" stroke="#1f2933" stroke-width="2"/>
+<rect x="218" y="108" width="12" height="244" fill="url(#pr-ht)" stroke="#1f2933" stroke-width="2"/>
+<rect x="770" y="108" width="12" height="244" fill="url(#pr-ht)" stroke="#1f2933" stroke-width="2"/>
+<line x1="500" y1="108" x2="500" y2="352" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="429" y1="108" x2="429" y2="352" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="571" y1="108" x2="571" y2="352" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="96" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2933">P-type semiconductor</text>
+<text x="670" y="96" font-size="18" text-anchor="middle" font-weight="600" fill="#1f2933">N-type semiconductor</text>
+<line x1="540" y1="22" x2="460" y2="22" stroke="#15803d" stroke-width="4.5" marker-end="url(#pr-af)"/>
+<text x="552" y="29" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="20" font-weight="700" fill="#15803d">E</text>
+<line x1="432" y1="64" x2="568" y2="64" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pr-dm)" marker-end="url(#pr-dm)"/>
+<text x="500" y="54" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">W</text>
+<text x="482" y="222" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#1d5fd1">N</text>
+<text x="483" y="228" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">A</text>
+<text x="483" y="214" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#1d5fd1">−</text>
+<text x="520" y="222" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="22" fill="#d1342b">N</text>
+<text x="521" y="228" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">D</text>
+<text x="521" y="214" font-family="Georgia, Times New Roman, serif" font-size="14" fill="#d1342b">+</text>
+<path d="M301 155H400C448 155 448 192 400 192H330" fill="none" stroke="#d1342b" stroke-width="3.5" marker-end="url(#pr-ah)"/>
+<use href="#pr-h" x="285" y="155"/>
+<path d="M699 155H600C552 155 552 192 600 192H670" fill="none" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#pr-ae)"/>
+<use href="#pr-e" x="715" y="155"/>
+<text x="20" y="146" font-size="16" fill="#374151">The E field repels</text>
+<text x="20" y="166" font-size="16" fill="#374151">the holes</text>
+<line x1="170" y1="156" x2="270" y2="156" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pr-lk)"/>
+<text x="796" y="146" font-size="16" fill="#374151">The E field repels</text>
+<text x="796" y="166" font-size="16" fill="#374151">the electrons</text>
+<line x1="790" y1="156" x2="730" y2="156" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pr-lk)"/>
+<ellipse cx="735" cy="238" rx="36" ry="20" fill="none" stroke="#6b7785" stroke-width="1.5" stroke-dasharray="4 3"/>
+<use href="#pr-e" x="716" y="238"/>
+<line x1="732" y1="238" x2="760" y2="238" stroke="#1d5fd1" stroke-width="3" marker-end="url(#pr-ae)"/>
+<text x="796" y="226" font-size="16" fill="#374151">The electron cannot</text>
+<text x="796" y="246" font-size="16" fill="#374151">leave: no other</text>
+<text x="796" y="266" font-size="16" fill="#374151">electron replaces it</text>
+<ellipse cx="500" cy="285" rx="42" ry="21" fill="none" stroke="#6b7785" stroke-width="1.5" stroke-dasharray="4 3"/>
+<use href="#pr-h" x="484" y="285"/>
+<use href="#pr-e" x="516" y="285"/>
+<line x1="456" y1="285" x2="246" y2="285" stroke="#d1342b" stroke-width="3.5" marker-end="url(#pr-ah)"/>
+<line x1="544" y1="285" x2="754" y2="285" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#pr-ae)"/>
+<rect x="356" y="309" width="288" height="40" rx="6" fill="#fff" fill-opacity="0.85"/>
+<text x="500" y="324" font-size="16" text-anchor="middle" fill="#374151">More broken bonds: pair generated</text>
+<text x="500" y="342" font-size="16" text-anchor="middle" fill="#374151">→ small reverse current <tspan font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18">I</tspan><tspan dy="5" font-size="12">S</tspan></text>
+<path d="M218 330H150V392H494" fill="none" stroke="#1f2933" stroke-width="2"/>
+<path d="M782 330H850V392H506" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="494" y1="380" x2="494" y2="404" stroke="#1f2933" stroke-width="3"/>
+<line x1="506" y1="370" x2="506" y2="414" stroke="#1f2933" stroke-width="3"/>
+<text x="478" y="386" font-size="20" text-anchor="middle" fill="#1f2933">−</text>
+<text x="522" y="386" font-size="20" text-anchor="middle" fill="#1f2933">+</text>
+<line x1="150" y1="342" x2="150" y2="376" stroke="#1f2933" stroke-width="3.5" marker-end="url(#pr-ax)"/>
+<line x1="850" y1="378" x2="850" y2="344" stroke="#1f2933" stroke-width="3.5" marker-end="url(#pr-ax)"/>
+<text x="134" y="364" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">I<tspan dy="5" font-size="12" font-style="normal">S</tspan></text>
+<text x="866" y="364" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">I<tspan dy="5" font-size="12" font-style="normal">S</tspan></text>
+<text x="546" y="424" font-family="Georgia, Times New Roman, serif" font-size="20" fill="#1f2933"><tspan font-style="italic">V</tspan> &lt; 0</text>
+<line x1="429" y1="470" x2="429" y2="758" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="571" y1="470" x2="571" y2="758" stroke="#b58900" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="232" y1="640" x2="778" y2="640" stroke="#1f2933" stroke-width="2" marker-end="url(#pr-ax)"/>
+<line x1="500" y1="756" x2="500" y2="616" stroke="#1f2933" stroke-width="2" marker-end="url(#pr-ax)"/>
+<text x="500" y="606" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">φ(x)</text>
+<text x="790" y="646" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">x</text>
+<text x="423" y="630" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="end" fill="#1f2933">−l<tspan dy="5" font-size="12" font-style="normal">p</tspan></text>
+<text x="577" y="630" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">l<tspan dy="5" font-size="12" font-style="normal">n</tspan></text>
+<path d="M250 700H445Q472.5 700 500 670Q527.5 640 555 640H770" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M250 740H429Q464.5 740 500 690Q535.5 640 571 640H770" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+<line x1="330" y1="643" x2="330" y2="737" stroke="#1f2933" stroke-width="1.5" marker-start="url(#pr-dm)" marker-end="url(#pr-dm)"/>
+<text x="342" y="678" font-family="Georgia, Times New Roman, serif" font-size="18" fill="#1f2933"><tspan font-style="italic">φ</tspan><tspan dy="5" font-size="12" font-style="normal">0</tspan><tspan dy="-5" dx="4">+ |</tspan><tspan font-style="italic" dy="0">V</tspan><tspan>|</tspan></text>
+<text x="240" y="704" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" text-anchor="end" fill="#1f2933">V = 0</text>
+<text x="240" y="744" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" text-anchor="end" fill="#0f766e">V &lt; 0</text>
+<line x1="232" y1="492" x2="778" y2="492" stroke="#1f2933" stroke-width="2" marker-end="url(#pr-ax)"/>
+<line x1="500" y1="580" x2="500" y2="466" stroke="#1f2933" stroke-width="2" marker-end="url(#pr-ax)"/>
+<text x="500" y="456" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" text-anchor="middle" fill="#1f2933">E(x)</text>
+<text x="790" y="498" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="18" fill="#1f2933">x</text>
+<path d="M445 492L500 547L555 492" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M429 492L500 563L571 492" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+<text x="612" y="520" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#1f2933">V = 0</text>
+<line x1="606" y1="514" x2="531" y2="516" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pr-lk)"/>
+<text x="612" y="554" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="17" fill="#0f766e">V &lt; 0</text>
+<line x1="606" y1="548" x2="521" y2="543" stroke="#6b7785" stroke-width="1.3" marker-end="url(#pr-lk)"/>
+</svg>
+

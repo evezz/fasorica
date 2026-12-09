@@ -1,0 +1,138 @@
+---
+title: Electrical quantities
+description: Current, voltage and power in electric circuits - practical definitions and symbols.
+---
+
+To understand and solve electric circuits you need to get comfortable with the two main quantities: **voltage** and **current**. Every electronic component links these two quantities through its own law.\
+So let's see how to interpret them and use them inside an electric circuit.
+
+## Voltage and current
+
+<div class="relazioni">
+  <div class="relazione">
+    <h3>Voltage (<i>V</i>)</h3>
+    <p>
+      Also called <strong>potential difference</strong>, it is the "energy drop" that pushes electric charges to move. It is measured in <strong>volts (V)</strong>.
+    </p>
+    <p>
+      In a circuit, voltage exists <em>between two points</em>: without a potential difference no charge can move. When we talk about the voltage at _one point_ of the circuit, we usually mean the potential difference between that point and the reference ⏚ (GND, 0 V).
+    </p>
+  </div>
+
+  <div class="relazione">
+    <h3>Current (<i>I</i>)</h3>
+    <p>
+      It is the amount of electric charge that crosses the section of a conductor per unit of time. It is measured in <strong>amperes (A)</strong>.
+    </p>
+    <p>
+      The direction of the current is often a matter of convention: electric circuits can be solved whatever direction you choose for the current.
+    </p>
+  </div>
+</div>
+
+## Circuit symbols and conventions
+
+<div class="relazioni">
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <svg width="240" height="140" viewBox="0 0 240 140" role="img" aria-label="Voltage sources: DC battery and ideal source">
+        <g transform="translate(0, 0)">
+          <line x1="50" y1="10" x2="50" y2="63" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          <line x1="50" y1="77" x2="50" y2="130" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          
+          <line x1="25" y1="63" x2="75" y2="63" stroke="var(--fa-text, #111)" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="35" y1="77" x2="65" y2="77" stroke="var(--fa-text, #111)" stroke-width="7" stroke-linecap="round" />
+          
+          <text x="83" y="60" fill="var(--fa-text-muted, #666)" font-size="16" font-weight="bold">+</text>
+          <text x="83" y="87" fill="var(--fa-text-muted, #666)" font-size="16" font-weight="bold">−</text>
+        </g>
+
+        <line x1="120" y1="25" x2="120" y2="115" stroke="var(--fa-border, #e5e5e0)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+        <g transform="translate(120, 0)">
+          <line x1="70" y1="10" x2="70" y2="40" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          <line x1="70" y1="100" x2="70" y2="130" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          
+          <circle cx="70" cy="70" r="30" fill="var(--fa-surface, #fff)" stroke="var(--fa-text, #111)" stroke-width="3.5" />
+          
+          <text x="70" y="60" text-anchor="middle" dominant-baseline="middle" fill="var(--fa-text, #111)" font-size="18" font-weight="bold">+</text>
+          <text x="70" y="82" text-anchor="middle" dominant-baseline="middle" fill="var(--fa-text, #111)" font-size="20" font-weight="bold">−</text>
+        </g>
+      </svg>
+    </div>
+    <p><strong>Ideal voltage source</strong><br />This component forces a **potential difference** equal to the value of the source between its two terminals. In the ideal device, the current through it can be **anything**, even zero, and is set by the circuit. A real example of this component is a battery. </p>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Ideal current source">
+        <g transform="translate(0, 0)">
+          <line x1="70" y1="10" x2="70" y2="40" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          <line x1="70" y1="100" x2="70" y2="130" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          
+          <circle cx="70" cy="70" r="30" fill="var(--fa-surface, #fff)" stroke="var(--fa-text, #111)" stroke-width="3.5" />
+          
+          <line x1="70" y1="88" x2="70" y2="52" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+          <polygon points="63,60 70,48 77,60" fill="var(--fa-accent, #45443f)" />
+        </g>
+      </svg>
+    </div>
+    <p><strong>Ideal current source</strong><br />This component forces a current equal to its value to flow in the branch where it is placed. In the ideal device, the voltage across it can be **anything**, even zero, and is set by the circuit. In reality, such devices do not exist.</p>
+  </div>
+</div>
+
+## Zero voltage and zero current
+
+<div class="relazioni">
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Short circuit">
+        <line x1="70" y1="10" x2="70" y2="130" stroke="var(--fa-accent, #45443f)" stroke-width="4" stroke-linecap="round" />
+        <circle cx="70" cy="40" r="5" fill="var(--fa-text, #111)" />
+        <circle cx="70" cy="100" r="5" fill="var(--fa-text, #111)" />
+        <text x="90" y="74" fill="var(--fa-text, #111)" font-size="16" font-weight="bold">V = 0</text>
+      </svg>
+    </div>
+    <p><strong>Short circuit</strong><br />The potential difference across it is **zero**, while the current can take **any value** and depends on the circuit. The resistance is that of an ideal conductor, that is, **zero**.</p>
+  </div>
+
+  <div class="relazione" style="text-align: center;">
+    <div style="height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+      <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Open circuit">
+        <line x1="70" y1="10" x2="70" y2="35" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+        <line x1="70" y1="105" x2="70" y2="130" stroke="var(--fa-accent, #45443f)" stroke-width="3" stroke-linecap="round" />
+        <circle cx="70" cy="40" r="5" fill="none" stroke="var(--fa-text, #111)" stroke-width="3" />
+        <circle cx="70" cy="100" r="5" fill="none" stroke="var(--fa-text, #111)" stroke-width="3" />
+        <text x="90" y="74" fill="var(--fa-text, #111)" font-size="16" font-weight="bold">I = 0</text>
+      </svg>
+    </div>
+    <p><strong>Open circuit</strong><br />The current through it is always **zero**, while the potential difference across it can take **any value** and depends on the circuit. The resistance is ideally **infinite**.</p>
+  </div>
+</div>
+
+## Measuring voltage and current: voltmeter and ammeter
+
+The two quantities are measured in very different ways because of their nature:
+
+- **Voltage ($V$):** it is measured with an instrument called a "**voltmeter**", connected **in parallel** across the component whose potential difference you want to know, without breaking the circuit.
+- **Current ($I$):** it is measured with an instrument called an "**ammeter**", connected **in series**, that is, by opening the circuit and letting the current flow *through* the instrument.
+
+In practice, the same instrument is used for both measurements: the **multimeter**.
+
+## Electric power ($P$)
+
+**Electric power** expresses how fast energy is converted or dissipated in a circuit. It is measured in **watts (W)** and is linked to voltage and current by:
+
+$$
+P = V \cdot I
+$$
+
+
+If the component is a **resistor**, we can combine power with [Ohm's law](/en/fondamenti/legge-di-ohm/) ($V = R \cdot I$) to get the equivalent expressions for the power dissipated by the resistor:
+
+$$
+P = R \cdot I^2
+\ \ \ \ \text{and} \ \ \ \
+P = \frac{V^2}{R}
+$$
+

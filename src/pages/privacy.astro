@@ -1,0 +1,199 @@
+---
+import PaginaInfo from '../layouts/PaginaInfo.astro';
+import { privacy, dataLunga } from '../dati-privacy';
+
+const { titolare, email, mesiEmail, aggiornamento } = privacy;
+const data = dataLunga(aggiornamento, 'it');
+---
+
+<PaginaInfo titolo="Privacy" descrizione="Che cosa succede ai tuoi dati quando usi Fasorica: nessun cookie, nessuna pubblicità, nessuna registrazione.">
+
+  <header class="pi-testa">
+    <div>
+      <h1>Privacy</h1>
+      <p class="pi-apertura">
+        Qui spiego in parole semplici che cosa succede ai tuoi dati quando usi Fasorica.
+      </p>
+    </div>
+  </header>
+
+  <section class="pi-sezione">
+    <h2>In breve</h2>
+    <div class="pi-testo">
+      <ul>
+        <li>Per usare il sito non devi registrarti e non ti chiedo nessun dato.</li>
+        <li>
+          Non ci sono pubblicità né strumenti che ti seguono da un sito all’altro. Vedo solo numeri
+          complessivi sulle visite (quante, da quali paesi), mai chi sei.
+        </li>
+        <li>
+          Fasorica non usa cookie. Sul tuo dispositivo ricorda soltanto due cose: se preferisci il
+          tema chiaro o scuro e come hai lasciato il menu laterale delle lezioni.
+        </li>
+        <li>Se mi scrivi un’email, uso il tuo indirizzo e il tuo messaggio solo per risponderti.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Quali dati tratto e perché</h2>
+    <div class="pi-testo">
+      <h3>Quando visiti il sito</h3>
+      <p>
+        Fasorica è ospitato da Cloudflare. Ogni volta che apri una pagina, i server di Cloudflare
+        registrano in automatico alcuni dati tecnici: il tuo indirizzo IP, la data e l’ora, la pagina
+        richiesta e il tipo di browser. Servono a far funzionare il sito e a proteggerlo da abusi e
+        attacchi. Non li uso per riconoscerti né per mostrarti pubblicità: guardo soltanto i numeri
+        complessivi che Cloudflare ricava da questi dati (quante visite, da quali paesi), senza
+        sapere chi sei. Cloudflare conserva i dati soltanto per un tempo limitato.
+      </p>
+      <p>
+        Il motivo per cui è lecito trattarli (la «base giuridica») è il mio legittimo interesse a
+        tenere il sito funzionante e sicuro.
+      </p>
+
+      <h3>Quando mi scrivi</h3>
+      <p>
+        Se mi mandi un’email ricevo il tuo indirizzo e tutto ciò che scrivi nel messaggio. Li uso
+        solo per risponderti e, se hai segnalato un errore, per correggerlo. Li conservo al massimo{' '}
+        {mesiEmail} mesi dall’ultimo messaggio, poi li cancello.
+      </p>
+      <p>
+        Il motivo è che mi hai scritto tu e vuoi una risposta: è un legittimo interesse di tutti e
+        due. Scrivermi è facoltativo, e se non lo fai puoi usare tutto il sito senza problemi. Per
+        fare una domanda di elettronica basta la domanda: cognome, scuola o numero di telefono non
+        servono, quindi non scriverli.
+      </p>
+
+      <h3>Che cosa non faccio</h3>
+      <p>
+        Non uso i tuoi dati per profilarti, non prendo decisioni automatiche su di te e non li vendo
+        né li cedo a nessuno. Non c’è nessun account da creare e nessun modulo da compilare.
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Cookie e memoria del browser</h2>
+    <div class="pi-testo">
+      <p>
+        Fasorica non usa cookie. Salva però due piccole informazioni nella memoria del tuo browser
+        (si chiama «web storage» ed è simile ai cookie) per funzionare come ti aspetti:
+      </p>
+
+      <h3><code>starlight-theme</code></h3>
+      <p>
+        Ricorda se hai scelto il tema chiaro o scuro. Viene salvata solo quando premi il pulsante
+        del tema e resta finché non la cancelli dal browser.
+      </p>
+
+      <h3><code>sl-sidebar-state</code></h3>
+      <p>
+        Ricorda quali parti del menu laterale delle lezioni erano aperte e a che punto eri nello
+        scorrimento. Sparisce da sola quando chiudi la scheda.
+      </p>
+
+      <p>
+        Queste informazioni restano sul tuo dispositivo: non vengono inviate a me né ad altri e non
+        servono a riconoscerti. Sono strumenti tecnici necessari al funzionamento, per questo non
+        c’è nessun banner da accettare. Puoi cancellarle quando vuoi dalle impostazioni del browser.
+      </p>
+      <p>
+        Tutto ciò che vedi (caratteri, immagini, formule, simulazioni) arriva dal sito stesso: non
+        carico video, font o pubblicità da altri siti. Anche la ricerca nel sito funziona nel tuo
+        browser, senza servizi esterni.
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Chi riceve i dati</h2>
+    <div class="pi-testo">
+      <p>
+        I dati tecnici delle visite sono gestiti da Cloudflare, Inc., che ospita il sito. Le email
+        inviate a {email} passano da Cloudflare (servizio Email Routing), che le inoltra a Gmail, il
+        servizio di posta di Google, dove le ricevo e le conservo. Cloudflare dichiara di non
+        conservare né leggere le email che inoltra. Non do i tuoi dati a nessun altro.
+      </p>
+      <p>
+        Cloudflare e Google sono aziende statunitensi, quindi i dati possono essere trattati anche
+        negli Stati Uniti. Entrambe aderiscono al Data Privacy Framework tra Unione europea e Stati
+        Uniti, e Cloudflare usa anche le clausole contrattuali standard approvate dalla Commissione
+        europea: servono a proteggere i dati anche fuori dall’UE.
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>I tuoi diritti</h2>
+    <div class="pi-testo">
+      <p>
+        Puoi chiedermi in qualsiasi momento di farti sapere quali dati ho su di te, di correggerli,
+        di cancellarli, di limitarne l’uso o di opporti a come li uso. Basta scrivere a{' '}
+        <a href={`mailto:${email}`}>{email}</a>: ti rispondo entro un mese.
+      </p>
+      <p>
+        Se pensi che i tuoi dati non siano trattati correttamente puoi anche fare reclamo al{' '}
+        <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>,
+        l’autorità italiana che vigila sulla privacy.
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Se sei minorenne</h2>
+    <div class="pi-testo">
+      <p>
+        Fasorica è pensato anche per studenti delle superiori, quindi ho cercato di tenere i dati al
+        minimo indispensabile.
+      </p>
+      <ul>
+        <li>Puoi usare tutto il sito a qualsiasi età, senza registrarti e senza dire chi sei.</li>
+        <li>
+          Non ti chiedo quanti anni hai e non raccolgo dati per mostrarti pubblicità o per profilarti.
+        </li>
+        <li>
+          Se hai meno di 14 anni e vuoi scrivermi, ti consiglio di dirlo a un genitore o a un adulto
+          di cui ti fidi.
+        </li>
+        <li>
+          Se sei un genitore e vuoi che cancelli un messaggio inviato da tuo figlio o da tua figlia,
+          scrivimi e lo faccio.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Link ad altri siti</h2>
+    <div class="pi-testo">
+      <p>
+        Alcune lezioni rimandano ad altri siti: per esempio a Wikipedia, a Wikimedia Commons per i
+        crediti delle immagini e a Creative Commons per le licenze. Quando li apri valgono le loro
+        regole sulla privacy, non queste.
+      </p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Modifiche</h2>
+    <div class="pi-testo">
+      <p>
+        Se qualcosa cambia, per esempio se un giorno aggiungessi pubblicità o strumenti per
+        analizzare le visite, aggiorno questa pagina e la data qui sotto.
+      </p>
+      <p>Ultimo aggiornamento: {data}.</p>
+    </div>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Titolare del trattamento</h2>
+    <div class="pi-testo">
+      <p>
+        {titolare}.
+      </p>
+      <p>Per qualsiasi domanda sui tuoi dati scrivimi a <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+  </section>
+
+</PaginaInfo>

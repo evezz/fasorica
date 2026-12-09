@@ -1,0 +1,325 @@
+/* =========================================================
+   FASORICA — PAGINE DEL SITO (Chi sono, Contatti, Privacy)
+   ========================================================= */
+
+:root {
+  --pi-page: #f3f1ec;
+  --pi-sheet: #faf9f6;
+  --pi-ink: #252525;
+  --pi-muted: #5f5d58;
+  --pi-rule: #dedbd4;
+  --pi-graphite: #45443f;
+  --pi-signal: #1e40af;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  background: var(--pi-sheet);
+  color: var(--pi-ink);
+
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--pi-signal);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pi-signal);
+  outline-offset: 3px;
+}
+
+.pi,
+.pi-piede-interno {
+  width: min(66rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.pi {
+  flex: 1;
+  padding: 5rem 0 4rem;
+}
+
+
+/* ---------- apertura ---------- */
+
+.pi-testa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+  align-items: center;
+  gap: 3rem;
+
+  padding-bottom: 3.5rem;
+}
+
+.pi-testa > :only-child {
+  grid-column: 1 / -1;
+}
+
+.pi-testa h1 {
+  margin: 0;
+
+  font-size: clamp(3.25rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.pi-apertura {
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+
+  color: var(--pi-muted);
+
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+
+/* ---------- sezioni: titolo a sinistra, testo a destra ---------- */
+
+.pi-sezione {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem 3rem;
+
+  padding: 3rem 0;
+
+  border-top: 1px solid var(--pi-rule);
+}
+
+.pi-sezione h2 {
+  margin: 0;
+
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.pi-testo {
+  max-width: 40rem;
+}
+
+.pi-testo > :first-child {
+  margin-top: 0;
+}
+
+.pi-testo > :last-child {
+  margin-bottom: 0;
+}
+
+/* sottotitoli, elenchi e nomi tecnici nei testi lunghi (Privacy) */
+
+.pi-testo h3 {
+  margin: 2rem 0 0.25rem;
+
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.pi-testo h3 + p {
+  margin-top: 0;
+}
+
+.pi-testo ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.pi-testo li + li {
+  margin-top: 0.6rem;
+}
+
+.pi-testo code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+
+/* ---------- elenco di voci ---------- */
+
+.pi-voci {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.pi-voci li + li {
+  margin-top: 2rem;
+}
+
+.pi-voci h3 {
+  margin: 0 0 0.25rem;
+
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.pi-voci p {
+  margin: 0;
+
+  color: var(--pi-muted);
+}
+
+.pi-voci a {
+  display: inline-block;
+  margin-top: 0.4rem;
+
+  font-weight: 600;
+}
+
+
+/* ---------- indirizzo email ---------- */
+
+.pi-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+
+  padding: 3rem 0 3.5rem;
+
+  border-top: 1px solid var(--pi-rule);
+}
+
+.pi-indirizzo {
+  font-size: clamp(1.7rem, 7.2vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--pi-rule);
+}
+
+.pi-indirizzo:hover {
+  text-decoration-color: currentColor;
+}
+
+
+/* ---------- pulsanti ---------- */
+
+.pi-pulsante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+
+  color: var(--pi-ink);
+  background: transparent;
+
+  border: 1px solid var(--pi-rule);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.pi-pulsante:hover {
+  color: var(--pi-ink);
+  background: var(--pi-page);
+}
+
+.pi-pulsante.pieno {
+  color: #fff;
+  background: var(--pi-ink);
+  border-color: var(--pi-ink);
+}
+
+.pi-pulsante.pieno:hover {
+  color: #fff;
+  background: var(--pi-graphite);
+}
+
+.pi-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  padding-top: 3rem;
+
+  border-top: 1px solid var(--pi-rule);
+}
+
+
+/* ---------- piè di pagina ---------- */
+
+.pi-piede {
+  background: var(--pi-page);
+  border-top: 1px solid var(--pi-rule);
+}
+
+.pi-piede-interno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+
+  padding: 1.75rem 0;
+
+  color: var(--pi-muted);
+  font-size: 0.875rem;
+}
+
+.pi-piede a {
+  text-decoration: none;
+}
+
+
+/* ---------- schermi stretti ---------- */
+
+@media (max-width: 50rem) {
+  .pi {
+    padding-top: 3rem;
+  }
+
+  .pi-testa {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .pi-apertura {
+    font-size: 1.15rem;
+  }
+
+  .pi-sezione {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.25rem 0;
+  }
+}

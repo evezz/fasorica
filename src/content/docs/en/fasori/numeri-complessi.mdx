@@ -1,0 +1,146 @@
+---
+title: Complex numbers for electronics
+description: Rectangular, polar and exponential representation of complex numbers, conversions and algebraic operations for the analysis of AC circuits.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+import SimulatoreComplessi from '../../../../components/SimulatoreComplessi.astro';
+
+When studying circuits in **sinusoidal steady state**, complex numbers are the fundamental mathematical tool for packing both the **amplitude** and the **phase** of an electrical quantity (voltage or current) into a single algebraic object.
+On this page we see how to represent a complex number in several equivalent forms, how to convert between them and how to carry out the basic algebraic operations.
+
+## The imaginary unit in electronics ($j$)
+The imaginary unit is a mathematical concept born from the need to solve algebraic equations that have no real solutions. In particular, the imaginary unit $j$ is defined as the square root of $-1$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size: 1.25rem;">
+$$
+\boxed{j = \sqrt{-1}} \quad \text{with} \quad \boxed{j^2 = -1}
+$$
+</div>
+
+> In mathematics the imaginary unit is traditionally written $i$. Electrical and electronic engineering use $j$ to avoid any confusion with the instantaneous current $i(t)$:
+
+Multiplying a vector or a phasor by $j$ in the complex plane is mathematically the same as **rotating it by $90^\circ$ ($\frac{\pi}{2}\text{ rad}$) counterclockwise**.
+
+## Complex numbers and how to represent them
+
+Complex numbers are made of a real part and an imaginary part, and in electronics they are used to represent sinusoidal quantities (voltages and currents) in AC circuits.
+They can be drawn on the **complex plane** (where the horizontal axis is the real part $\text{Re}$ and the vertical axis the imaginary part $\text{Im}$) in several equivalent forms.
+
+### 1. Rectangular form
+It writes the complex number by showing its real and imaginary parts:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size: 1.2rem;">
+$$
+Z = a + jb
+$$
+</div>
+
+*   **$a = \text{Re}\{Z\}$**: real part (in electronics associated with **resistive** components $R$).
+*   **$b = \text{Im}\{Z\}$**: imaginary part (in electronics associated with **reactive** components $X$, such as inductances or capacitances).
+
+
+### 2. Polar form
+It describes the complex number through its **magnitude** (distance from the origin) and its **phase** (angle from the real axis):
+
+<div style="text-align: center; margin: 1.25rem 0; font-size: 1.2rem;">
+$$
+Z = |Z| \cdot e^{j\theta}
+$$
+</div>
+
+* $|Z|$ = magnitude of the complex number (in electronics associated with the **amplitude** of the sinusoidal quantity).
+* $\theta$ = phase of the complex number (in electronics associated with the **phase shift** of the sinusoidal quantity).
+
+> For simplicity, the polar form is often written as $Z = |Z| \angle \theta$.
+
+## Interactive complex plane simulator
+<SimulatoreComplessi />
+
+## Converting between the two forms
+
+### 1. From rectangular to polar form
+
+Given $a$ and $b$, we want the magnitude $|Z|$ and the phase $\theta$
+$$
+a + jb \longrightarrow |Z|e^{j\theta}
+$$
+
+#### Step 1: the magnitude $|Z|$
+
+
+Applying **Pythagoras' theorem** to the right triangle:
+
+$$
+|Z|^2 = a^2 + b^2 \implies \boxed{|Z| = \sqrt{a^2 + b^2}}
+$$
+
+#### Step 2: the phase $\theta$
+From the definition of the tangent ($\tan\theta = \frac{\text{opposite side}}{\text{adjacent side}} = \frac{b}{a}$), we apply the arctangent:
+
+$$
+\theta = \arctan\left(\frac{b}{a}\right)
+$$
+
+> **⚠︎ An essential note on quadrants:**
+> Since $\arctan$ only returns values in the interval $(-90^\circ, +90^\circ)$, to get the correct angle in all $4$ quadrants you have to look at the signs of $a$ and $b$ (or use the function $\text{atan2}(b, a)$):
+>
+> *   **Quadrant $I$ ($a > 0, b \ge 0$):** $\theta = \arctan\left(\frac{b}{a}\right)$
+> *   **Quadrant $II$ ($a < 0, b \ge 0$):** $\theta = \arctan\left(\frac{b}{a}\right) + 180^\circ$
+> *   **Quadrant $III$ ($a < 0, b < 0$):** $\theta = \arctan\left(\frac{b}{a}\right) - 180^\circ$
+> *   **Quadrant $IV$ ($a > 0, b < 0$):** $\theta = \arctan\left(\frac{b}{a}\right)$
+
+---
+
+### 2. From polar to rectangular form
+
+Given the magnitude $|Z|$ and the angle $\theta$, we want the real part $a$ and the imaginary part $b$:
+$$
+|Z|e^{j\theta} \longrightarrow a + jb   
+$$
+
+#### Step 1: the real part $a$
+The real part is the projection of the hypotenuse $|Z|$ on the horizontal axis (through the cosine):
+
+$$
+\boxed{a = |Z| \cos\theta}
+$$
+
+#### Step 2: the imaginary part $b$
+The imaginary part is the projection of the hypotenuse $|Z|$ on the vertical axis (through the sine):
+
+$$
+\boxed{b = |Z| \sin\theta}
+$$
+
+#### Direct proof with Euler's formula
+Substituting **Euler's identity** $e^{j\theta} = \cos\theta + j\sin\theta$ into the exponential form gives back the rectangular expression immediately:
+
+$$
+Z = |Z| \cdot e^{j\theta} = |Z|(\cos\theta + j\sin\theta) = \underbrace{|Z|\cos\theta}_{a} + j \underbrace{|Z|\sin\theta}_{b} = a + jb
+$$
+
+## Basic operations
+
+Choosing the right form makes circuit algebra much easier. We may have to add and subtract complex numbers (for example when applying Kirchhoff's laws), or multiply and divide them (for example when applying Ohm's law). In general:
+
+#### Addition and subtraction: use rectangular form
+Add or subtract the real parts and the imaginary parts separately:
+
+$$
+(a_1 + jb_1) \pm (a_2 + jb_2) = (a_1 \pm a_2) + j(b_1 \pm b_2)
+$$
+
+#### Multiplication and division: use polar form
+*   **Multiplication:** multiply the magnitudes and **add** the phases.
+    $$
+    Z_1 \cdot Z_2 = (|Z_1| \cdot |Z_2|) \angle (\theta_1 + \theta_2)
+    $$
+*   **Division:** divide the magnitudes and **subtract** the phases.
+    $$
+    \frac{Z_1}{Z_2} = \left(\frac{|Z_1|}{|Z_2|}\right) \angle (\theta_1 - \theta_2)
+    $$
+
+> **✐ Rule of thumb**: to add two complex numbers given in polar form, it is best to convert them to rectangular form first, as shown [above](/en/fasori/numeri-complessi/#2-from-polar-to-rectangular-form), and then add.
+To multiply or divide two complex numbers given in rectangular form, it is best to convert them to polar form first, as shown [above](/en/fasori/numeri-complessi/#1-from-rectangular-to-polar-form), and then multiply or divide.
+Yes, it is a lot of maths, but this is the simplest way ☺

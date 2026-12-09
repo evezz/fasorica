@@ -1,12 +1,17 @@
 ---
 import '../styles/home.css';
 import Navbar from '../components/Navbar.astro';
+import ScriptTema from '../components/ScriptTema.astro';
+import LinguaAlternative from '../components/LinguaAlternative.astro';
 ---
 
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <ScriptTema />
+    <LinguaAlternative />
     <title>Fasorica</title>
 
     <meta
@@ -29,7 +34,7 @@ import Navbar from '../components/Navbar.astro';
       />
 
       <div class="hero-content">
-        <h1>Biblioteca digitale<br />di elettronica ed elettrotecnica.</h1>
+        <h1>Biblioteca digitale<br />di elettronica e di circuiti.</h1>
 
         <p class="subtitle">
           Lezioni, appunti e strumenti interattivi per capire

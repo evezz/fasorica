@@ -1,0 +1,332 @@
+---
+title: Exercises - Frequency response and passive filters
+description: Exercises
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects some worked exercises on frequency response, transfer functions, Bode plots and passive filters.
+
+See the theory lessons ([passive RC filters](/en/frequenza/filtri-rc/), [transfer function](/en/frequenza/funzione-di-trasferimento/) and [Bode plot](/en/frequenza/bode/)) for the formulas and explanations. On this page we simply work through some practical exercises.
+
+The Bode plots drawn here are asymptotic, that is, made of straight segments, as is usually done to simplify the drawing. The exact plots are "softer" and curved, but the overall behaviour is the same.
+
+## Exercise 4.1
+Draw the Bode plot of the following transfer function:
+
+<div className="formula-numerata">
+$$
+H(j\omega) = \overset{\text{①}}{-10}\ \frac{\overset{\text{②}}{j\omega R_1 C_1}}{\underset{\text{③}}{1+j\omega(R_1+R_2)C_1}}
+$$
+</div>
+with $R_1 = 1\, \text{k}\Omega$, $R_2 = 99\, \text{k}\Omega$, $C_1 = 10\, \text{nF}$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    To draw the Bode plot we analyse the frequency behaviour of each factor of the function. The plot is then the sum of all the contributions.
+    * ① **Constant $k = -10$**: it does not depend on frequency, and we plot it on the magnitude graph in decibels: $20\log(10)=20\, \text{dB}$. On the phase graph it is again a constant: $-180^\circ$ (because the minus sign inverts the phase).
+    * ② **Zero at the origin**: this term is a zero at the origin and it crosses $0\, \text{dB}$ at $\omega_z = \frac{1}{R_1C_1} = 10^5\, \frac{\text{rad}}{\text{s}}$. The magnitude rises at $20\, \text{dB/dec}$ (passing through zero at $\omega_z$) and the phase is constant at $90^\circ$.
+    * ③ **Pole not at the origin**: this term is a pole at angular frequency $\omega_p = \frac{1}{(R_1+R_2)C_1} = 10^3\, \frac{\text{rad}}{\text{s}}$. The magnitude is zero up to $\omega_p$, then falls at $20\, \text{dB/dec}$, while the phase is constant at $0^\circ$ up to $\omega_p/10$, then falls by $45^\circ$ per decade (reaching $-90^\circ$ from $10\,\omega_p$ onwards).
+
+    * **Bode plot**:
+        <Figura src="/images/circuiti/bode-es1-diagrammi-en.svg" alt="Bode magnitude and phase plot of exercise 4.1" larghezza='40rem'>
+            Exercise 4.1: Bode plot of $H(j\omega)$. The dashed lines are the contributions ①, ② and ③, the solid blue line is their sum, that is, the final plot.
+        </Figura>
+
+                The magnitude in dB is the sum of the three contributions. Up to $\omega_p = 10^3\, \text{rad/s}$ it equals $20 + 20\log\dfrac{\omega}{\omega_z} + 0$ and rises at $20\, \text{dB/dec}$. At $\omega_p$ it equals $20 - 40 + 0 = -20\, \text{dB}$. Then pole ③ falls at $20\, \text{dB/dec}$ and cancels the rise of zero ②, so the sum stays flat at $-20\, \text{dB}$. For the phase, the negative constant ① contributes $-180^\circ$ (the same angle as $+180^\circ$), the zero at the origin ② contributes $+90^\circ$ and pole ③ an angle from $0^\circ$ to $-90^\circ$. The sum is $-90^\circ$ up to $\omega_p/10$, falls by $45^\circ$ per decade (it is $-135^\circ$ at $\omega_p$) and reaches $-180^\circ$ from $10\,\omega_p$.
+</div>
+</details>
+
+
+## Exercise 4.2
+{/*
+  DISEGNO bode-es2.svg: filtro RL (passa-alto), una sola maglia con l'uscita ai capi dell'induttore
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro) vin(t), con il + in alto.
+  - Dal + del generatore un filo orizzontale verso destra, con il resistore R = 100 Ω in serie.
+  - A destra di R c'è il nodo di uscita (un pallino). Da quel nodo un filo scende in verticale e porta l'induttore L = 1 mH, che arriva al filo inferiore.
+  - Filo inferiore continuo dal generatore fino sotto L, con il simbolo di massa sotto il generatore.
+  - Dal nodo di uscita un breve filo verso destra termina in un cerchietto (terminale aperto). Un altro breve filo parte dal filo inferiore e termina in un secondo cerchietto: uscita a vuoto.
+  - Da segnare: vin accanto al generatore (freccia verso l'alto, + in alto) e vout ai capi di L (freccia verso l'alto, + sul nodo di uscita).
+  - È lo stesso schema dell'esercizio 4.2 con L al posto di C.
+*/}
+  <Figura src="/images/circuiti/bode-es2.svg" alt="Bode plots - Exercise 2" larghezza='30rem'>
+    Exercise 4.2.
+  </Figura>
+The circuit in the figure is fed by a sinusoidal source $v_{\text{in}}(t)$ and the output, taken across the inductor, is left unloaded. With $R = 100\, \Omega$ and $L = 1\, \text{mH}$:
+1. derive the transfer function $H(j\omega) = \dfrac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}}$ and write it in the form suited to the Bode plot;
+2. draw the Bode plots of the magnitude (in dB) and of the phase;
+3. find the angular frequency at which the output signal is attenuated by $20\, \text{dB}$, first from the plot and then with the exact calculation.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Transfer function**:
+        The procedure is the same as in the previous exercise, with the impedance of the inductor $Z_L = j\omega L$ in place of that of the capacitor. The output is across $L$, so the divider gives:
+        $$
+        H(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{Z_L}{R + Z_L} = \frac{j\omega L}{R + j\omega L}
+        $$
+        To bring the function to the form with a $1$ in the denominator, we divide numerator and denominator by $R$:
+        $$
+        \boxed{H(j\omega) = \frac{j\omega \dfrac{L}{R}}{1 + j\omega \dfrac{L}{R}}}
+        $$
+    * **Form for the Bode plot**:
+        The ratio $\dfrac{L}{R} = \dfrac{10^{-3}\, \text{H}}{100\, \Omega} = 10^{-5}\, \text{s}$ appears in both terms. With the factors numbered:
+        <div className="formula-numerata">
+        $$
+        H(j\omega) = \overset{\text{①}}{1}\ \frac{\overset{\text{②}}{j\omega \dfrac{L}{R}}}{\underset{\text{③}}{1 + j\omega \dfrac{L}{R}}}
+        $$
+        </div>
+    * ①**Constant $k = 1$**: $0\, \text{dB}$ and phase $0^\circ$. It does not change the plot.
+    * ②**Zero at the origin**: comparing $j\omega \dfrac{L}{R}$ with $\dfrac{j\omega}{\omega_z}$ we find the angular frequency at which its magnitude is $0\, \text{dB}$ (that is $1$):
+        $$
+        \omega_z = \frac{R}{L} = \frac{100}{10^{-3}} = 10^5\, \frac{\text{rad}}{\text{s}}
+        $$
+        It rises at $20\, \text{dB/dec}$ and has a constant phase of $+90^\circ$.
+    * ③**Pole**: comparing $1 + j\omega \dfrac{L}{R}$ with $1 + \dfrac{j\omega}{\omega_p}$:
+        $$
+        \omega_p = \frac{R}{L} = 10^5\, \frac{\text{rad}}{\text{s}}
+        \qquad\Longrightarrow\qquad
+        f_p = \frac{\omega_p}{2\pi} = 15.9\, \text{kHz}
+        $$
+        The zero at the origin and the pole fall at the **same angular frequency**, $10^5\, \text{rad/s}$.
+    * **Magnitude plot**:
+        Up to $10^5\, \text{rad/s}$ pole ③ is at $0\, \text{dB}$ and the magnitude coincides with that of zero ②: a straight line rising at $20\, \text{dB/dec}$ and reaching $0\, \text{dB}$ exactly at $10^5\, \text{rad/s}$ (so it is $-20\, \text{dB}$ at $10^4\, \text{rad/s}$ and $-40\, \text{dB}$ at $10^3\, \text{rad/s}$). From $10^5\, \text{rad/s}$ onwards the pole falls at $20\, \text{dB/dec}$ and exactly cancels the rise of the zero: the total slope is zero and the magnitude stays at $0\, \text{dB}$. The circuit blocks low frequencies and lets high ones through: it is a **high-pass** filter.
+    * **Phase plot**:
+        Zero ② contributes a constant $+90^\circ$. Pole ③ is at $0^\circ$ up to $\omega_p/10 = 10^4\, \text{rad/s}$, then falls by $45^\circ$ per decade down to $-90^\circ$ at $10\,\omega_p = 10^6\, \text{rad/s}$. The sum is therefore $+90^\circ$ up to $10^4\, \text{rad/s}$, then falls by $45^\circ$ per decade, is $+90^\circ - 45^\circ = +45^\circ$ at $10^5\, \text{rad/s}$ and reaches $0^\circ$ at $10^6\, \text{rad/s}$, where it stays.
+    
+    * **Bode plots**:
+        <Figura src="/images/circuiti/bode-es2-diagrammi-en.svg" alt="Bode magnitude and phase plots of the high-pass RL filter, exercise 4.2" larghezza='40rem'>
+            Exercise 4.2: Bode plots of $H(j\omega)$. The dashed lines are the contributions ①, ② and ③, the solid blue line is their sum, that is, the final plot.
+        </Figura>
+ 
+    * **$20\, \text{dB}$ attenuation from the plot**:
+        For $\omega < \omega_p$ the magnitude is that of the zero, which rises by $20\, \text{dB}$ every decade and reaches $0\, \text{dB}$ at $\omega_p$. To be $20\, \text{dB}$ below $0\, \text{dB}$ we have to go down one decade:
+        $$
+        \omega \simeq \frac{\omega_p}{10} = 10^4\, \frac{\text{rad}}{\text{s}}
+        \qquad\Longrightarrow\qquad
+        f \simeq 1.6\, \text{kHz}
+        $$
+    * **Exact calculation**:
+        Let $x = \omega \dfrac{L}{R}$, so that $|H| = \dfrac{x}{\sqrt{1 + x^2}}$. An attenuation of $20\, \text{dB}$ means $|H| = 10^{-20/20} = 0.1$:
+        $$
+        \frac{x}{\sqrt{1 + x^2}} = 0.1
+        \quad\Longrightarrow\quad
+        x^2 = 0.01\,(1 + x^2)
+        \quad\Longrightarrow\quad
+        0.99\, x^2 = 0.01
+        \quad\Longrightarrow\quad
+        x = \sqrt{\frac{0.01}{0.99}} = 0.1005
+        $$
+        $$
+        \boxed{\omega = x\, \frac{R}{L} = 0.1005 \cdot 10^5 = 1.005 \cdot 10^4\, \frac{\text{rad}}{\text{s}}}
+        $$
+        The plot gives the result with an error of $0.5\,\%$.
+
+    > **Note**: the behaviour can also be understood from the circuit. At low frequency the inductor behaves like a short circuit ($Z_L = j\omega L \to 0$) and the voltage across it vanishes, so the magnitude falls. At high frequency the inductor is like an open circuit ($Z_L \to \infty$), the whole voltage drops across it (because no current flows in $R$) and $|H| \to 1$, that is $0\, \text{dB}$.
+</div>
+</details>
+
+## Exercise 4.3
+{/*
+  DISEGNO bode-es3.svg: rete RC con un ramo serie R2-C a massa
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro) vin(t), con il + in alto.
+  - Dal + del generatore un filo orizzontale verso destra, con il resistore R1 = 90 kΩ in serie.
+  - A destra di R1 c'è il nodo di uscita (un pallino). Da quel nodo un filo scende in verticale e porta, uno sotto l'altro, il resistore R2 = 10 kΩ e il condensatore C = 100 nF, in serie. C arriva al filo inferiore.
+  - Filo inferiore continuo dal generatore fino sotto C, con il simbolo di massa sotto il generatore.
+  - Dal nodo di uscita un breve filo verso destra termina in un cerchietto (terminale aperto). Un altro breve filo parte dal filo inferiore e termina in un secondo cerchietto: uscita a vuoto.
+  - Da segnare: vin accanto al generatore (freccia verso l'alto, + in alto) e vout ai capi della serie R2-C (freccia verso l'alto, + sul nodo di uscita).
+*/}
+  <Figura src="/images/circuiti/bode-es3.svg" alt="Bode plots - Exercise 3" larghezza='30rem'>
+    Exercise 4.3.
+  </Figura>
+The circuit in the figure is fed by a sinusoidal source $v_{\text{in}}(t)$ and the output, taken across the series of $R_2$ and $C$, is left unloaded. With $R_1 = 90\, \text{k}\Omega$, $R_2 = 10\, \text{k}\Omega$ and $C = 100\, \text{nF}$:
+1. derive the transfer function $H(j\omega) = \dfrac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}}$ and write it in the form suited to the Bode plot, identifying the zero and the pole;
+2. draw the Bode plots of the magnitude (in dB) and of the phase;
+3. check the values of the magnitude at very low and very high frequency by reasoning directly on the circuit.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Transfer function**:
+        The branch going to ground is the series of $R_2$ and $C$, with impedance:
+        $$
+        Z_2 = R_2 + \frac{1}{j\omega C}
+        $$
+        The output is taken across this branch, so again we have a voltage divider, with $R_1$ on top and $Z_2$ at the bottom:
+        $$
+        H(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{Z_2}{R_1 + Z_2} = \frac{R_2 + \dfrac{1}{j\omega C}}{R_1 + R_2 + \dfrac{1}{j\omega C}}
+        $$
+        We multiply numerator and denominator by $j\omega C$ to remove the fraction:
+        $$
+        \boxed{H(j\omega) = \frac{j\omega R_2 C + 1}{j\omega (R_1 + R_2) C + 1} = \frac{1 + j\omega R_2 C}{1 + j\omega (R_1 + R_2) C}}
+        $$
+    * **Form for the Bode plot**:
+        We compute the two products that appear: $R_2 C = 10^4 \cdot 10^{-7} = 10^{-3}\, \text{s}$ and $(R_1 + R_2)\, C = 10^5 \cdot 10^{-7} = 10^{-2}\, \text{s}$. With the factors numbered:
+        <div className="formula-numerata">
+        $$
+        H(j\omega) = \overset{\text{①}}{1}\ \frac{\overset{\text{②}}{1 + j\omega R_2 C}}{\underset{\text{③}}{1 + j\omega (R_1 + R_2) C}}
+        $$
+        </div>
+    * ①**Constant $k = 1$**: $0\, \text{dB}$ and phase $0^\circ$. It does not change the plot.
+    * ②**Zero**: comparing $1 + j\omega R_2 C$ with $1 + \dfrac{j\omega}{\omega_z}$:
+        $$
+        \omega_z = \frac{1}{R_2 C} = \frac{1}{10^{-3}} = 10^3\, \frac{\text{rad}}{\text{s}}
+        $$
+    * ③**Pole**: comparing $1 + j\omega (R_1 + R_2)\, C$ with $1 + \dfrac{j\omega}{\omega_p}$:
+        $$
+        \omega_p = \frac{1}{(R_1 + R_2)\, C} = \frac{1}{10^{-2}} = 10^2\, \frac{\text{rad}}{\text{s}}
+        $$
+        The pole comes *before* the zero ($10^2 < 10^3\, \text{rad/s}$), because its time constant, $(R_1 + R_2)\, C$, is larger than that of the zero, $R_2 C$.
+    * **Magnitude plot**:
+        Term ① does not count. Let's follow the two contributions as $\omega$ increases:
+        * up to $\omega_p = 10^2\, \text{rad/s}$ both are at $0\, \text{dB}$: the magnitude is flat at $0\, \text{dB}$;
+        * between $10^2$ and $10^3\, \text{rad/s}$ only the pole is active, and it falls at $20\, \text{dB/dec}$: in one decade the magnitude reaches $-20\, \text{dB}$;
+        * from $\omega_z = 10^3\, \text{rad/s}$ onwards the zero rises at $20\, \text{dB/dec}$ and cancels the fall of the pole: the total slope is zero and the magnitude stays flat at $-20\, \text{dB}$.
+
+        The plot is a downward "step" of $20\, \text{dB}$: an attenuation $\dfrac{\omega_p}{\omega_z} = \dfrac{1}{10}$, that is $20\log_{10}\dfrac{1}{10} = -20\, \text{dB}$.
+    * **Phase plot**:
+        Pole ③ falls from $0^\circ$ to $-90^\circ$ between $\omega_p/10 = 10\, \text{rad/s}$ and $10\,\omega_p = 10^3\, \text{rad/s}$. Zero ② rises from $0^\circ$ to $+90^\circ$ between $\omega_z/10 = 10^2\, \text{rad/s}$ and $10\,\omega_z = 10^4\, \text{rad/s}$. We add the two trends over the various intervals:
+        * up to $10\, \text{rad/s}$ the phase is $0^\circ$;
+        * between $10$ and $10^2\, \text{rad/s}$ only the pole changes: the phase falls by $45^\circ$ per decade and reaches $-45^\circ$;
+        * between $10^2$ and $10^3\, \text{rad/s}$ the pole keeps falling by $45^\circ$ per decade but the zero now rises by $45^\circ$ per decade: the two effects cancel and the phase stays at $-45^\circ$ (indeed at $10^3\, \text{rad/s}$ we have $-90^\circ$ from the pole $+ 45^\circ$ from the zero);
+        * between $10^3$ and $10^4\, \text{rad/s}$ the pole is fixed at $-90^\circ$ and only the zero changes: the phase rises by $45^\circ$ per decade and goes back to $0^\circ$;
+        * from $10^4\, \text{rad/s}$ onwards the phase is $0^\circ$ again.
+
+        The phase is always negative (the output *lags* the input), which is why this network is also called a *lag network*.
+    
+    * **Bode plots**:
+        <Figura src="/images/circuiti/bode-es3-diagrammi-en.svg" alt="Bode magnitude and phase plots of the lag network, exercise 4.3" larghezza='40rem'>
+            Exercise 4.3: Bode plots of $H(j\omega)$. The dashed lines are the contributions ①, ② and ③, the solid blue line is their sum, that is, the final plot.
+        </Figura>
+     
+    * **Check on the circuit**:
+        At very low frequency the capacitor behaves like an open circuit ($Z_C \to \infty$): no current flows in the output branch, there is no voltage drop across $R_1$ and $\mathbf{V}_{\text{out}} = \mathbf{V}_{\text{in}}$, that is $|H| = 1 = 0\, \text{dB}$, as in the plot. At very high frequency the capacitor behaves like a short circuit ($Z_C \to 0$): the circuit becomes a simple resistive divider between $R_1$ and $R_2$:
+        $$
+        |H| = \frac{R_2}{R_1 + R_2} = \frac{10}{100} = 0.1
+        \qquad\Longrightarrow\qquad
+        20\log_{10}(0.1) = -20\, \text{dB}
+        $$
+        The value agrees with that of the plot.
+
+    > **Note**: in the asymptotic plot the minimum phase is $-45^\circ$. The exact value is larger in absolute value. When pole and zero are close (here they are only one decade apart), the phase plot is less accurate than the magnitude plot.
+</div>
+</details>
+
+## Exercise 4.4
+{/*
+  DISEGNO bode-es4.svg: circuito RLC serie, con l'uscita ai capi del resistore
+  - Lato sinistro: generatore di tensione sinusoidale (cerchio con una "~" dentro) vin(t), con il + in alto.
+  - Lato superiore, da sinistra a destra: induttore L = 1 mH e condensatore C = 1 µF in serie, collegati al generatore.
+  - Lato destro: dopo C, un filo scende in verticale e porta il resistore R = 1 kΩ, che arriva al filo inferiore. Il nodo fra C e R è il nodo di uscita (un pallino).
+  - Filo inferiore continuo dal generatore fino sotto R, con il simbolo di massa sotto il generatore.
+  - Dal nodo di uscita un breve filo verso destra termina in un cerchietto (terminale aperto). Un altro breve filo parte dal filo inferiore e termina in un secondo cerchietto: uscita a vuoto.
+  - Da segnare: vin accanto al generatore (freccia verso l'alto, + in alto) e vout ai capi di R (freccia verso l'alto, + sul nodo di uscita).
+*/}
+  <Figura src="/images/circuiti/bode-es4.svg" alt="Bode plots - Exercise 4" larghezza='35rem'>
+    Exercise 4.4.
+  </Figura>
+The circuit in the figure is a series RLC circuit fed by a sinusoidal source $v_{\text{in}}(t)$. The output is taken across the resistor and left unloaded. With $R = 1\, \text{k}\Omega$, $L = 1\, \text{mH}$ and $C = 1\, \mu\text{F}$:
+1. derive the transfer function $H(j\omega) = \dfrac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}}$;
+2. write the denominator, which is of second degree, as the product of two first-degree factors, and obtain the form suited to the Bode plot;
+3. draw the Bode plots of the magnitude (in dB) and of the phase;
+4. check the result at the angular frequency $\omega_0 = \dfrac{1}{\sqrt{LC}}$, reasoning directly on the circuit.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Transfer function**:
+        The three components are in series, so their total impedance is $Z = R + j\omega L + \dfrac{1}{j\omega C}$. The output is across $R$ and is a voltage divider:
+        $$
+        H(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{R}{R + j\omega L + \dfrac{1}{j\omega C}}
+        $$
+        We multiply numerator and denominator by $j\omega C$:
+        $$
+        H(j\omega) = \frac{j\omega RC}{j\omega RC + (j\omega)^2 LC + 1}
+        \qquad\Longrightarrow\qquad
+        \boxed{H(j\omega) = \frac{j\omega RC}{1 + j\omega RC + (j\omega)^2 LC}}
+        $$
+        The two products that appear are $RC = 10^3 \cdot 10^{-6} = 10^{-3}\, \text{s}$ and $LC = 10^{-3} \cdot 10^{-6} = 10^{-9}\, \text{s}^2$.
+    * **Factorising the denominator**:
+        The denominator $1 + j\omega RC + (j\omega)^2 LC$ is a second-degree polynomial in $j\omega$. To use the elementary factors (the poles) we want to write it as the product of two terms of the form $(1 + j\omega \tau_1)(1 + j\omega \tau_2)$. Let's try $\tau_1 = RC$ and $\tau_2 = \dfrac{L}{R}$ and expand the product:
+        $$
+        \left(1 + j\omega RC\right)\left(1 + j\omega \frac{L}{R}\right) = 1 + j\omega \left(RC + \frac{L}{R}\right) + (j\omega)^2\, RC \cdot \frac{L}{R}
+        $$
+        The last term is exactly $(j\omega)^2\, LC$, because $R$ cancels. The middle term differs from that of the denominator only by $\dfrac{L}{R}$, to be compared with $RC$:
+        $$
+        RC = 10^{-3}\, \text{s}
+        \qquad\text{and}\qquad
+        \frac{L}{R} = \frac{10^{-3}}{10^3} = 10^{-6}\, \text{s}
+        $$
+        $\dfrac{L}{R}$ is a thousand times smaller than $RC$ (a difference of $0.1\,\%$), so it can be neglected:
+        $$
+        1 + j\omega RC + (j\omega)^2 LC \simeq \left(1 + j\omega RC\right)\left(1 + j\omega \frac{L}{R}\right)
+        $$
+        The procedure works when the two time constants are very different from each other, that is, when the two poles are well separated. That is the case for this circuit.
+    * **Form for the Bode plot**:
+        Substituting the factorisation and numbering the factors:
+        <div className="formula-numerata">
+        $$
+        H(j\omega) \simeq \overset{\text{①}}{1}\ \frac{\overset{\text{②}}{j\omega RC}}{\underset{\text{③}}{\left(1 + j\omega RC\right)}\ \underset{\text{④}}{\left(1 + j\omega \dfrac{L}{R}\right)}}
+        $$
+        </div>
+    * ①**Constant $k = 1$**: $0\, \text{dB}$ and phase $0^\circ$. It does not change the plot.
+    * ②**Zero at the origin**: comparing $j\omega RC$ with $\dfrac{j\omega}{\omega_z}$:
+        $$
+        \omega_z = \frac{1}{RC} = 10^3\, \frac{\text{rad}}{\text{s}}
+        $$
+        It rises at $20\, \text{dB/dec}$, is $0\, \text{dB}$ at $10^3\, \text{rad/s}$ and has a constant phase of $+90^\circ$.
+    * ③**First pole**: comparing $1 + j\omega RC$ with $1 + \dfrac{j\omega}{\omega_1}$:
+        $$
+        \omega_1 = \frac{1}{RC} = 10^3\, \frac{\text{rad}}{\text{s}}
+        $$
+    * ④**Second pole**: comparing $1 + j\omega \dfrac{L}{R}$ with $1 + \dfrac{j\omega}{\omega_2}$:
+        $$
+        \omega_2 = \frac{R}{L} = \frac{10^3}{10^{-3}} = 10^6\, \frac{\text{rad}}{\text{s}}
+        $$
+    * **Magnitude plot**:
+        Term ① does not count. Let's follow the contributions as $\omega$ increases:
+        * up to $10^3\, \text{rad/s}$ only zero ② is active: it rises at $20\, \text{dB/dec}$ and reaches $0\, \text{dB}$ at $10^3\, \text{rad/s}$ (it is $-40\, \text{dB}$ at $10\, \text{rad/s}$, $-20\, \text{dB}$ at $10^2\, \text{rad/s}$);
+        * at $10^3\, \text{rad/s}$ the first pole ③ comes in, falling at $20\, \text{dB/dec}$ and cancelling the rise of the zero: the magnitude stays flat at $0\, \text{dB}$;
+        * at $10^6\, \text{rad/s}$ the second pole ④ comes in: the total slope becomes $-20\, \text{dB/dec}$ and the magnitude falls ($-20\, \text{dB}$ at $10^7\, \text{rad/s}$).
+
+        The circuit only lets through a band of angular frequencies, between about $10^3$ and $10^6\, \text{rad/s}$ (from $159\, \text{Hz}$ to $159\, \text{kHz}$), and attenuates both low and high frequencies: it is a **band-pass** filter.
+    * **Phase plot**:
+        Zero ② contributes a constant $+90^\circ$. Pole ③ falls from $0^\circ$ to $-90^\circ$ between $10^2$ and $10^4\, \text{rad/s}$, pole ④ between $10^5$ and $10^7\, \text{rad/s}$. We add them over the various intervals:
+        * up to $10^2\, \text{rad/s}$ the phase is $+90^\circ$;
+        * between $10^2$ and $10^4\, \text{rad/s}$ it falls by $45^\circ$ per decade because of ③: it is $+90^\circ - 45^\circ = +45^\circ$ at $10^3\, \text{rad/s}$ and reaches $0^\circ$ at $10^4\, \text{rad/s}$;
+        * between $10^4$ and $10^5\, \text{rad/s}$ no term changes: the phase stays at $0^\circ$;
+        * between $10^5$ and $10^7\, \text{rad/s}$ it falls by $45^\circ$ per decade because of ④, passes through $-45^\circ$ at $10^6\, \text{rad/s}$ and reaches $-90^\circ$;
+        * from $10^7\, \text{rad/s}$ onwards the phase stays at $-90^\circ$.
+    
+    * **Bode plots**:
+        <Figura src="/images/circuiti/bode-es4-diagrammi-en.svg" alt="Bode magnitude and phase plots of the band-pass RLC circuit, exercise 4.4" larghezza='40rem'>
+            Exercise 4.4: Bode plots of $H(j\omega)$. The dashed lines are the contributions ①, ②, ③ and ④, the solid blue line is their sum, that is, the final plot.
+        </Figura>
+
+    * **Check at $\omega_0 = \dfrac{1}{\sqrt{LC}}$**:
+        With the values of the problem, $\omega_0 = \dfrac{1}{\sqrt{10^{-9}}} = 3.16 \cdot 10^4\, \text{rad/s}$. At this angular frequency the reactances of the inductor and the capacitor are:
+        $$
+        \omega_0 L = 3.16 \cdot 10^4 \cdot 10^{-3} = 31.6\, \Omega
+        \qquad
+        \frac{1}{\omega_0 C} = \frac{1}{3.16 \cdot 10^4 \cdot 10^{-6}} = 31.6\, \Omega
+        $$
+        They are equal and opposite ($+j\, 31.6$ and $-j\, 31.6\, \Omega$), so they cancel: the total impedance is $Z = R$, the whole voltage drops across $R$ and
+        $$
+        H(j\omega_0) = \frac{R}{R} = 1 = 0\, \text{dB}
+        \qquad\text{with phase } 0^\circ
+        $$
+        In the plot, $\omega_0 = 10^{4.5}\, \text{rad/s}$ lies right in the middle of the section where the magnitude is flat at $0\, \text{dB}$ and the phase is $0^\circ$: the two results agree.
+
+    > **Note**: the factorisation is an approximation, but a very good one. Solving the quadratic equation $1 + 10^{-3}\, s + 10^{-9}\, s^2 = 0$ gives the exact pole angular frequencies, $1001\, \text{rad/s}$ and $9.99 \cdot 10^5\, \text{rad/s}$, which differ by $0.1\,\%$ from the values $10^3$ and $10^6\, \text{rad/s}$ used above. This holds because $R$ is large: if $R$ were very small (below $2\sqrt{L/C} = 63\, \Omega$) the two poles would become complex conjugates and the plot would show a resonance peak. That case is more complicated and we do not deal with it here.
+</div>
+</details>

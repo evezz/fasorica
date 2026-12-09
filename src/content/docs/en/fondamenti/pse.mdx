@@ -1,0 +1,90 @@
+---
+title: Superposition principle
+description: How to analyse linear circuits with several sources using the superposition principle.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+The **superposition principle** is a fundamental property of **linear** electric circuits containing two or more independent sources.
+
+It simplifies the analysis of a complex network: you study the effect of each source **one at a time**, then add the individual contributions algebraically to get the total response of the circuit.
+
+## Procedure
+
+In a linear circuit, any voltage $V$ or current $I$ due to several independent sources equals the **algebraic sum** of the voltages or currents produced by each source acting alone.<br />
+Applying the superposition principle takes three basic steps:
+
+1. **Turn off the sources (all but one):** activate one independent source at a time and **turn off** all the others.
+   - A **voltage** source that is turned off is replaced by a **short circuit** ($V = 0$).
+   - A **current** source that is turned off is replaced by an **open circuit** ($I = 0$).
+
+2. **Compute the partial contributions:** solve the simplified circuit to find the voltages or currents of interest produced by the active source alone (usually marked with primes, for example $V'$ and $V''$). This step must be done **for every source**.
+
+3. **Algebraic sum:** add the contributions of all the sources algebraically, paying close attention to voltage polarities and current directions:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size: 1.25rem;">
+$$
+V = V' + V'' + \dots + V^{(n)} \qquad I = I' + I'' + \dots + I^{(n)}
+$$
+</div>
+
+> **⚠︎ Common mistake:** superposition **does not apply to power** ($P = R \cdot I^2$ or $P = \frac{V^2}{R}$), because power is a non-linear (quadratic) quantity. To find the total power in a component, first compute the total voltage or current and then the power.
+
+## Worked example
+
+<div class="esempio">
+
+  <p>
+    Consider a circuit fed by a voltage source $V_g = 10\, \text{V}$ and a current source $I_g = 2\, \text{mA}$, with three resistors $R_1 = 2\, \text{k}\Omega$, $R_2 = 5\, \text{k}\Omega$ and $R_L = 1\, \text{k}\Omega$. We want the current $I_L$ flowing in resistor $R_L$.
+  </p>
+
+  <Figura src="/images/circuiti/pse.svg" alt="Circuit with two sources" larghezza='34rem'>
+    Circuit of the exercise
+  </Figura>
+
+  <h4>1. Contribution of the voltage source alone ($V_g$ on, $I_g$ off)</h4>
+
+  <FiguraLato src="/images/circuiti/pse_soloV.svg" alt="Circuit with only the effect of the voltage source" larghezza='25rem'>
+  Circuit with only the effect of the voltage source $V_g$.
+  </FiguraLato>
+  <p>
+    We turn off the current source $I_g$ by replacing it with an <strong>open circuit</strong>. The three resistors $R_1$, $R_2$ and $R_L$ are now in series. <br />
+    The partial current $I_L'$ produced by $V_g$ is simply:
+  </p>
+  <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+    $$I_L' = \frac{V_g}{R_1 + R_2 + R_L} = \frac{10\, \text{V}}{2\, \text{k}\Omega +  5\, \text{k}\Omega +  1\, \text{k}\Omega} = 1.25\, \text{mA}$$
+  </div>
+  <p>
+    This is the first contribution, due to the voltage source $V_g$. The partial current $I_L'$ flows downwards in resistor $R_L$.
+  </p>
+
+  <h4>2. Contribution of the current source alone ($I_g$ on, $V_g$ off)</h4>
+
+  <FiguraLato src="/images/circuiti/pse_soloI.svg" alt="Circuit with only the effect of the current source" larghezza='25rem'>
+  Circuit with only the effect of the current source $I_g$.
+  </FiguraLato>
+
+  <p>
+    We turn off the voltage source $V_g$ by replacing it with a <strong>short circuit</strong>. The resulting circuit has three branches: one with $R_1$, one with the source $I_g$, and one with $R_2$ and $R_L$ in series.<br />
+    The current of the source $I_g$ divides between the two resistive branches, and we are interested in the one through $R_2$ and $R_L$. We can compute it with the current divider rule:
+  </p>
+  <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+    $$I_L'' = I_g \cdot \frac{R_1}{R_1 + R_2 + R_L} = 2\, \text{mA} \cdot \frac{2\, \text{k}\Omega}{2\, \text{k}\Omega + 5\, \text{k}\Omega + 1\, \text{k}\Omega} = 0.5\, \text{mA}$$
+  </div>
+  <p>
+    **⚠︎ Careful**: the partial current $I_L''$ flows upwards in the $R_2 + R_L$ branch, so its direction is opposite to that of the partial current $I_L'$ found in the previous step.
+  </p>
+
+  <h4>3. Total current</h4>
+  <p>
+    Now we can add the two partial contributions algebraically to get the total current $I_L$ in resistor $R_L$:
+  </p>
+  <div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+    $$I_L = I_L' + I_L'' = 1.25\, \text{mA} - 0.5\, \text{mA} = 0.75\, \text{mA} = 750\, \mu\text{A}$$
+  </div>
+  <p>
+  The current $I_L'$ is larger than $I_L''$, so the total current $I_L$ flows downwards in resistor $R_L$.
+  > To compute the power dissipated by $R_L$ we would have to use the full $I_L$ and not the partial contributions, because power is a non-linear quantity. Here it is $P_L = I_L^2 \cdot R_L = (750\, \mu\text{A})^2 \cdot 1\, \text{k}\Omega = 562.5\, \mu\text{W}$.<br />
+  Alternatively, we could find the voltage across $R_L$ (again by superposition) and then compute the power as $P_L = \frac{V_L^2}{R_L}$.
+  </p>
+</div>

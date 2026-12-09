@@ -1,0 +1,615 @@
+---
+title: Exercises - Reactive components and transients
+description: Worked exercises
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects worked exercises on the transients of first-order circuits: five RC circuits (charging, discharging, switching, Thévenin and a double transient) and one RL circuit.
+
+In the theory lessons we already derived the equations for charging and discharging a capacitor ([RC circuit](/en/transitori/rc-rl/#the-rc-circuit)) and for the inductor ([RL circuit](/en/transitori/rc-rl/#the-rl-circuit)). We do not derive them again here: instead we see how they adapt to more complicated circuits and to non-zero initial conditions, which are what you meet in exercises.
+
+If a circuit contains a single reactive component, everything connected to it can be replaced by its Thévenin equivalent (Norton works too, of course, but here we use Thévenin). The loop equation becomes:
+
+$$
+\begin{aligned}
+\text{RC:}\quad & V_{th} = R_{th}\, C\, \frac{dv_C}{dt} + v_C \\
+\text{RL:}\quad & V_{th} = R_{th}\, i_L + L\, \frac{di_L}{dt}
+\end{aligned}
+$$
+
+Dividing the second equation by $R_{th}$, the two equations take the same form. Calling the unknown $x$ ($v_C$ or $i_L$):
+
+$$
+\tau\, \frac{dx}{dt} + x = x_\infty
+$$
+
+where:
+- in the RC circuit $x = v_C$, $\tau = R_{th}\, C$ and $x_\infty = V_{th}$;
+- in the RL circuit $x = i_L$, $\tau = L / R_{th}$ and $x_\infty = V_{th} / R_{th}$.
+
+The meaning of $x_\infty$ is immediate: at steady state $x$ no longer changes, so $\dfrac{dx}{dt} = 0$ and the equation gives exactly $x = x_\infty$.
+
+The equation is solved with the same separation of variables seen in the lessons, the only difference being that at the initial instant $x$ has an arbitrary value $x(0^+)$ instead of zero ($0^+$ denotes the instant just after switching). The result is:
+
+$$
+\boxed{x(t) = x_\infty + \left[x(0^+) - x_\infty\right] e^{-t/\tau}}
+$$
+
+You can check it by substitution: the derivative is $\dfrac{dx}{dt} = -\dfrac{x(0^+) - x_\infty}{\tau}\, e^{-t/\tau}$, so in $\tau\, \dfrac{dx}{dt} + x$ the two exponential terms cancel and $x_\infty$ is left; moreover, at $t = 0$ we have $x = x(0^+)$. The charging and discharging of the lessons are two special cases:
+- **charging**, with $x(0^+) = 0$ and $x_\infty = V$: $\;x(t) = V\left(1 - e^{-t/\tau}\right)$;
+- **discharging**, with $x_\infty = 0$ and $x(0^+) = V_0$: $\;x(t) = V_0\, e^{-t/\tau}$.
+
+So to solve an exercise you only need three pieces of information, all obtained from the circuit:
+
+1. **Initial value** $x(0^+)$: the capacitor voltage and the inductor current are *continuous* quantities, so $x(0^+) = x(0^-)$.
+2. **Final value** $x_\infty$: at steady state (with constant sources) a capacitor behaves like an open circuit and an inductor like a short circuit.
+3. **Time constant** $\tau$: it is $\tau = R_{th}\, C$ in RC circuits and $\tau = L / R_{th}$ in RL circuits, where $R_{th}$ is the resistance seen from the terminals of the capacitor (or inductor) with the sources turned off.
+
+If the circuit changes more than once in an exercise (switches closing and opening again), repeat the procedure for each interval: the value reached at the end of one interval is the initial value of the next, by continuity of $v_C$ and $i_L$.
+
+## Exercise 2.1
+{/*
+  DISEGNO transitori-es1.svg: circuito RC serie, una sola maglia rettangolare
+  - Lato sinistro: generatore di tensione Vg = 10 V, con il + in alto.
+  - Lato superiore, da sinistra a destra: interruttore T (disegnalo aperto, con una freccia curva e la scritta "t = 0") e poi il resistore R = 5 kΩ.
+  - Lato destro: condensatore C = 20 µF in verticale, con la piastra + in alto.
+  - Lato inferiore: filo che chiude la maglia, con il simbolo di massa sotto il generatore.
+  - Da segnare: la corrente i con una freccia sul lato superiore, verso destra (cioè entrante nella piastra superiore di C); la tensione vC con una freccia accanto al condensatore, punta in alto e + sopra.
+  - Accanto al condensatore puoi scrivere vC(0) = 0 (inizialmente scarico).
+*/}
+  <Figura src="/images/circuiti/transitori-es1.svg" alt="Transients - Exercise 1" larghezza='35rem'>
+    Exercise 2.1.
+  </Figura>
+In the circuit in the figure the capacitor is initially uncharged and switch $T$ closes at $t = 0$. With $V_g = 10\, \text{V}$, $R = 5\, \text{k}\Omega$ and $C = 20\, \mu\text{F}$, compute:
+1. the time constant $\tau$;
+2. the voltage $v_C(t)$ across the capacitor and the current $i(t)$ in the circuit, for $t \ge 0$;
+3. the value of $v_C$ at $t = \tau$, $t = 3\tau$ and $t = 5\tau$;
+4. the instant at which $v_C$ reaches $8\, \text{V}$;
+5. the charge and energy stored in the capacitor once the transient is over.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Time constant**:
+        The time constant of an RC circuit is the product of resistance and capacitance. First we convert the units: $5\, \text{k}\Omega = 5 \cdot 10^{3}\, \Omega$ and $20\, \mu\text{F} = 20 \cdot 10^{-6}\, \text{F}$.
+        $$
+        \boxed{\tau = R \cdot C = 5 \cdot 10^{3}\, \Omega \cdot 20 \cdot 10^{-6}\, \text{F} = 0.1\, \text{s} = 100\, \text{ms}}
+        $$
+        Ohms times farads is indeed a time, measured in seconds.
+    * **Computing $v_C(t)$**:
+        This circuit is the [charging of a capacitor](/en/transitori/rc-rl/#charging-the-capacitor-step-response) studied in the theory lesson. To use its solution we need the initial and final values (we have already computed the time constant):
+        - **Initial value**: the capacitor is uncharged and its voltage is continuous, so $v_C(0^+) = 0$.
+        - **Final value**: at steady state the capacitor is an open circuit, no current flows and there is no voltage across $R$, so $v_C(\infty) = V_g$.
+
+        Substituting into the formula:
+        $$
+        \boxed{v_C(t) = V_g\left(1 - e^{-t/\tau}\right) = 10\left(1 - e^{-10\,t}\right)\text{V}}
+        $$
+        where $t$ is in seconds, because $1/\tau = 10\, \text{s}^{-1}$.
+    * **Current in the circuit**:
+        We take the current $i$ in the direction entering the top plate of the capacitor. By [Kirchhoff's voltage law](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl) around the only loop, $V_g = R\, i + v_C$: the resistor takes the difference between the source voltage and the capacitor voltage, so by Ohm's law:
+        $$
+        \boxed{i(t) = \frac{V_g - v_C(t)}{R} = \frac{V_g}{R}\, e^{-t/\tau} = 2\, e^{-10\,t}\, \text{mA}}
+        $$
+        At $t = 0^+$ the uncharged capacitor acts like a short circuit and the whole voltage drops across $R$: $i(0^+) = V_g / R = 2\, \text{mA}$. The current then decreases to zero, because the capacitor charges up and the voltage across $R$ falls.
+
+    * **Values at $\tau$, $3\tau$ and $5\tau$**:
+        $$
+        \begin{aligned}
+        v_C(\tau) &= 10\left(1 - e^{-1}\right) = 6.32\, \text{V} \quad (63.2\,\% \text{ of } V_g) \\
+        v_C(3\tau) &= 10\left(1 - e^{-3}\right) = 9.50\, \text{V} \quad (95.0\,\% \text{ of } V_g) \\
+        v_C(5\tau) &= 10\left(1 - e^{-5}\right) = 9.93\, \text{V} \quad (99.3\,\% \text{ of } V_g)
+        \end{aligned}
+        $$
+        After $5\tau = 0.5\, \text{s}$ the capacitor is more than $99\,\%$ charged: that is why we say the transient dies out in about $5\tau$.
+    * **Instant at which $v_C = 8\, \text{V}$**:
+        We set $v_C(t) = 8\, \text{V}$ and isolate the exponential:
+        $$
+        8 = 10\left(1 - e^{-t/\tau}\right)
+        \quad\Longrightarrow\quad
+        e^{-t/\tau} = 1 - \frac{8}{10} = 0.2
+        $$
+        We take the natural logarithm of both sides. Since $\ln 0.2 = -\ln 5$, the minus signs cancel:
+        $$
+        -\frac{t}{\tau} = \ln 0.2 = -\ln 5
+        \quad\Longrightarrow\quad
+        \boxed{t = \tau \ln 5 = 0.1\, \text{s} \cdot 1.609 = 0.161\, \text{s} = 161\, \text{ms}}
+        $$
+        The result is plausible: $8\, \text{V}$ lies between the value at $\tau$ ($6.32\, \text{V}$) and the one at $3\tau$ ($9.50\, \text{V}$), and indeed $100\, \text{ms} \lt 161\, \text{ms} \lt 300\, \text{ms}$.
+    * **Energy balance**:
+        Once the transient is over the capacitor is at voltage $V_g$, so it has accumulated the charge:
+        $$
+        Q = C \cdot V_g = 20\, \mu\text{F} \cdot 10\, \text{V} = 200\, \mu\text{C}
+        $$
+        The energy stored in the capacitor is:
+        $$
+        E_C = \tfrac{1}{2}\, C\, V_g^2 = \tfrac{1}{2} \cdot 20\, \mu\text{F} \cdot 10^2\, \text{V}^2 = 1\, \text{mJ}
+        $$
+    * **Plots**:
+        <Figura src="/images/circuiti/transitori-es1-grafici-en.svg" alt="Capacitor voltage and circuit current in exercise 2.1" larghezza='45rem'>
+            Exercise 2.1: $v_C(t)$ and $i(t)$, with the requested values at $\tau$, $3\tau$ and $5\tau$ and the instant at which $v_C = 8\, \text{V}$.
+        </Figura>
+
+        The voltage rises quickly at first and then more and more slowly: by $3\tau$ it has already reached $95\,\%$ of $V_g$. The current does the opposite: it starts from its maximum $V_g / R = 2\, \text{mA}$ and dies out. The dashed tangent at the origin meets the horizontal axis exactly at $t = \tau$: a quick way to read $\tau$ off a plot.
+
+</div>
+</details>
+
+## Exercise 2.2
+{/*
+  DISEGNO transitori-es2.svg: scarica RC, un solo anello, nessun generatore
+  - Lato sinistro: condensatore C = 100 µF in verticale, con la piastra + in alto. Accanto scrivi V0 = 12 V (tensione iniziale).
+  - Lato superiore: interruttore T (aperto, con freccia curva e "t = 0") che collega la piastra superiore di C al resistore.
+  - Lato destro: resistore R = 2 kΩ in verticale.
+  - Lato inferiore: filo che chiude l'anello, con il simbolo di massa.
+  - Da segnare: la corrente i accanto a R con la freccia verso il basso (dall'alto verso il basso, come dice il testo); la tensione vC accanto a C, + in alto.
+*/}
+  <Figura src="/images/circuiti/transitori-es2.svg" alt="Transients - Exercise 2" larghezza='30rem'>
+    Exercise 2.2.
+  </Figura>
+In the circuit in the figure the capacitor, of capacitance $C = 100\, \mu\text{F}$, is initially charged to $V_0 = 12\, \text{V}$ (top plate positive). At $t = 0$ switch $T$ closes and the capacitor discharges through the resistor $R = 2\, \text{k}\Omega$. Compute:
+1. the time constant $\tau$ and the voltage $v_C(t)$ for $t \ge 0$;
+2. the current $i(t)$ in the resistor, with the direction shown in the figure (top to bottom);
+3. the capacitor voltage at $t = 0.5\, \text{s}$;
+4. the instant at which the voltage falls to $3\, \text{V}$;
+5. the energy initially stored in the capacitor and the initial power dissipated in $R$, checking that all the energy is dissipated.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    * **Computing $\tau$ and $v_C(t)$**:
+        The circuit is $R$ and $C$ in series, so:
+        $$
+        \tau = R \cdot C = 2 \cdot 10^{3}\, \Omega \cdot 100 \cdot 10^{-6}\, \text{F} = 0.2\, \text{s}
+        $$
+        This is the [discharging of a capacitor](/en/transitori/rc-rl/#discharging-the-capacitor-natural-response) seen in the theory lesson. We apply the three steps of the method:
+        - **Initial value**: the capacitor voltage is continuous, so $v_C(0^+) = V_0 = 12\, \text{V}$.
+        - **Final value**: there are no sources that could recharge the capacitor, so at steady state it is completely discharged: $v_C(\infty) = 0$.
+
+        Substituting into the general formula:
+        $$
+        \boxed{v_C(t) = 0 + (V_0 - 0)\, e^{-t/\tau} = V_0\, e^{-t/\tau} = 12\, e^{-5\,t}\, \text{V}}
+        $$
+        where $t$ is in seconds, because $1/\tau = 5\, \text{s}^{-1}$.
+    * **Computing $i(t)$**:
+        The top terminal of $R$ is at voltage $v_C$ and the bottom one is at ground, so by Ohm's law:
+        $$
+        \boxed{i(t) = \frac{v_C(t)}{R} = \frac{V_0}{R}\, e^{-t/\tau} = 6\, e^{-5\,t}\, \text{mA}}
+        $$
+        The current is positive: it really does flow from the positive plate, through $R$, to the negative plate.
+
+        > **Watch the sign**: if instead we orient the capacitor current as entering the top plate, we get
+        > $$
+        > i_C = C\, \frac{dv_C}{dt} = 100\, \mu\text{F} \cdot \left(-60\, e^{-5\,t}\right) \text{V/s} = -6\, e^{-5\,t}\, \text{mA} = -i
+        > $$
+        > The minus sign is not a mistake: the capacitor is *giving up* charge, so the current entering the plate is negative.
+    * **Voltage at $t = 0.5\, \text{s}$**:
+        $$
+        v_C(0.5\, \text{s}) = 12\, e^{-5 \cdot 0.5} = 12\, e^{-2.5} = 12 \cdot 0.0821 = 0.985\, \text{V}
+        $$
+        After $2.5\tau$ about $8\,\%$ of the initial voltage remains.
+    * **Instant at which $v_C = 3\, \text{V}$**:
+        We set $v_C(t) = 3\, \text{V}$:
+        $$
+        3 = 12\, e^{-t/\tau}
+        \quad\Longrightarrow\quad
+        e^{-t/\tau} = \frac{3}{12} = \frac{1}{4}
+        $$
+        With the natural logarithm, recalling that $\ln \dfrac{1}{4} = -\ln 4$:
+        $$
+        \boxed{t = \tau \ln 4 = 0.2\, \text{s} \cdot 1.386 = 0.277\, \text{s} = 277\, \text{ms}}
+        $$
+
+    * **Energy balance**:
+        The energy initially stored in the capacitor and the initial power dissipated in the resistor are:
+        $$
+        E_0 = \tfrac{1}{2}\, C\, V_0^2 = \tfrac{1}{2} \cdot 100\, \mu\text{F} \cdot 12^2\, \text{V}^2 = 7.2\, \text{mJ}
+        \qquad
+        P(0^+) = \frac{V_0^2}{R} = \frac{144}{2000} = 72\, \text{mW}
+        $$
+        The power dissipated in $R$ behaves like $R\, i^2 = \dfrac{V_0^2}{R}\, e^{-2t/\tau}$, so it also decreases with time. The total energy dissipated is the integral of the power. The integral of $e^{-2t/\tau}$ from $0$ to $\infty$ is $\dfrac{\tau}{2}$, because an antiderivative is $-\dfrac{\tau}{2}\, e^{-2t/\tau}$, which is $0$ at infinity and $-\dfrac{\tau}{2}$ at $t = 0$.
+        $$
+        E_R = \int_0^{\infty} \frac{V_0^2}{R}\, e^{-2t/\tau}\, dt = \frac{V_0^2}{R} \cdot \frac{\tau}{2} = 72\, \text{mW} \cdot 0.1\, \text{s} = 7.2\, \text{mJ}
+        $$
+        $E_R$ equals $E_0$: all the energy stored in the capacitor is dissipated in the resistor.
+
+    * **Plots**:
+        <Figura src="/images/circuiti/transitori-es2-grafici-en.svg" alt="Capacitor voltage and resistor current in exercise 2.2" larghezza='45rem'>
+            Exercise 2.2: $v_C(t)$ and $i(t)$, with the requested values at $t = 0.5\, \text{s}$ and at the instant when $v_C = 3\, \text{V}$.
+        </Figura>
+ 
+        Voltage and current have the same shape, because $i = v_C / R$: only the scale of the vertical axis changes. After $5\tau = 1\, \text{s}$ the voltage has already dropped below $0.1\, \text{V}$.
+
+</div>
+</details>
+
+## Exercise 2.3
+{/*
+  DISEGNO transitori-es3.svg: circuito RC serie con deviatore e due generatori
+  - Parte sinistra: due generatori di tensione uno sopra l'altro, ciascuno con il proprio simbolo di massa (non serve collegarli fra loro con un filo).
+    - Generatore superiore V1 = 9 V: terminale + collegato al contatto 1 del deviatore, terminale - a massa.
+    - Generatore inferiore da 3 V disegnato capovolto: terminale - collegato al contatto 2 del deviatore, terminale + a massa. Vicino al contatto 2 scrivi V2 = -3 V.
+  - Al centro: deviatore T con il polo a destra e i contatti 1 (in alto) e 2 (in basso) a sinistra. Disegnalo in posizione 1, con una freccia curva verso il contatto 2 e la scritta "t = 0".
+  - Dal polo di T parte il resistore R = 6 kΩ in orizzontale, verso destra.
+  - Estremo destro: condensatore C = 50 µF in verticale, + in alto, piastra inferiore a massa.
+  - Da segnare: la corrente i sopra R, con la freccia verso destra, che poi entra nella piastra superiore di C; la tensione vC accanto a C, + in alto.
+*/}
+  <Figura src="/images/circuiti/transitori-es3.svg" alt="Transients - Exercise 3" larghezza='40rem'>
+    Exercise 2.3.
+  </Figura>
+In the circuit in the figure the changeover switch $T$ has been in position 1 for a long time. At $t = 0$ it moves instantaneously to position 2. Contact 1 is connected to a source $V_1 = 9\, \text{V}$, while contact 2 is connected to a $3\, \text{V}$ source with reversed polarity (positive to ground): with respect to ground, contact 2 is therefore at $V_2 = -3\, \text{V}$. With $R = 6\, \text{k}\Omega$ and $C = 50\, \mu\text{F}$, compute:
+1. the capacitor voltage just before and just after switching;
+2. the voltage $v_C(t)$ and the current $i(t)$, with the direction shown in the figure (entering the top plate), for $t \ge 0$;
+3. the instant at which the capacitor voltage becomes zero;
+4. the capacitor voltage at $t = 1\, \text{s}$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    In this exercise the capacitor starts from a *non-zero* charge and tends to a final value that is *non-zero and of opposite sign*: the general formula still holds, but you have to be careful with signs.
+
+    * **Initial value**:
+        With the switch in position 1 for a long time the circuit is at steady state: the capacitor is an open circuit, no current flows and there is no voltage across $R$. So the capacitor is at the voltage $V_1$. At the switching instant the capacitor voltage cannot jump (otherwise the current $C\, \dfrac{dv_C}{dt}$ would be infinite):
+        $$
+        \boxed{v_C(0^-) = v_C(0^+) = V_1 = 9\, \text{V}}
+        $$
+    * **Final value**:
+        With the switch in position 2, at steady state the capacitor is again an open circuit and there is no voltage across $R$, so the capacitor goes to the source voltage $V_2$:
+        $$
+        v_C(\infty) = V_2 = -3\, \text{V}
+        $$
+    * **Time constant**:
+        $$
+        \tau = R \cdot C = 6 \cdot 10^{3}\, \Omega \cdot 50 \cdot 10^{-6}\, \text{F} = 0.3\, \text{s}
+        $$
+    * **Voltage $v_C(t)$**:
+        We substitute into the general formula. Watch the sign: the difference between initial and final value is $9 - (-3) = 12\, \text{V}$.
+        $$
+        v_C(t) = v_C(\infty) + \left[v_C(0^+) - v_C(\infty)\right] e^{-t/\tau} = -3 + \left[9 - (-3)\right] e^{-t/\tau}
+        $$
+        $$
+        \boxed{v_C(t) = \left(-3 + 12\, e^{-t/0.3}\right) \text{V}}
+        $$
+        The voltage starts at $9\, \text{V}$, falls, crosses zero and settles at $-3\, \text{V}$: the capacitor discharges and then recharges with the opposite polarity.
+    * **Current $i(t)$**:
+        The current goes from contact 2 (voltage $V_2$) to the top plate (voltage $v_C$), through $R$:
+        $$
+        \boxed{i(t) = \frac{V_2 - v_C(t)}{R} = \frac{-3 - \left(-3 + 12\, e^{-t/\tau}\right)}{6\, \text{k}\Omega} = -2\, e^{-t/\tau}\, \text{mA}}
+        $$
+        At $t = 0^+$ it equals $\dfrac{-3 - 9}{6\, \text{k}\Omega} = -2\, \text{mA}$. The minus sign means that the current actually flows **from the top plate to the source**, opposite to the chosen direction: at the start the capacitor is at $9\, \text{V}$, higher than the voltage of contact 2, so it discharges.
+
+        > **Check**: $i = C\, \dfrac{dv_C}{dt} = 50\, \mu\text{F} \cdot \left(-\dfrac{12}{0.3}\right) e^{-t/\tau}\, \text{V/s} = -2\, e^{-t/\tau}\, \text{mA}$.
+    * **Instant at which $v_C = 0$**:
+        $$
+        -3 + 12\, e^{-t/\tau} = 0
+        \quad\Longrightarrow\quad
+        e^{-t/\tau} = \frac{3}{12} = \frac{1}{4}
+        \quad\Longrightarrow\quad
+        \boxed{t = \tau \ln 4 = 0.3\, \text{s} \cdot 1.386 = 0.416\, \text{s}}
+        $$
+    * **Voltage at $t = 1\, \text{s}$**:
+        The exponent is $-\dfrac{1}{0.3} = -3.33$, so:
+        $$
+        v_C(1\, \text{s}) = -3 + 12\, e^{-3.33} = -3 + 12 \cdot 0.0357 = -2.57\, \text{V}
+        $$
+        After $1\, \text{s} \approx 3.3\,\tau$ the capacitor is already very close to the final value $-3\, \text{V}$.
+
+    * **Plots**:
+        <Figura src="/images/circuiti/transitori-es3-grafici-en.svg" alt="Capacitor voltage and circuit current in exercise 2.3" larghezza='45rem'>
+            Exercise 2.3: $v_C(t)$ and $i(t)$, with the requested values at $t = 416\, \text{ms}$ and at $t = 1\, \text{s}$.
+        </Figura>
+ 
+        The voltage starts at $9\, \text{V}$, crosses zero at $t = 416\, \text{ms}$ and settles at $-3\, \text{V}$ without overshooting. The current stays negative throughout the transient: it never changes direction, because $v_C$ never goes below the final value $V_2$.
+
+</div>
+</details>
+
+## Exercise 2.4
+{/*
+  DISEGNO transitori-es4.svg: rete resistiva con un solo condensatore
+  - Lato sinistro: generatore Vg = 12 V, con il + in alto.
+  - Lato superiore, da sinistra a destra: interruttore T (aperto, con freccia curva e "t = 0"), resistore R1 = 4 kΩ, fino al nodo A.
+  - Dal nodo A partono due rami: verso il basso R2 = 12 kΩ (altro estremo a massa); verso destra R3 = 2 kΩ, fino al nodo B.
+  - Dal nodo B parte verso il basso il condensatore C = 10 µF, con la piastra + in alto e l'altro estremo a massa.
+  - Lato inferiore: filo di massa continuo sotto il generatore, sotto R2 e sotto C.
+  - Da segnare: i nomi dei nodi A e B; la corrente iC su R3 con la freccia verso destra (entra nella piastra superiore di C); la tensione vC accanto a C, + in alto. Puoi scrivere vC(0) = 0.
+*/}
+  <Figura src="/images/circuiti/transitori-es4.svg" alt="Transients - Exercise 4" larghezza='40rem'>
+    Exercise 2.4.
+  </Figura>
+The circuit in the figure is fed by the source $V_g = 12\, \text{V}$ through switch $T$, which closes at $t = 0$. The capacitor is initially uncharged. With $R_1 = 4\, \text{k}\Omega$, $R_2 = 12\, \text{k}\Omega$, $R_3 = 2\, \text{k}\Omega$ and $C = 10\, \mu\text{F}$, compute:
+1. the voltage $v_C(t)$ and the current $i_C(t)$ in the capacitor (entering the top plate), for $t \ge 0$;
+2. the voltage $V_A(t)$ at node $A$, in particular $V_A(0^+)$ and $V_A(\infty)$;
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    The circuit is not a simple series RC, but everything connected to the capacitor can be replaced by its Thévenin equivalent. The problem then reduces to that of exercise 2.1.
+
+    * **Thévenin equivalent**:
+        {/*
+          DISEGNO transitori-es4-1.svg: equivalente di Thevenin visto dal condensatore
+          - Una sola maglia: generatore Vth = 9 V a sinistra (+ in alto), resistore Rth = 5 kΩ nel lato superiore, condensatore C = 10 µF a destra (+ in alto), filo di massa in basso.
+          - Aggiungi l'interruttore T (aperto, "t = 0") in serie a Rth.
+          - Segna il nodo B tra Rth e C, la corrente iC con la freccia verso la piastra superiore di C e la tensione vC con il + in alto.
+          - Facoltativo: se vuoi far vedere da dove nasce, disegna in tratteggio il circuito originale e racchiudi in un riquadro tratteggiato la parte sostituita da Vth e Rth.
+        */}
+        <FiguraLato src="/images/circuiti/transitori-es4-1.svg" alt="Thévenin equivalent circuit of exercise 2.4" larghezza='20rem'>
+            Thévenin equivalent circuit of exercise 2.4.
+        </FiguraLato>
+
+        With the capacitor disconnected, no current flows in $R_3$, so there is no voltage across it. The open-circuit voltage is the one across $R_2$, given by the [voltage divider](/en/fondamenti/serie-parallelo/#voltage-divider) between $R_1$ and $R_2$:
+        $$
+        V_{th} = V_g \cdot \frac{R_2}{R_1 + R_2} = 12 \cdot \frac{12}{4 + 12} = 9\, \text{V}
+        $$
+        For the Thévenin resistance we turn off the source (short circuit): $R_3$ is in series with the parallel of $R_1$ and $R_2$.
+        $$
+        R_{th} = R_3 + R_1 \parallel R_2 = 2 + \frac{4 \cdot 12}{4 + 12} = 2 + 3 = 5\, \text{k}\Omega
+        $$
+        Now the solution is identical to exercise 2.1, with $V_g = V_{th} = 9\, \text{V}$, $R = R_{th} = 5\, \text{k}\Omega$ and $C = 10\, \mu\text{F}$.
+    * **Time constant**:
+        $$
+        \tau = R_{th} \cdot C = 5 \cdot 10^{3}\, \Omega \cdot 10 \cdot 10^{-6}\, \text{F} = 0.05\, \text{s} = 50\, \text{ms}
+        $$
+    * **Computing $v_C(t)$ and $i_C(t)$**:
+        In the equivalent circuit $v_C(0^+) = 0$ and $v_C(\infty) = V_{th}$. Using the general formula:
+        $$
+        \boxed{v_C(t) = V_{th}\left(1 - e^{-t/\tau}\right) = 9\left(1 - e^{-20\,t}\right)\text{V}}
+        $$
+        The current is the one flowing through $R_{th}$ in the equivalent circuit:
+        $$
+        \boxed{i_C(t) = \frac{V_{th} - v_C(t)}{R_{th}} = \frac{V_{th}}{R_{th}}\, e^{-t/\tau} = 1.8\, e^{-20\,t}\, \text{mA}}
+        $$
+    * **Computing $V_A(t)$**:
+        The Thévenin equivalent is valid only at the capacitor terminals: to find the voltage at node $A$ we have to go back to the original circuit. Node $A$ sits above $R_3$, which in turn is in series with the capacitor, so:
+        $$
+        V_A(t) = v_C(t) + R_3\, i_C(t) = 9\left(1 - e^{-t/\tau}\right) + 2 \cdot 1.8\, e^{-t/\tau} = 9 - 9\, e^{-t/\tau} + 3.6\, e^{-t/\tau}
+        $$
+        Collecting the exponential:
+        $$
+        \boxed{V_A(t) = \left(9 - 5.4\, e^{-t/\tau}\right) \text{V}}
+        $$
+        Hence $V_A(0^+) = 9 - 5.4 = 3.6\, \text{V}$ and $V_A(\infty) = 9\, \text{V}$.
+
+        > **Check with the circuits at $t = 0^+$ and $t = \infty$**:
+        > * At $t = 0^+$ the uncharged capacitor is a **short circuit**: $R_3$ ends up in parallel with $R_2$, and this parallel forms a divider with $R_1$.
+        > $$
+        > R_2 \parallel R_3 = \frac{12 \cdot 2}{12 + 2} = 1.714\, \text{k}\Omega
+        > \qquad
+        > V_A(0^+) = V_g \cdot \frac{R_2 \parallel R_3}{R_1 + R_2 \parallel R_3} = 12 \cdot \frac{1.714}{4 + 1.714} = 3.6\, \text{V}
+        > $$
+        > * At $t = \infty$ the capacitor is an **open circuit**: no current flows in $R_3$ and $V_A = V_{th} = 9\, \text{V}$.
+
+    * **Plots**:
+        <Figura src="/images/circuiti/transitori-es4-grafici-en.svg" alt="Capacitor voltage, node A voltage and capacitor current in exercise 2.4" larghezza='45rem'>
+            Exercise 2.4: $v_C(t)$, $V_A(t)$ and $i_C(t)$, with the value of $V_A(0^+)$ and the instant at which $v_C = 6\, \text{V}$.
+        </Figura>
+ 
+        The two voltages start from different values ($0$ for $v_C$, $3.6\, \text{V}$ for $V_A$) and reach the same value $V_{th} = 9\, \text{V}$. Their difference is the voltage across $R_3$, $V_A - v_C = R_3\, i_C$, which indeed vanishes together with the current.
+
+
+</div>
+</details>
+
+## Exercise 2.5
+{/*
+  DISEGNO transitori-es5.svg: circuito RL serie con deviatore
+  - Parte sinistra: generatore Vg = 12 V con il + collegato al contatto 1 (in alto) del deviatore e il - a massa. Il contatto 2 (in basso) è collegato direttamente a massa, con un simbolo di massa.
+  - Deviatore T con il polo a destra. Disegnalo in posizione 2 (situazione iniziale), con una freccia curva verso il contatto 1 e la scritta "t = 0".
+  - Dal polo di T parte il resistore R = 40 Ω in orizzontale, verso destra, fino a un nodo.
+  - Dal nodo parte verso il basso l'induttore L = 200 mH, con l'altro estremo a massa.
+  - Da segnare: la corrente iL nell'induttore con la freccia verso il basso; la tensione vL accanto a L con il + in alto (sul nodo fra R e L) e il - a massa (convenzione degli utilizzatori).
+*/}
+  <Figura src="/images/circuiti/transitori-es5.svg" alt="Transients - Exercise 5" larghezza='40rem'>
+    Exercise 2.5.
+  </Figura>
+In the circuit in the figure the changeover switch $T$ has been in position 2 for a long time and no current flows. At $t = 0$ the switch moves to position 1 and connects the inductor to the source. With $V_g = 12\, \text{V}$, $R = 40\, \Omega$ and $L = 200\, \text{mH}$, compute:
+1. the time constant $\tau$;
+2. the current $i_L(t)$ and the voltage $v_L(t)$ across the inductor, for $t \ge 0$ (with voltage and current in the directions shown in the figure);
+3. the instant at which the current reaches $90\,\%$ of its steady-state value;
+4. the energy stored in the inductor at steady state;
+5. After a long time, at a new instant $t' = 0$, the switch goes back to position 2. Compute $i_L(t')$ and $v_L(t')$ for $t' \ge 0$ and the instant at which the current falls to $50\, \text{mA}$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    The method is identical to that of RC circuits, but the roles are swapped: in the inductor it is the **current** that is continuous (in the capacitor it was the voltage), and at steady state the inductor becomes a **short circuit** (the capacitor became an open circuit).
+
+    * **Time constant**:
+        We convert $200\, \text{mH} = 0.2\, \text{H}$. In RL circuits the time constant is the ratio of inductance to resistance:
+        $$
+        \boxed{\tau = \frac{L}{R} = \frac{0.2\, \text{H}}{40\, \Omega} = 5\, \text{ms}}
+        $$
+    * **Energising the inductor: current $i_L(t)$**:
+        - **Initial value**: $i_L(0^+) = i_L(0^-) = 0$, because the inductor current cannot jump.
+        - **Final value**: at steady state the inductor is a short circuit and the whole source voltage drops across $R$, so $i_L(\infty) = \dfrac{V_g}{R} = \dfrac{12}{40} = 0.3\, \text{A}$.
+
+        Substituting into the general formula:
+        $$
+        \boxed{i_L(t) = 0.3\left(1 - e^{-t/\tau}\right) = 0.3\left(1 - e^{-200\,t}\right)\text{A}}
+        $$
+        where $t$ is in seconds, because $1/\tau = 200\, \text{s}^{-1}$.
+    * **Voltage $v_L(t)$**:
+        By [Kirchhoff's voltage law](/en/fondamenti/kirchhoff/#kirchhoffs-voltage-law-kvl) around the loop $V_g$, $R$, $L$ we have $V_g = R\, i_L + v_L$, hence:
+        $$
+        \boxed{v_L(t) = V_g - R\, i_L(t) = 12 - 12\left(1 - e^{-t/\tau}\right) = 12\, e^{-200\,t}\, \text{V}}
+        $$
+        At $t = 0^+$ the current is still zero, so the whole source voltage drops across the inductor: $v_L(0^+) = 12\, \text{V}$. Just after switching the inductor behaves like an open circuit, then the voltage across it dies out.
+
+        > **Check**: $v_L = L\, \dfrac{di_L}{dt} = 0.2 \cdot 0.3 \cdot 200\, e^{-200\,t} = 12\, e^{-200\,t}\, \text{V}$.
+    * **Instant at which $i_L$ reaches $90\,\%$**:
+        $90\,\%$ of $0.3\, \text{A}$ is $0.27\, \text{A}$. We require the bracket to equal $0.9$:
+        $$
+        0.9 = 1 - e^{-t/\tau}
+        \quad\Longrightarrow\quad
+        e^{-t/\tau} = 0.1
+        \quad\Longrightarrow\quad
+        \boxed{t = \tau \ln 10 = 5\, \text{ms} \cdot 2.303 = 11.5\, \text{ms}}
+        $$
+    * **Energy stored at steady state**:
+        $$
+        \boxed{E_L = \tfrac{1}{2}\, L\, I_\infty^2 = \tfrac{1}{2} \cdot 0.2\, \text{H} \cdot (0.3\, \text{A})^2 = 9\, \text{mJ}}
+        $$
+    * **De-energising the inductor ($t' \ge 0$)**:
+        With the switch in position 2 the source is replaced by a short circuit: the $R$–$L$ series closes on itself and the resistance seen by the inductor is still $R$, so the time constant does not change: $\tau = 5\, \text{ms}$.
+        - **Initial value**: the current is continuous, so $i_L(0^+) = 0.3\, \text{A}$ (the steady-state value of the previous phase).
+        - **Final value**: there are no sources, so the current dies out: $i_L(\infty) = 0$.
+
+        $$
+        \boxed{i_L(t') = 0.3\, e^{-t'/\tau} = 0.3\, e^{-200\,t'}\, \text{A}}
+        $$
+        In the loop without a source KVL gives $v_L + R\, i_L = 0$, so:
+        $$
+        \boxed{v_L(t') = -R\, i_L(t') = -12\, e^{-200\,t'}\, \text{V}}
+        $$
+        The inductor voltage jumps **abruptly** from $0$ (steady state) to $-12\, \text{V}$: the inductor current cannot jump, the voltage can. The minus sign shows that the inductor now behaves like a source and keeps the current going while it hands the energy $E_L$ to the resistor.
+
+        For the instant at which the current falls to $50\, \text{mA} = 0.05\, \text{A}$:
+        $$
+        0.05 = 0.3\, e^{-t'/\tau}
+        \quad\Longrightarrow\quad
+        e^{-t'/\tau} = \frac{0.05}{0.3} = \frac{1}{6}
+        \quad\Longrightarrow\quad
+        \boxed{t' = \tau \ln 6 = 5\, \text{ms} \cdot 1.792 = 8.96\, \text{ms}}
+        $$
+
+    * **Plots**:
+        <Figura src="/images/circuiti/transitori-es5-grafici-en.svg" alt="Inductor current and voltage in exercise 2.5, while energising and de-energising" larghezza='45rem'>
+            Exercise 2.5: $i_L$ and $v_L$ while energising (from $t = 0$) and de-energising (from $t' = 0$), with the requested values.
+        </Figura>
+ 
+        In the plot the switch goes back to position 2 after $30\, \text{ms} = 6\tau$, long enough to complete the first transient. The current carries on from $300\, \text{mA}$ without jumps, while the inductor voltage jumps abruptly from $0$ to $-12\, \text{V}$.
+ 
+    > **A note on the switch**: we assumed that the switch changes position without ever breaking the loop. If the current $i_L$ were interrupted abruptly, the rate of change $\dfrac{di_L}{dt}$ would be enormous and the voltage $v_L = L \dfrac{di_L}{dt}$ extremely high: this is the spark you see when opening a strongly inductive circuit.
+
+
+</div>
+</details>
+
+## Exercise 2.6
+{/*
+  DISEGNO transitori-es6.svg: RC con interruttore che si chiude e si riapre
+  - Lato sinistro: generatore Vg = 15 V, con il + in alto.
+  - Lato superiore: interruttore T (aperto, con le scritte "si chiude a t = 0" e "si riapre a t = T1 = 40 ms"), poi il resistore R1 = 6 kΩ, fino al nodo A.
+  - Dal nodo A partono verso il basso, in parallelo fra loro, due rami: il resistore R2 = 12 kΩ e il condensatore C = 10 µF (piastra + in alto). Entrambi finiscono a massa.
+  - Lato inferiore: filo di massa continuo.
+  - Da segnare: il nodo A; la tensione vC accanto a C, + in alto; la corrente iC sul ramo del condensatore con la freccia verso il basso (entrante nella piastra superiore). Puoi scrivere vC(0) = 0.
+*/}
+  <Figura src="/images/circuiti/transitori-es6-en.svg" alt="Transients - Exercise 6" larghezza='40rem'>
+    Exercise 2.6.
+  </Figura>
+In the circuit in the figure the capacitor is initially uncharged. Switch $T$ closes at $t = 0$ and opens again at $T_1 = 40\, \text{ms}$. With $V_g = 15\, \text{V}$, $R_1 = 6\, \text{k}\Omega$, $R_2 = 12\, \text{k}\Omega$ and $C = 10\, \mu\text{F}$, compute:
+1. the voltage $v_C(t)$ for $0 \le t \le T_1$ (switch closed);
+2. the value $v_C(T_1)$ reached when the switch opens;
+3. the voltage $v_C(t)$ for $t \ge T_1$ (switch open);
+4. the capacitor voltage at $t = 100\, \text{ms}$;
+5. the instant at which the capacitor voltage falls to $1\, \text{V}$;
+6. the capacitor current $i_C$ (entering the top plate) just before and just after $T_1$, commenting on the result;
+7. a qualitative plot of $v_C(t)$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+    The circuit changes structure twice (closing and opening of $T$), so there are **two consecutive transients**. For each one we apply the three steps of the method. The link between them is the continuity of the capacitor voltage: the value reached at the end of the first transient is the initial value of the second.
+
+    #### Phase 1: switch closed ($0 \le t \le T_1$)
+
+    * **Thévenin equivalent seen by the capacitor**:
+        We disconnect the capacitor (which is in parallel with $R_2$). The open-circuit voltage is the one across $R_2$, given by the [voltage divider](/en/fondamenti/serie-parallelo/#voltage-divider):
+        $$
+        V_{th} = V_g \cdot \frac{R_2}{R_1 + R_2} = 15 \cdot \frac{12}{6 + 12} = 10\, \text{V}
+        $$
+        With the source off (short circuit), $R_1$ and $R_2$ are in parallel at the capacitor terminals:
+        $$
+        R_{th} = R_1 \parallel R_2 = \frac{6 \cdot 12}{6 + 12} = 4\, \text{k}\Omega
+        $$
+        The time constant of the first transient is:
+        $$
+        \tau_1 = R_{th} \cdot C = 4 \cdot 10^{3}\, \Omega \cdot 10 \cdot 10^{-6}\, \text{F} = 0.04\, \text{s} = 40\, \text{ms}
+        $$
+    * **Computing $v_C(t)$ for $0 \le t \le T_1$**:
+        The capacitor is initially uncharged, $v_C(0^+) = 0$, and at steady state it would tend to $V_{th}$:
+        $$
+        \boxed{v_C(t) = V_{th}\left(1 - e^{-t/\tau_1}\right) = 10\left(1 - e^{-25\,t}\right)\text{V}}
+        $$
+        where $t$ is in seconds, because $1/\tau_1 = 25\, \text{s}^{-1}$.
+    * **Value reached when the switch opens**:
+        The switch opens at $T_1 = 40\, \text{ms}$, which happens to equal $\tau_1$:
+        $$
+        \boxed{v_C(T_1) = 10\left(1 - e^{-T_1/\tau_1}\right) = 10\left(1 - e^{-1}\right) = 6.32\, \text{V}}
+        $$
+        The transient was interrupted when the capacitor had reached $63.2\,\%$ of the final value $V_{th}$ it would have reached had the switch stayed closed.
+
+    #### Phase 2: switch open ($t \ge T_1$)
+        With the switch open the source branch is detached: no more current flows in $R_1$ and the capacitor stays connected only to $R_2$. It discharges through $R_2$ with a new time constant:
+        $$
+        \tau_2 = R_2 \cdot C = 12 \cdot 10^{3}\, \Omega \cdot 10 \cdot 10^{-6}\, \text{F} = 0.12\, \text{s} = 120\, \text{ms}
+        $$
+        Discharging is slower than charging ($\tau_2 \gt \tau_1$), because the capacitor now sees $12\, \text{k}\Omega$ instead of $4\, \text{k}\Omega$.
+    * **Computing $v_C(t)$ for $t \ge T_1$**:
+        - **Initial value**: by continuity of the capacitor voltage $v_C(T_1^+) = v_C(T_1^-) = 6.32\, \text{V}$.
+        - **Final value**: no sources are connected any more, so the capacitor discharges completely: $v_C(\infty) = 0$.
+
+        The new transient starts at $t = T_1$, so the formula contains the time elapsed since opening, $t - T_1$:
+        $$
+        \boxed{v_C(t) = 6.32\, e^{-(t - T_1)/\tau_2} = 6.32\, e^{-(t - 0.04)/0.12}\, \text{V} \qquad (t \ge T_1)}
+        $$
+    * **Voltage at $t = 100\, \text{ms}$**:
+        The time elapsed since opening is $t - T_1 = 100 - 40 = 60\, \text{ms} = 0.5\,\tau_2$:
+        $$
+        v_C(100\, \text{ms}) = 6.32\, e^{-60/120} = 6.32\, e^{-0.5} = 6.32 \cdot 0.6065 = 3.83\, \text{V}
+        $$
+    * **Instant at which $v_C = 1\, \text{V}$**:
+        $$
+        1 = 6.32\, e^{-(t - T_1)/\tau_2}
+        \quad\Longrightarrow\quad
+        e^{-(t - T_1)/\tau_2} = \frac{1}{6.32}
+        $$
+        With the natural logarithm, recalling that $\ln \dfrac{1}{6.32} = -\ln 6.32$:
+        $$
+        t - T_1 = \tau_2 \ln 6.32 = 120\, \text{ms} \cdot 1.844 = 221.3\, \text{ms}
+        $$
+        ⚠︎ This is the time elapsed **since opening**: to get the instant we want, $T_1$ must be added.
+        $$
+        \boxed{t = T_1 + 221.3\, \text{ms} = 40 + 221.3 = 261.3\, \text{ms}}
+        $$
+    * **Capacitor current around $T_1$**:
+        Just before opening we use the Thévenin equivalent circuit of phase 1, in which the capacitor current flows through $R_{th}$:
+        $$
+        i_C(T_1^-) = \frac{V_{th} - v_C(T_1)}{R_{th}} = \frac{10 - 6.32}{4\, \text{k}\Omega} = 0.92\, \text{mA}
+        $$
+        Just after opening the capacitor discharges through $R_2$: the current leaves the top plate, so it is negative with respect to the chosen direction.
+        $$
+        i_C(T_1^+) = -\frac{v_C(T_1)}{R_2} = -\frac{6.32}{12\, \text{k}\Omega} = -0.527\, \text{mA}
+        $$
+        The capacitor voltage is continuous ($6.32\, \text{V}$ before and after), while the **current jumps** from $+0.92\, \text{mA}$ to $-0.527\, \text{mA}$, also changing direction: before, the capacitor was charging, now it is discharging. Only the capacitor voltage has to be continuous, not the current.
+
+ 
+        <Figura src="/images/circuiti/transitori-es6-2-en.svg" alt="Capacitor voltage in exercise 2.6" larghezza='30rem'>
+            $v_C(t)$: charging until $T_1$, then discharging.
+        </Figura>
+     * **Plot of $v_C(t)$**:
+        The plot is made of two exponential arcs: for $t \le T_1$ the voltage rises from $0$ towards $10\, \text{V}$, without reaching them, up to $6.32\, \text{V}$; for $t \ge T_1$ it falls towards $0$ with a gentler slope, because $\tau_2 \gt \tau_1$. At $t = T_1$ the plot has a corner but no jump.
+        <Figura src="/images/circuiti/transitori-es6-3-en.svg" alt="Capacitor current in exercise 2.6" larghezza='30rem'>
+            $i_C(t)$: the current jumps at $T_1$.
+        </Figura>
+    * **Plot of $i_C(t)$**:
+         The current starts at $V_{th} / R_{th} = 2.5\, \text{mA}$ and decreases with time constant $\tau_1$ down to $0.92\, \text{mA}$. At $T_1$ the circuit changes and the current jumps to $-0.527\, \text{mA}$, that is, it changes direction. It then tends to zero with time constant $\tau_2$. The voltage $v_C$ is continuous at $T_1$, the current is not.
+
+
+</div>
+</details>

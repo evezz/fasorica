@@ -1,5 +1,13 @@
+---
+const en = Astro.locals.starlightRoute.locale === 'en';
+---
+
 <div class="autoria">
-  <strong>Autorialità e Trasparenza</strong> — Il contenuto di questa lezione è stato controllato e verificato da un umano per garantirne la correttezza didattica e scientifica.
+  {en ? (
+    <><strong>Authorship and transparency</strong> — The content of this lesson has been checked and verified by a human to ensure it is didactically and scientifically correct.</>
+  ) : (
+    <><strong>Autorialità e Trasparenza</strong> — Il contenuto di questa lezione è stato controllato e verificato da un umano per garantirne la correttezza didattica e scientifica.</>
+  )}
 </div>
 
 <style>

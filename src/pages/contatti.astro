@@ -1,0 +1,88 @@
+---
+import PaginaInfo from '../layouts/PaginaInfo.astro';
+
+const email = 'info@fasorica.org';
+
+// Ogni voce apre un'email con oggetto (e traccia del messaggio) già scritti.
+const mailto = (oggetto: string, testo: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
+
+const motivi = [
+  {
+    titolo: 'Hai trovato un errore',
+    testo: 'Indica la lezione, il passaggio o la formula e che cosa non ti torna.',
+    azione: 'Segnala un errore',
+    link: mailto('Errore in una lezione', 'Lezione:\nPassaggio o formula:\nCosa non torna:\n'),
+  },
+  {
+    titolo: 'Hai un dubbio',
+    testo: 'Racconta fin dove hai capito e in quale punto ti sei bloccato.',
+    azione: 'Fai una domanda',
+    link: mailto('Domanda su una lezione', 'Lezione:\nFin qui ho capito:\nMi blocco quando:\n'),
+  },
+  {
+    titolo: 'Hai un’idea',
+    testo: 'Un argomento che manca, un esercizio, un miglioramento o una proposta di collaborazione.',
+    azione: 'Proponi qualcosa',
+    link: mailto('Proposta per Fasorica', ''),
+  },
+];
+---
+
+<PaginaInfo titolo="Contatti" descrizione="Segnala un errore, fai una domanda su una lezione o proponi un argomento per Fasorica.">
+
+  <header class="pi-testa">
+    <div>
+      <h1>Contatti</h1>
+      <p class="pi-apertura">
+        Un errore in una spiegazione, un dubbio su un argomento, un suggerimento? Scrivimi!
+      </p>
+    </div>
+  </header>
+
+  <div class="pi-email">
+    <a class="pi-indirizzo" href={`mailto:${email}`}>{email}</a>
+    <button type="button" class="pi-pulsante" data-copia={email} data-fatto="Indirizzo copiato" data-errore="Copia non riuscita: selezionalo a mano" aria-live="polite">Copia indirizzo</button>
+  </div>
+
+  <section class="pi-sezione">
+    <h2>Per cosa scrivermi</h2>
+    <ul class="pi-voci">
+      {motivi.map((m) => (
+        <li>
+          <h3>{m.titolo}</h3>
+          <p>{m.testo}</p>
+          <a href={m.link}>{m.azione}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pi-sezione">
+    <h2>Che cosa aspettarti</h2>
+    <div class="pi-testo">
+      <p>Cerco di rispondere a tutti i messaggi nel più breve tempo possibile.</p>
+      <p>
+        Fasorica è un progetto in continua evoluzione e il contributo di chi lo utilizza è prezioso
+        per migliorarlo.
+      </p>
+    </div>
+  </section>
+
+</PaginaInfo>
+
+<script>
+  const bottone = document.querySelector<HTMLButtonElement>('[data-copia]');
+
+  const iniziale = bottone?.textContent ?? '';
+
+  bottone?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(bottone.dataset.copia ?? '');
+      bottone.textContent = bottone.dataset.fatto ?? '';
+    } catch {
+      bottone.textContent = bottone.dataset.errore ?? '';
+    }
+    setTimeout(() => (bottone.textContent = iniziale), 2500);
+  });
+</script>

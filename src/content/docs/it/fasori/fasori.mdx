@@ -10,7 +10,7 @@ import FasoreScroll from '../../../../components/FasoreScroll.astro';
 <FasoreScroll />
 
 L'analisi dei circuiti in regime alternato effettuata direttamente nel dominio del tempo richiede la risoluzione di equazioni differenziali (cioè equazioni dove l'incognita è una funzione, per esempio tensione o corrente, e nella stessa equazione compaiono le derivate della funzione stessa).
-Questo succede perché icomponenti reattivi (condensatore e induttore) presentano una derivata nella loro equazione caratteristica.
+Questo succede perché i componenti reattivi (condensatore e induttore) presentano una derivata nella loro equazione caratteristica.
 L'introduzione dei **fasori** (ideata da Charles Proteus Steinmetz) permette di trasformare le equazioni differenziali temporali in **equazioni algebriche** (senza derivate!!), semplificando drasticamente l'analisi dei circuiti lineari.
 
 ## Definizione di fasore
@@ -31,7 +31,7 @@ $$
 v(t) = \text{Re}\left\{ V_m e^{j(\omega t + \phi)} \right\} = \text{Re}\left\{ \underbrace{V_m e^{j\phi}}_{\text{Fasore } \mathbf{V}} \cdot e^{j\omega t} \right\}
 $$
 
-Isolando la parte indipendente dal tempo $t$ (perchè appunto la frequenza non cambia e non vogliamo portarcela dietro), definiamo il **fasore della tensione $\mathbf{V}$**:
+Isolando la parte indipendente dal tempo $t$ (perché appunto la frequenza non cambia e non vogliamo portarcela dietro), definiamo il **fasore della tensione $\mathbf{V}$**:
 
 <div style="text-align: center; margin: 1.5rem 0; font-size: 1.3rem;">
 $$

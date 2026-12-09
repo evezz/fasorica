@@ -1,17 +1,53 @@
 ---
+import '../styles/tema.css';
+import { linguaDi, menu, pagine, stessaPaginaIn } from '../i18n';
+
+const percorso = Astro.url.pathname;
+const lingua = linguaDi(percorso);
+const voci = menu[lingua];
+const t = {
+  it: { menu: 'Menu', tema: 'Cambia tema chiaro o scuro', lingua: 'Lingua', pagine: 'Pagine del sito' },
+  en: { menu: 'Menu', tema: 'Switch light or dark theme', lingua: 'Language', pagine: 'Site pages' },
+}[lingua];
 ---
 
 <div class="fasorica-navbar">
   <div class="fasorica-navbar-inner">
 
-    <a href="/" class="fasorica-logo">
+    <a href={pagine.home[lingua]} class="fasorica-logo">
       FASORICA
     </a>
 
-    <nav class="fasorica-nav">
-      <a href="/contatti/">Contatti</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/chi-sono/">Chi sono</a>
+    <nav class="fasorica-nav" aria-label={t.pagine}>
+      {voci.map((v) => <a href={v.href}>{v.nome}</a>)}
+    </nav>
+
+    <div class="fa-strumenti">
+      <nav class="fa-lingue" aria-label={t.lingua}>
+        {(['it', 'en'] as const).map((l) => (
+          <a href={stessaPaginaIn(percorso, l)} hreflang={l} lang={l} aria-current={l === lingua ? 'true' : undefined}>
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+
+      <button type="button" class="fa-icona" data-fa-tema aria-label={t.tema} title={t.tema}>
+        <svg class="fa-luna" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
+        <svg class="fa-sole" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
+        </svg>
+      </button>
+
+      <button type="button" class="fa-icona fa-apri-menu" popovertarget="fa-menu" aria-label={t.menu}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+
+    <nav id="fa-menu" class="fa-menu" popover aria-label={t.pagine}>
+      {voci.map((v) => <a href={v.href}>{v.nome}</a>)}
     </nav>
 
   </div>
@@ -19,150 +55,202 @@
 
 <style is:global>
 
+/* Lo spazio della barra di scorrimento è sempre riservato: così i link al centro
+   non si spostano passando da una pagina corta a una lunga. */
+html {
+  scrollbar-gutter: stable;
+}
+
 .fasorica-navbar {
   width: 100%;
   height: 72px;
-
   margin: 0;
   padding: 0;
 
-  background: #f8f7f3;
-  border-bottom: 1px solid #e8e5df;
-
+  background: var(--nav-sfondo);
+  border-bottom: 1px solid var(--nav-bordo);
   box-sizing: border-box;
+
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .fasorica-navbar-inner {
   width: 100%;
   height: 100%;
-
   margin: 0;
   padding: 0 48px;
 
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-
   box-sizing: border-box;
 }
 
-
-/* =========================================================
-   LOGO
-   ========================================================= */
-
-.fasorica-logo {
-  justify-self: start;
-
+.fasorica-navbar a,
+.fa-menu a {
   margin: 0;
-  padding: 0;
-
-  color: #252525 !important;
-
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif !important;
-
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  letter-spacing: 0.04em !important;
-
-  text-decoration: none !important;
-
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-.fasorica-logo:hover,
-.fasorica-logo:focus,
-.fasorica-logo:active {
-  color: #252525 !important;
-  background: transparent !important;
-
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  line-height: 1;
   text-decoration: none !important;
 }
 
+.fasorica-navbar a.fasorica-logo {
+  justify-self: start;
+  color: var(--nav-testo);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 
-/* =========================================================
-   LINK CENTRALI
-   ========================================================= */
+
+/* ---------- link centrali ---------- */
 
 .fasorica-nav {
   justify-self: center;
-
   display: flex;
   align-items: center;
-  justify-content: center;
-
   gap: 32px;
-
-  margin: 0;
-  padding: 0;
 }
 
-.fasorica-nav a {
-  margin: 0;
-  padding: 0;
-
-  color: #55534f !important;
-  background: transparent !important;
-
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif !important;
-
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-
-  text-decoration: none !important;
-
-  border: 0 !important;
-  box-shadow: none !important;
-
+.fasorica-navbar .fasorica-nav a {
+  color: var(--nav-link);
+  font-size: 14px;
   transition: color 0.2s ease;
 }
 
-.fasorica-nav a:hover,
-.fasorica-nav a:focus,
-.fasorica-nav a:active {
-  color: #252525 !important;
-  background: transparent !important;
-
-  text-decoration: none !important;
+.fasorica-navbar .fasorica-nav a:hover {
+  color: var(--nav-testo);
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+/* ---------- lingua e tema, a destra ---------- */
 
-@media (max-width: 700px) {
+.fa-strumenti {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
+.fa-lingue {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--nav-bordo-forte);
+  border-radius: 8px;
+}
+
+.fasorica-navbar .fa-lingue a {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: var(--nav-link);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fasorica-navbar .fa-lingue a[aria-current] {
+  color: var(--nav-sfondo);
+  background: var(--nav-testo);
+}
+
+.fasorica-navbar button.fa-icona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  color: var(--nav-testo);
+  background: transparent;
+  border: 1px solid var(--nav-bordo-forte);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fa-icona svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fa-icona .fa-sole,
+:root[data-theme='dark'] .fa-icona .fa-luna {
+  display: none;
+}
+
+:root[data-theme='dark'] .fa-icona .fa-sole {
+  display: block;
+}
+
+.fasorica-navbar button.fa-apri-menu {
+  display: none;
+}
+
+
+/* ---------- menu da schermo stretto ---------- */
+
+.fa-menu {
+  position: fixed;
+  inset: 64px 0 auto 0;
+  width: auto;
+  margin: 0;
+  padding: 8px 16px 16px;
+  background: var(--nav-sfondo);
+  border: 0;
+  border-bottom: 1px solid var(--nav-bordo-forte);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.fa-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.fa-menu a {
+  padding: 14px 0;
+  color: var(--nav-testo);
+  font: 16px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (max-width: 49.99rem) {
   .fasorica-navbar {
     height: 64px;
   }
 
   .fasorica-navbar-inner {
-    padding: 0 20px;
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
   }
 
   .fasorica-nav {
     display: none;
   }
 
+  .fasorica-navbar button.fa-apri-menu {
+    display: inline-flex;
+  }
+
+  /* Nelle lezioni a destra c'è il pulsante del menu di Starlight, che contiene anche i link del sito. */
+  html[data-has-sidebar] .fasorica-navbar button.fa-apri-menu {
+    display: none;
+  }
+
+  html[data-has-sidebar] .fasorica-navbar-inner {
+    padding-right: 60px;
+  }
 }
 
 </style>

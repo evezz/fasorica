@@ -1,0 +1,32 @@
+---
+// Va nel <head> di ogni pagina: applica il tema prima che la pagina venga disegnata
+// e gestisce il pulsante nella navbar. Senza una scelta salvata si segue il dispositivo.
+---
+
+<script is:inline>
+  (() => {
+    // stessa chiave usata da Starlight
+    const CHIAVE = 'starlight-theme';
+    const leggi = () => {
+      try { return localStorage.getItem(CHIAVE); } catch { return null; }
+    };
+    const dispositivo = window.matchMedia('(prefers-color-scheme: dark)');
+    const scelto = () => {
+      const v = leggi();
+      return v === 'light' || v === 'dark' ? v : dispositivo.matches ? 'dark' : 'light';
+    };
+    const applica = (tema) => (document.documentElement.dataset.theme = tema);
+
+    applica(scelto());
+    window.StarlightThemeProvider = { updatePickers() {} };
+    dispositivo.addEventListener('change', () => applica(scelto()));
+    window.addEventListener('pageshow', () => applica(scelto()));
+
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element) || !e.target.closest('[data-fa-tema]')) return;
+      const nuovo = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(CHIAVE, nuovo); } catch {}
+      applica(nuovo);
+    });
+  })();
+</script>

@@ -1,41 +1,58 @@
 ---
-import { argomenti } from '../data/lezioni';
+import { argomenti as originali } from '../data/lezioni';
+import * as en from '../data/lessons.en';
+import { linguaDi } from '../i18n';
 
-const prefisso = '/src/content/docs/it/';
+const lingua = linguaDi(Astro.url.pathname);
 
-const esistenti = new Set(
-  Object.keys(import.meta.glob('/src/content/docs/it/**/*.{md,mdx}')).map((p) =>
-    p.slice(prefisso.length).replace(/\.mdx?$/, '').replace(/\/?index$/, '')
-  )
-);
+const percorsi = (files: Record<string, unknown>, prefisso: string) =>
+  new Set(Object.keys(files).map((p) => p.slice(prefisso.length).replace(/\.mdx?$/, '').replace(/\/?index$/, '')));
 
-const etichetta = {
-  superiori: 'Superiori',
-  universita: 'Università',
-};
+const esistenti = percorsi(import.meta.glob('/src/content/docs/it/**/*.{md,mdx}'), '/src/content/docs/it/');
+const tradotte = percorsi(import.meta.glob('/src/content/docs/en/**/*.{md,mdx}'), '/src/content/docs/en/');
+
+const argomenti = originali.map((a) => {
+  const cartella = a.lezioni[0].slug.split('/')[0];
+  const capitolo = lingua === 'en' ? en.capitoli[cartella] : undefined;
+  return {
+    titolo: capitolo?.[0] ?? a.titolo,
+    descrizione: capitolo?.[1] ?? a.descrizione,
+    lezioni: a.lezioni.map((l) => {
+      const voce = lingua === 'en' ? en.lezioni[l.slug] : undefined;
+      return { ...l, titolo: voce?.[0] ?? l.titolo, descrizione: voce?.[1] ?? l.descrizione };
+    }),
+  };
+});
+
+const t = {
+  it: { superiori: 'Superiori', universita: 'Università', cerca: 'Cerca una lezione…', filtra: 'Filtra per livello', tutti: 'Tutti', arrivo: 'In arrivo', italiano: '', lezioni: 'lezioni', di: 'di' },
+  en: { superiori: 'High school', universita: 'University', cerca: 'Search lessons…', filtra: 'Filter by level', tutti: 'All', arrivo: 'Coming soon', italiano: 'In Italian', lezioni: 'lessons', di: 'of' },
+}[lingua];
+
+const etichetta = { superiori: t.superiori, universita: t.universita };
 ---
 
-<div class="lz">
+<div class="lz" data-lezioni={t.lezioni} data-di={t.di}>
 
   <div class="lz-controlli">
     <input
       class="lz-cerca"
       type="search"
-      placeholder="Cerca una lezione…"
-      aria-label="Cerca una lezione"
+      placeholder={t.cerca}
+      aria-label={t.cerca}
     />
 
-    <div class="lz-filtri" role="group" aria-label="Filtra per livello">
+    <div class="lz-filtri" role="group" aria-label={t.filtra}>
       <button type="button" data-livello="tutti" aria-pressed="true">
-        Tutti
+        {t.tutti}
       </button>
 
       <button type="button" data-livello="superiori" aria-pressed="false">
-        Superiori
+        {t.superiori}
       </button>
 
       <button type="button" data-livello="universita" aria-pressed="false">
-        Università
+        {t.universita}
       </button>
     </div>
 
@@ -76,7 +93,7 @@ const etichetta = {
                   {pronta ? (
                     <a
                       class="lz-titolo"
-                      href={`/it/${l.slug}/`}
+                      href={`/${lingua}/${l.slug}/`}
                     >
                       {l.titolo}
                     </a>
@@ -100,11 +117,13 @@ const etichetta = {
                       {etichetta[x]}
                     </span>
                   ))}
+                  {lingua === 'en' && pronta && !tradotte.has(l.slug) && (
+                    <span class="lz-tag">{t.italiano}</span>
+                  )}
+
 
                   {!pronta && (
-                    <span class="lz-tag lz-arrivo">
-                      In arrivo
-                    </span>
+                    <span class="lz-tag lz-arrivo">{t.arrivo}</span>
                   )}
 
                 </div>
@@ -121,9 +140,7 @@ const etichetta = {
   </div>
 
 
-  <p class="lz-vuoto" hidden>
-    Nessuna lezione trovata. Prova con un'altra parola.
-  </p>
+  <p class="lz-vuoto" hidden>{lingua === 'en' ? 'No lessons found.' : 'Nessuna lezione trovata. Prova con un\'altra parola.'}</p>
 
 </div>
 
@@ -135,13 +152,13 @@ const etichetta = {
      ========================================================= */
 
   .lz {
-    --lz-text: #252525;
-    --lz-muted: #686661;
-    --lz-light: #8a8882;
-    --lz-border: #dedbd4;
-    --lz-border-light: #e8e5df;
-    --lz-surface: #f8f7f3;
-    --lz-surface-hover: #eeece7;
+    --lz-text: var(--fa-text);
+    --lz-muted: var(--fa-text-muted);
+    --lz-light: var(--fa-text-light);
+    --lz-border: var(--fa-border);
+    --lz-border-light: var(--fa-border-light);
+    --lz-surface: var(--fa-surface);
+    --lz-surface-hover: var(--fa-surface-hover);
 
     width: 100%;
     color: var(--lz-text);
@@ -175,8 +192,9 @@ const etichetta = {
     border-bottom: 1px solid var(--lz-border);
   }
 
+  /* il campo di ricerca occupa una riga intera, i filtri vanno sotto */
   .lz-cerca {
-    flex: 1 1 20rem;
+    flex: 1 0 100%;
 
     min-width: 0;
 
@@ -188,7 +206,7 @@ const etichetta = {
     font-size: 0.9rem;
 
     color: var(--lz-text) !important;
-    background: #faf9f6 !important;
+    background: var(--fa-sheet) !important;
 
     border: 1px solid var(--lz-border) !important;
     border-radius: 8px !important;
@@ -203,8 +221,8 @@ const etichetta = {
   }
 
   .lz-cerca:focus {
-    border-color: #aaa69e !important;
-    box-shadow: 0 0 0 3px #e9e6df !important;
+    border-color: var(--fa-text-light) !important;
+    box-shadow: 0 0 0 3px var(--fa-accent-soft) !important;
   }
 
 
@@ -213,47 +231,63 @@ const etichetta = {
      ========================================================= */
 
   .lz-filtri {
-    display: flex;
-    align-items: center;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    gap: 2px;
+    gap: 2px !important;
 
-    padding: 3px;
+    width: fit-content !important;
+    height: 40px !important;
 
-    background: var(--lz-surface);
+    margin: 0 !important;
+    padding: 3px !important;
 
-    border: 1px solid var(--lz-border);
-    border-radius: 8px;
-  }
+    background: var(--fa-surface) !important;
 
-  .lz-filtri button {
-    height: 34px;
-
-    padding: 0 0.85rem;
-
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 500;
-
-    color: #686661 !important;
-    background: transparent !important;
-
-    border: 0 !important;
-    border-radius: 6px;
-
-    cursor: pointer;
+    border: 1px solid var(--fa-border) !important;
+    border-radius: 8px !important;
 
     box-shadow: none !important;
   }
 
+  .lz-filtri button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    height: 32px !important;
+
+    margin: 0 !important;
+    padding: 0 0.9rem !important;
+
+    font-family: inherit !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+
+    color: var(--fa-text-muted) !important;
+    background: transparent !important;
+
+    border: 0 !important;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+  }
+
   .lz-filtri button:hover {
-    color: #252525 !important;
-    background: #eeece7 !important;
+    color: var(--fa-text) !important;
+    background: var(--fa-surface-hover) !important;
   }
 
   .lz-filtri button[aria-pressed='true'] {
-    color: #f3f1ec !important;
-    background: #45443f !important;
+    color: var(--fa-page) !important;
+    background: var(--fa-accent) !important;
   }
 
 
@@ -324,7 +358,7 @@ const etichetta = {
 
     letter-spacing: 0.05em;
 
-    color: #77746e !important;
+    color: var(--fa-text-light) !important;
 
     font-variant-numeric: tabular-nums;
   }
@@ -347,7 +381,7 @@ const etichetta = {
 
     letter-spacing: -0.01em;
 
-    color: #252525 !important;
+    color: var(--fa-text) !important;
   }
 
   .lz-testata p {
@@ -357,7 +391,7 @@ const etichetta = {
     font-size: 0.86rem;
     line-height: 1.5;
 
-    color: #686661 !important;
+    color: var(--fa-text-muted) !important;
   }
 
 
@@ -422,17 +456,17 @@ const etichetta = {
     line-height: 1.4;
     font-weight: 600;
 
-    color: #252525 !important;
+    color: var(--fa-text) !important;
 
     text-decoration: none !important;
   }
 
   .lz-titolo:hover {
-    color: #55534f !important;
+    color: var(--fa-text-muted) !important;
   }
 
   .lz-spento {
-    color: #77746e !important;
+    color: var(--fa-text-light) !important;
     font-weight: 500;
   }
 
@@ -443,7 +477,7 @@ const etichetta = {
     font-size: 0.9rem;
     line-height: 1.45;
 
-    color: #686661 !important;
+    color: var(--fa-text-muted) !important;
   }
 
 
@@ -475,7 +509,7 @@ const etichetta = {
     line-height: 1.4;
     font-weight: 500;
 
-    color: #686661 !important;
+    color: var(--fa-text-muted) !important;
     background: var(--lz-surface) !important;
 
     border: 1px solid var(--lz-border) !important;
@@ -485,7 +519,7 @@ const etichetta = {
   }
 
   .lz-arrivo {
-    color: #77746e !important;
+    color: var(--fa-text-light) !important;
 
     background: transparent !important;
 
@@ -526,10 +560,6 @@ const etichetta = {
 
     .lz-controlli {
       align-items: stretch;
-    }
-
-    .lz-cerca {
-      flex-basis: 100%;
     }
 
     .lz-filtri {
@@ -638,8 +668,8 @@ const etichetta = {
 
       conteggio.textContent =
         visibili === voci.length
-          ? `${visibili} lezioni`
-          : `${visibili} di ${voci.length} lezioni`;
+          ? `${visibili} ${radice.dataset.lezioni}`
+          : `${visibili} ${radice.dataset.di} ${voci.length} ${radice.dataset.lezioni}`;
 
       vuoto.hidden = visibili > 0;
 

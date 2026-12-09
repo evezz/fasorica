@@ -1,0 +1,240 @@
+---
+title: Power in alternating current and power factor correction
+description: Real, reactive and apparent power, the power triangle and the analytical calculation of the power factor correction capacitor.
+---
+
+In alternating current (AC) circuits in sinusoidal steady state, computing power requires more care than in direct current. Reactive elements (inductors and capacitors) introduce a phase shift between voltage and current, giving rise to different kinds of power that coexist in the same network.
+
+## Instantaneous power and its components
+
+Consider a generic two-terminal element supplied with a sinusoidal voltage $v(t)$ and carrying a current $i(t)$:
+
+$$
+v(t) = V_m \cos(\omega t) \qquad \text{and} \qquad i(t) = I_m \cos(\omega t - \varphi)
+$$
+
+where:
+
+  - $V_m$ and $I_m$ are the peak values of voltage and current.
+  - $\omega = 2\pi f$ is the angular frequency in rad/s.
+  - $\varphi$ is the phase angle of the current with respect to the voltage.
+
+The instantaneous power $p(t) = v(t) \cdot i(t)$ can be written so as to highlight its two fundamental physical contributions:
+
+$$
+p(t) = \underbrace{V I \cos(\varphi) \left[ 1 + \cos(2\omega t) \right]}_{\text{Instantaneous real power}} + \underbrace{V I \sin(\varphi) \sin(2\omega t)}_{\text{Instantaneous reactive power}}
+$$
+
+* **The first contribution** is related to the real power $P = V I \cos(\varphi)$: it is always greater than or equal to zero and represents the energy converted into useful work.
+* **The second contribution** is related to the reactive power $Q = V I \sin(\varphi)$: it has zero average value and represents the energy that keeps oscillating, at frequency $2\omega$, between the source and the electric or magnetic fields of the load.
+
+<details style="margin: 1.5rem 0; padding: 0.8rem 1.2rem; background: var(--fa-surface, #f8f7f3); border: 1px solid var(--fa-border, #dedbd4); border-radius: 8px;">
+  <summary style="cursor: pointer; font-weight: 600; color: #252525;">
+    Show the mathematical steps
+  </summary>
+
+  <div style="margin-top: 1rem;">
+    We start from the point-by-point product of voltage and current:
+
+    $$
+    p(t) = v(t) \cdot i(t) = V_m I_m \cos(\omega t) \cos(\omega t - \varphi)
+    $$
+
+    Applying the product-to-sum formula $\cos(\alpha)\cos(\beta) = \frac{1}{2}[\cos(\alpha - \beta) + \cos(\alpha + \beta)]$ and recalling the RMS values $V = \frac{V_m}{\sqrt{2}}$ and $I = \frac{I_m}{\sqrt{2}}$:
+
+    $$
+    p(t) = V I \cos(\varphi) + V I \cos(2\omega t - \varphi)
+    $$
+
+    Expanding the second cosine with the angle subtraction formula $\cos(2\omega t - \varphi) = \cos(2\omega t)\cos(\varphi) + \sin(2\omega t)\sin(\varphi)$, the instantaneous power splits explicitly into three terms:
+
+    $$
+    p(t) = V I \cos(\varphi) + V I \cos(\varphi) \cos(2\omega t) + V I \sin(\varphi) \sin(2\omega t)
+    $$
+
+    Factoring out $V I \cos(\varphi)$ from the first two terms gives the final formula.
+  </div>
+</details>
+
+> **⚠︎ Careful**: $V$ and $I$ are the RMS values of voltage and current ($V = \frac{V_m}{\sqrt{2}}, I = \frac{I_m}{\sqrt{2}}$)
+
+## The three definitions of power
+
+From the analysis of instantaneous power we define the three fundamental quantities of AC circuits.
+
+### 1. Real power ($P$)
+It is the time average of the instantaneous power over one period, and it is the power actually converted into other forms of energy (mechanical, thermal, light).
+
+$$
+P = V I \cos(\varphi) \quad \text{[W]}
+$$
+
+Unit of measurement: **watt** ($\text{W}$).
+
+### 2. Reactive power ($Q$)
+It is the amplitude of the oscillating component of the instantaneous power, that is, the continuous exchange of energy between the grid and magnetic (inductors) or electric (capacitors) fields. It has zero average value and produces no useful work, but it still takes up current in the conductors.
+
+$$
+Q = V I \sin(\varphi) \quad \text{[var]}
+$$
+
+Unit of measurement: **volt-ampere reactive** ($\text{var}$).
+- **Inductive load ($\varphi > 0$):** $Q > 0$ (the load absorbs reactive power).
+- **Capacitive load ($\varphi < 0$):** $Q < 0$ (the load delivers reactive power).
+
+### 3. Apparent power ($S$)
+It is the plain product of the RMS values of voltage and current. It tells us the power that generators, transformers and transmission lines must be able to withstand (it is the quantity used to size them).
+
+$$
+S = V I \quad \text{[VA]}
+$$
+
+Unit of measurement: **volt-ampere** ($\text{VA}$).
+
+## The power triangle and the power factor
+
+From the definitions above, and from the identity $\cos^2\varphi + \sin^2\varphi = 1$, we obtain the **power triangle**, a right triangle with hypotenuse $S$ and legs $P$ and $Q$:
+
+$$
+S = \sqrt{P^2 + Q^2} \qquad \tan(\varphi) = \frac{Q}{P}
+$$
+
+In the complex domain we define the **complex power** $\mathbf{S}$ as the product of the voltage phasor and the conjugate of the current phasor (with RMS values):
+
+$$
+\mathbf{S} = \mathbf{V} \cdot \mathbf{I}^* = P + jQ
+$$
+
+Its magnitude is the apparent power, $|\mathbf{S}| = S$, and its argument is the phase angle $\varphi$.
+
+The **power factor** is the ratio between real power and apparent power. In sinusoidal steady state it coincides with $\cos\varphi$:
+
+$$
+\cos(\varphi) = \frac{P}{S} = \frac{P}{\sqrt{P^2 + Q^2}}
+$$
+
+A power factor close to $1$ means that almost all of the apparent power is real power, that is, the current drawn from the grid is used almost entirely to do useful work (which is what we want!). Since the cosine is an even function, $\cos\varphi$ does not tell an inductive load from a capacitive one: that is why we state whether the power factor is "lagging" (inductive) or "leading" (capacitive).
+
+### Boucherot's theorem
+
+When several loads are connected to the same grid, **real and reactive powers add up algebraically, while apparent power does not**:
+
+$$
+P_{\text{tot}} = \sum_k P_k \qquad Q_{\text{tot}} = \sum_k Q_k \qquad S_{\text{tot}} = \sqrt{P_{\text{tot}}^2 + Q_{\text{tot}}^2} \le \sum_k S_k
+$$
+
+This result is the basis of power factor correction: a capacitor has $Q < 0$ and, added to the $Q > 0$ of the inductive load, reduces the total reactive power requested from the grid.
+
+## The principle of power factor correction
+
+Most industrial loads (electric motors, transformers, welding machines) are **resistive-inductive** ($\varphi > 0$). This means they absorb a large amount of reactive power $Q$.
+
+### Consequences of a low power factor
+1. **High line currents:** to deliver the same real power $P$ at the same voltage $V$, the lower $\cos\varphi$ is, the larger the current required:
+   $$
+   I = \frac{P}{V \cos(\varphi)}
+   $$
+   Cable losses grow with the square of the current ($P_{\text{loss}} = R_{\text{line}} I^2$). Moreover, a larger current causes a larger voltage drop along the lines.
+2. **Oversized installations:** generators, transformers and cables must be sized on the apparent power $S$, not just on the real power $P$.
+3. **Contractual penalties:** distributors apply charges (that is, extra costs) for the reactive energy drawn above a certain threshold. In Italy, for example, the reference is about $33\%$ of the active energy (that is, $\cos\varphi \approx 0.95$), with higher charges below $\cos\varphi = 0.8$. The target is not the ideal power factor $\cos\varphi = 1$, because that could lead to over-correction problems.
+
+**Power factor correction** consists in connecting a capacitor bank in parallel with the inductive load. The capacitor has negative reactive power ($Q < 0$): in practice it generates locally the reactive power the load needs, so that it does not have to travel along the distribution network. The current in the load does not change; what decreases is the current in the part of the line **upstream** (before) the point where the capacitor is connected.
+
+## Analytical calculation of the correction capacitance
+
+We want to reduce the phase angle of the circuit from an initial value $\varphi_1$ to a desired final value $\varphi_2$ (with $\varphi_2 < \varphi_1$, that is $\cos\varphi_2 > \cos\varphi_1$).
+
+### Step 1: initial and final reactive power
+Since the (ideal) capacitor bank is connected in parallel with the load, the voltage $V$ and the real power $P$ **stay the same**: the capacitor absorbs no real power.
+
+From the definition $\frac{Q}{P} = \frac{V I \sin(\varphi)}{V I \cos(\varphi)} = \tan(\varphi)$, we get:
+- Initial reactive power: $Q_1 = P \tan(\varphi_1)$
+- Desired final reactive power: $Q_2 = P \tan(\varphi_2)$
+
+### Step 2: the capacitive reactive power ($Q_C$)
+By Boucherot's theorem, the reactive power seen by the grid after correction is $Q_2 = Q_1 - Q_C$, where $Q_C > 0$ is the **magnitude** of the reactive power supplied by the bank (which, with the passive sign convention, has reactive power $-Q_C$). So $Q_C$ equals the difference between the initial and the final reactive power:
+
+$$
+Q_C = Q_1 - Q_2 = P \tan(\varphi_1) - P \tan(\varphi_2)
+$$
+
+$$
+Q_C = P \left( \tan(\varphi_1) - \tan(\varphi_2) \right)
+$$
+
+### Step 3: finding the capacitance $C$
+A capacitor of capacitance $C$ under the RMS voltage $V$ at angular frequency $\omega$ carries the current $\mathbf{I}_C = j\omega C\,\mathbf{V}$, so its complex power is
+$$
+\mathbf{S}_C = \mathbf{V}\mathbf{I}_C^* = -j\omega C V^2
+$$
+The reactive power, that is the imaginary part of $\mathbf{S}_C$, has magnitude:
+
+$$
+Q_C = \omega C V^2
+$$
+
+Equating the two expressions for $Q_C$:
+
+$$
+\omega C V^2 = P \left( \tan(\varphi_1) - \tan(\varphi_2) \right)
+$$
+
+Isolating the capacitance $C$, we obtain the fundamental formula of power factor correction:
+
+$$
+\boxed{C = \frac{P \left( \tan(\varphi_1) - \tan(\varphi_2) \right)}{\omega V^2}}
+$$
+
+## Worked example
+<div class="esempio">
+  An industrial workshop absorbs a real power $P = 15.4\text{ kW}$ ($15400\text{ W}$) at a voltage $V = 230\text{ V}$ and frequency $f = 50\text{ Hz}$ ($\omega = 314\text{ rad/s}$).
+  
+  The initial power factor of the installation is low: $\cos\varphi_1 = 0.67$. We want to compute the capacitance needed to correct it and bring it to the target value $\cos\varphi_2 = 0.95$.
+  <br />
+
+
+  #### 1. Find the angles and their tangents
+  Using the inverse cosine ($\arccos$) we first find the angles and then their tangents with a calculator:
+
+  > On a calculator, $\arccos$ is usually found by pressing the $\cos^{-1}$ key. <br />
+  > ⚠︎ Remember to set the calculator to degrees ($\text{deg}$), not radians ($\text{rad}$).
+
+  - **Initial state (before the capacitor):**
+    $$
+    \varphi_1 = \arccos(0.67) = 47.9^\circ \implies \tan(47.9^\circ) \approx 1.11
+    $$
+
+  - **Final state (after correction):**
+    $$
+    \varphi_2 = \arccos(0.95) = 18.2^\circ \implies \tan(18.2^\circ) \approx 0.33
+    $$
+
+  
+  #### 2. Compute the reactive power to be compensated ($Q_C$)
+  Let's compute how much reactive power the installation absorbs before and after correction:
+
+  1. Initial reactive power: $Q_1 = P \cdot \tan\varphi_1 = 15400 \cdot 1.11 = 17094\text{ var}$
+  2. Desired final reactive power: $Q_2 = P \cdot \tan\varphi_2 = 15400 \cdot 0.33 = 5082\text{ var}$
+
+  The capacitor bank must supply the difference $Q_C = Q_1 - Q_2$:
+
+  $$
+  Q_C = 17094 - 5082 = 12012\text{ var}
+  $$
+
+  *(Note: you can also use the compact formula directly, $Q_C = P \cdot (\tan\varphi_1 - \tan\varphi_2) = 15400 \cdot (1.11 - 0.33) = 12012\text{ var}$)*
+  <br />
+  
+
+  #### 3. Compute the capacitance of the capacitor ($C$)
+  From the formula for the reactive power of the capacitor, $Q_C = \omega \cdot C \cdot V^2$, we find the capacitance $C$:
+
+  $$
+  C = \frac{Q_C}{\omega \cdot V^2} = \frac{12012}{314 \cdot 230^2}  \approx 0.000723\text{ F}
+  $$
+
+  In microfarads ($\mu\text{F}$):
+  $$
+  C \approx 723\ \mu\text{F}
+  $$
+</div>

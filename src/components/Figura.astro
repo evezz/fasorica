@@ -1,14 +1,15 @@
 ---
 // Figura principale: riquadro centrato con larghezza personalizzabile.
+// Lo stile è in src/styles/lezione.css (classe .figura).
 // Uso: <Figura src="..." alt="..." larghezza="45rem" id="fig-sk">Didascalia</Figura>
 //  oppure: <Figura src="..." alt="..." caption="Didascalia" />
 const { src, alt, larghezza = '34rem', caption, id } = Astro.props;
 const haSlot = Astro.slots.has('default');
 ---
 
-<figure class="figura" id={id} style={`width: ${larghezza}; max-width: 100%; margin: 1.5rem auto; text-align: center;`}>
-  <img src={src} alt={alt} loading="lazy" style="width: 100%; height: auto; display: block; margin: 0 auto;" />
-  <figcaption style="text-align: center; margin-top: 0.5rem;">
+<figure class="figura" id={id} style={`--fig-w: ${larghezza}`}>
+  <img src={src} alt={alt} loading="lazy" />
+  <figcaption>
     {haSlot ? <slot /> : caption}
   </figcaption>
 </figure>

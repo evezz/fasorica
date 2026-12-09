@@ -2,11 +2,18 @@
 // Al posto del menu del sito, a sinistra c'è l'indice dei paragrafi della lezione.
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
 
-const lingua = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'it';
+import { menu } from '../../i18n';
+
+const lingua = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'it';
+const t = lingua === 'en' ? { tutte: 'All lessons', pagine: 'Site pages' } : { tutte: 'Tutte le lezioni', pagine: 'Pagine del sito' };
 ---
 
-<a class="fa-torna" href={`/${lingua}/lezioni/`}>Tutte le lezioni</a>
+<a class="fa-torna" href={`/${lingua}/lezioni/`}>{t.tutte}</a>
 <TableOfContents />
+
+<nav class="fa-menu-sito" aria-label={t.pagine}>
+  {menu[lingua].map((v) => <a href={v.href}>{v.nome}</a>)}
+</nav>
 
 <script>
   // Starlight costruisce l'indice con il testo semplice dei titoli, quindi le formule restano codice LaTeX.
@@ -20,4 +27,18 @@ const lingua = Astro.url.pathname.split('/').filter(Boolean)[0] ?? 'it';
 
 <style is:global>
   starlight-toc .katex { font-size: 1em; }
+
+  .fa-menu-sito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1rem;
+    padding: 1rem 0 1.5rem;
+    border-top: 1px solid var(--fa-border);
+    font-size: 0.9rem;
+  }
+  .fa-menu-sito a { padding: 0.4rem 0; text-decoration: none; }
+  @media (min-width: 50rem) {
+    .fa-menu-sito { display: none; }
+  }
 </style>

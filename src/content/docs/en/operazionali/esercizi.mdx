@@ -1,0 +1,739 @@
+---
+title: Exercises - Operational amplifiers
+description: Exercises
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page presents and solves some exercises on operational amplifiers. For the formulas and the explanations, see the theory lessons ([ideal operational amplifier](/en/operazionali/ideale), [integrator, differentiator and active filters](/en/operazionali/filtri)).
+
+> **✐ Important rules of thumb for operational amplifiers**
+>    * First of all, check that there is **negative feedback**, and that it prevails over any positive feedback.
+>    * In this case, with the ideal OA in its linear region, two rules hold:
+>        - the input currents are zero: $I_+ = I_- = 0$;
+>        - the two inputs are at the same voltage (**virtual short circuit**): $V_+ = V_-$.
+>    * With these two rules the circuit is solved using Ohm's law and Kirchhoff's laws.
+
+In all the exercises the operational amplifiers are ideal and work in their linear region. The supplies are not drawn.
+
+## Exercises on circuits with operational amplifiers
+
+### Exercise 6.1
+
+<FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuit of exercise 6.1" larghezza='20rem' posizione='testo'>
+    Exercise 6.1.
+</FiguraLato>
+
+**Given**:
+
+- $R_1 = 30\,\text{k}\Omega$
+- $R_2 = 10\,\text{k}\Omega$
+- $R_3 = 15\,\text{k}\Omega$
+- $V_1 = 12\,\text{V}$
+
+**Find**: determine $v_o$ as a function of $v_i$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+There is negative feedback ($R_3$ brings the output back to the inverting input) and the non-inverting input is connected directly to the source $v_i$. By the virtual short circuit:
+
+$$
+v_- = v_+ = v_i
+$$
+
+#### Method 1: Ohm's law and KCL
+
+Knowing the potential of the inverting input, we know the voltages across $R_1$ and $R_2$:
+
+$$
+\begin{aligned}
+v_{R_1} &= v_i - V_1 \\[6pt]
+v_{R_2} &= v_i - 0 = v_i
+\end{aligned}
+$$
+
+With Ohm's law we find the currents:
+
+$$
+i_{R_1} = \frac{v_{R_1}}{R_1} = \frac{v_i - V_1}{R_1}
+$$
+
+$$
+i_{R_2} = \frac{v_{R_2}}{R_2} = \frac{v_i}{R_2}
+$$
+
+No current flows into the inverting input, so KCL at the node is:
+
+$$
+i_{R_3} = i_{R_1} + i_{R_2} = \frac{v_i - V_1}{R_1} + \frac{v_i}{R_2}
+$$
+
+The output voltage is the potential of the inverting input plus the voltage across $R_3$:
+
+$$
+v_o = v_i + v_{R_3} = v_i + R_3 \cdot i_{R_3}
+$$
+
+$$
+v_o = v_i + R_3 \left( \frac{v_i - V_1}{R_1} + \frac{v_i}{R_2} \right)
+$$
+
+With the values of the problem $\dfrac{R_3}{R_1} = \dfrac{1}{2}$ and $\dfrac{R_3}{R_2} = \dfrac{3}{2}$:
+
+$$
+v_o = v_i + \frac{v_i - V_1}{2} + \frac{3}{2}\,v_i = 3\,v_i - \frac{V_1}{2}
+$$
+
+$$
+\boxed{v_o = 3\,v_i - 6\,\text{V}}
+$$
+
+#### Method 2: superposition
+
+There are two sources, $v_i$ and $V_1$, so we can apply the [superposition principle](/en/fondamenti/pse): we turn on one source at a time and add up the contributions. Turning off a voltage source means replacing it with a short circuit.
+
+##### Only $v_i$ on ($V_1$ off)
+
+<Figura src="/images/circuiti/oa-es1-1.svg" alt="Circuit of exercise 6.1 with only the source vi on" larghezza='24rem'>
+    Only $v_i$ on.
+</Figura>
+
+$R_1$ is now connected to ground, so it is in parallel with $R_2$:
+
+$$
+\begin{aligned}
+R_1 \parallel R_2 &= \frac{R_1 \cdot R_2}{R_1 + R_2} \\[6pt]
+&= \frac{30\,\text{k}\Omega \cdot 10\,\text{k}\Omega}{40\,\text{k}\Omega} = 7.5\,\text{k}\Omega
+\end{aligned}
+$$
+
+The circuit is a [non-inverting amplifier](/en/operazionali/ideale#non-inverting-amplifier):
+
+$$
+\begin{aligned}
+v_o' &= \left(1 + \frac{R_3}{R_1 \parallel R_2}\right) v_i \\[6pt]
+&= \left(1 + \frac{15\,\text{k}\Omega}{7.5\,\text{k}\Omega}\right) v_i = 3\,v_i
+\end{aligned}
+$$
+
+##### Only $V_1$ on ($v_i$ off)
+
+<Figura src="/images/circuiti/oa-es1-2.svg" alt="Circuit of exercise 6.1 with only the source V1 on" larghezza='24rem'>
+    Only $V_1$ on.
+</Figura>
+
+The non-inverting input is grounded, so the inverting one is at $0\,\text{V}$ as well (virtual ground). $R_2$ has both terminals at $0\,\text{V}$: no current flows through it and it does not affect the result. What remains is an [inverting amplifier](/en/operazionali/ideale#inverting-amplifier):
+
+$$
+\begin{aligned}
+v_o'' &= -\frac{R_3}{R_1}\, V_1 \\[6pt]
+&= -\frac{15\,\text{k}\Omega}{30\,\text{k}\Omega} \cdot 12\,\text{V} = -6\,\text{V}
+\end{aligned}
+$$
+
+##### Sum of the contributions
+
+$$
+v_o = v_o' + v_o'' = 3\,v_i - 6\,\text{V}
+$$
+
+The two methods lead to the same result.
+
+</div>
+</details>
+
+### Exercise 6.2
+
+<FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuit of exercise 6.2" larghezza='20rem' posizione='testo'>
+    Exercise 6.2.
+</FiguraLato>
+
+**Given**:
+
+- $V_1 = 4\,\text{V}$
+- $R_1 = 10\,\text{k}\Omega$
+- $R_2 = 30\,\text{k}\Omega$
+- $R_3 = 20\,\text{k}\Omega$
+
+**Find**: calculate $V_o$ and the powers involved in the components. Where does this power come from?
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Which feedback prevails?
+
+The output is fed back to both inputs. For signal variations a constant voltage source is equivalent to a short circuit, so through $V_1$ *all* of the variation of the output returns to the inverting input. Only a fraction returns to the non-inverting input, given by the divider formed by $R_3$ and $R_2$:
+
+$$
+\frac{R_2}{R_2 + R_3} = \frac{30\,\text{k}\Omega}{50\,\text{k}\Omega} = 0.6 < 1
+$$
+
+Negative feedback prevails, so the virtual short circuit holds: $V_+ = V_-$.
+
+#### Output voltage
+
+The two inputs are at the same potential, so the voltage between the output and the inverting input ($V_1$) is equal to the one between the output and the non-inverting input ($V_{R_3}$):
+
+$$
+V_{R_3} = V_1 = 4\,\text{V}
+$$
+
+$$
+I_{R_3} = \frac{V_{R_3}}{R_3} = \frac{4\,\text{V}}{20\,\text{k}\Omega} = 200\,\mu\text{A}
+$$
+
+No current flows into the OA, so all of $I_{R_3}$ continues into $R_2$:
+
+$$
+I_{R_2} = I_{R_3} = 200\,\mu\text{A}
+$$
+
+$$
+V_{R_2} = R_2 \cdot I_{R_2} = 30\,\text{k}\Omega \cdot 200\,\mu\text{A} = 6\,\text{V}
+$$
+
+$$
+\boxed{V_o = V_{R_3} + V_{R_2} = 4\,\text{V} + 6\,\text{V} = 10\,\text{V}}
+$$
+
+#### Current in the upper branch
+
+$R_1$ and $R_2$ are each connected between an input and ground. By the virtual short circuit they therefore have the same voltage:
+
+$$
+V_{R_1} = V_{R_2} = 6\,\text{V}
+$$
+
+$$
+I_{R_1} = \frac{V_{R_1}}{R_1} = \frac{6\,\text{V}}{10\,\text{k}\Omega} = 600\,\mu\text{A}
+$$
+
+Here too no current flows into the OA, so $I_1 = I_{R_1} = 600\,\mu\text{A}$.
+
+#### Powers
+
+The three resistors dissipate:
+
+$$
+\begin{aligned}
+P_{R_1} &= V_{R_1} \cdot I_{R_1} \\[6pt]
+&= 6\,\text{V} \cdot 600\,\mu\text{A} = 3.6\,\text{mW}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P_{R_2} &= V_{R_2} \cdot I_{R_2} \\[6pt]
+&= 6\,\text{V} \cdot 200\,\mu\text{A} = 1.2\,\text{mW}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+P_{R_3} &= V_{R_3} \cdot I_{R_3} \\[6pt]
+&= 4\,\text{V} \cdot 200\,\mu\text{A} = 0.8\,\text{mW}
+\end{aligned}
+$$
+
+The current $I_1$ enters the positive terminal of $V_1$, so the source also **absorbs** power:
+
+$$
+\begin{aligned}
+P_{V_1} &= V_1 \cdot I_1 \\[6pt]
+&= 4\,\text{V} \cdot 600\,\mu\text{A} = 2.4\,\text{mW}
+\end{aligned}
+$$
+
+#### Where does the power come from?
+
+From the operational amplifier, which draws it from its supplies and delivers it at the output. The current supplied is split between the $V_1$ branch and the $R_3$ branch:
+
+$$
+\begin{aligned}
+I_o &= I_1 + I_{R_3} \\[6pt]
+&= 600\,\mu\text{A} + 200\,\mu\text{A} = 800\,\mu\text{A}
+\end{aligned}
+$$
+
+$$
+P_{OA} = V_o \cdot I_o = 10\,\text{V} \cdot 800\,\mu\text{A} = 8\,\text{mW}
+$$
+
+The balance works out: the power delivered is the sum of the powers absorbed.
+
+$$
+\begin{aligned}
+P_{OA} &= P_{R_1} + P_{R_2} + P_{R_3} + P_{V_1} \\
+&= (3.6 + 1.2 + 0.8 + 2.4)\,\text{mW} \\
+&= 8\,\text{mW} \quad \checkmark
+\end{aligned}
+$$
+
+</div>
+</details>
+
+### Exercise 6.3
+
+<FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuit of exercise 6.3" larghezza='20rem' posizione='testo'>
+    Exercise 6.3.
+</FiguraLato>
+
+**Given**:
+
+- $I_1 = 1\,\text{mA}$
+- $R_1 = 3\,\text{k}\Omega$
+- $R_2 = 2\,\text{k}\Omega$
+- $R_3 = 4\,\text{k}\Omega$
+- $R_4 = 1\,\text{k}\Omega$
+
+**Find**: calculate $V_o$ and $V_1$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+The feedback is negative, because the output is fed back only to the inverting input through $R_3$. No current flows into the OA inputs (the $\times$ in the figure), so $I_1$ **flows through all the resistors**:
+
+$$
+\begin{aligned}
+V_{R_1} &= R_1 \cdot I_1 = 3\,\text{k}\Omega \cdot 1\,\text{mA} = 3\,\text{V} \\
+V_{R_2} &= R_2 \cdot I_1 = 2\,\text{k}\Omega \cdot 1\,\text{mA} = 2\,\text{V} \\
+V_{R_3} &= R_3 \cdot I_1 = 4\,\text{k}\Omega \cdot 1\,\text{mA} = 4\,\text{V} \\
+V_{R_4} &= R_4 \cdot I_1 = 1\,\text{k}\Omega \cdot 1\,\text{mA} = 1\,\text{V}
+\end{aligned}
+$$
+
+#### Calculation of $V_o$
+
+The current in $R_4$ goes from ground towards the non-inverting input, which is therefore at a negative potential. By the virtual short circuit the inverting input is at the same potential:
+
+$$
+V_- = V_+ = -V_{R_4} = -1\,\text{V}
+$$
+
+Going down by $V_{R_3}$ we reach the output:
+
+$$
+\boxed{V_o = V_- - V_{R_3} = -V_{R_4} - V_{R_3} = -5\,\text{V}}
+$$
+
+#### Calculation of $V_1$
+
+We write KVL along the path that starts from ground and goes through the output, $R_3$, $R_1$, the source, $R_2$ and $R_4$, returning to ground:
+
+$$
+V_o + V_{R_3} + V_{R_1} - V_1 + V_{R_2} + V_{R_4} = 0
+$$
+
+$$
+V_1 = V_o + V_{R_3} + V_{R_1} + V_{R_2} + V_{R_4}
+$$
+
+$$
+V_1 = (-5 + 4 + 3 + 2 + 1)\,\text{V}
+$$
+
+$$
+\boxed{V_1 = 5\,\text{V}}
+$$
+
+</div>
+</details>
+
+### Exercise 6.4
+
+<FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuit of exercise 6.4" larghezza='20rem' posizione='testo'>
+    Exercise 6.4.
+</FiguraLato>
+
+**Given**:
+
+- $V_1 = 9\,\text{V}$
+- $R_1 = 50\,\text{k}\Omega$
+- $R_2 = 10\,\text{k}\Omega$
+- $R_3 = 20\,\text{k}\Omega$
+- $R_4 = 40\,\text{k}\Omega$
+
+**Find**: calculate $V_o$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Which feedback prevails?
+
+The output is fed back to both inputs, through two dividers (for signal variations $V_1$ is equivalent to a short circuit). The fractions of the output that return to the inverting input and to the non-inverting one are:
+
+$$
+\begin{aligned}
+\text{inverting:} \quad & \frac{R_1}{R_1 + R_3} = \frac{50}{70} \simeq 0.71 \\[6pt]
+\text{non-inv.:} \quad & \frac{R_2}{R_2 + R_4} = \frac{10}{50} = 0.2
+\end{aligned}
+$$
+
+Negative feedback prevails, so $V_- = V_+$. We call $V_+$ the potential of both inputs, referred to the negative terminal of $V_1$.
+
+#### Voltages and currents
+
+$$
+\begin{aligned}
+V_{R_1} &= V_1 - V_+ \\[6pt]
+I_{R_1} &= \frac{V_1 - V_+}{R_1}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_3} &= V_+ - V_o \\[6pt]
+I_{R_3} &= \frac{V_+ - V_o}{R_3}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_2} &= -V_+ \\[6pt]
+I_{R_2} &= -\frac{V_+}{R_2}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+V_{R_4} &= V_+ - V_o \\[6pt]
+I_{R_4} &= \frac{V_+ - V_o}{R_4}
+\end{aligned}
+$$
+
+#### System of equations
+
+No current flows into the OA inputs, so $I_{R_1} = I_{R_3}$ and $I_{R_2} = I_{R_4}$. We obtain two equations in the two unknowns $V_+$ and $V_o$:
+
+$$
+\begin{cases}
+\dfrac{V_1 - V_+}{R_1} = \dfrac{V_+ - V_o}{R_3} & \quad (1) \\[10pt]
+-\dfrac{V_+}{R_2} = \dfrac{V_+ - V_o}{R_4} & \quad (2)
+\end{cases}
+$$
+
+From $(1)$:
+
+$$
+V_+ - V_o = \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+$$
+V_o = V_+ - \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+We substitute the expression of $V_+ - V_o$ into $(2)$ and multiply both sides by $R_4$:
+
+$$
+-\frac{R_4}{R_2}\, V_+ = \frac{R_3}{R_1}\left(V_1 - V_+\right)
+$$
+
+With the values of the problem $\dfrac{R_4}{R_2} = 4$ and $\dfrac{R_3}{R_1} = \dfrac{2}{5}$:
+
+$$
+-4\,V_+ = \frac{2}{5}\left(9\,\text{V} - V_+\right)
+$$
+
+$$
+-20\,V_+ = 18\,\text{V} - 2\,V_+
+$$
+
+$$
+V_+ = -1\,\text{V}
+$$
+
+Finally:
+
+$$
+\boxed{V_o = -1\,\text{V} - \frac{2}{5}\left(9\,\text{V} + 1\,\text{V}\right) = -5\,\text{V}}
+$$
+
+</div>
+</details>
+
+### Exercise 6.5
+
+<FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuit of exercise 6.5, with two operational amplifiers" larghezza='20rem' posizione='testo'>
+    Exercise 6.5.
+</FiguraLato>
+
+**Given**: $V_1$, $R_1$, $R_2$, $R_3$, $R_4$.
+
+**Find**: determine $V_o$.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Checking the feedback
+
+$A_2$ has negative feedback through $R_2$ and, together with $R_1$, forms an inverting amplifier: its input is $V_o$ and its output returns to the non-inverting input of $A_1$ through the divider formed by $R_3$ and $R_4$. If $V_o$ increases, the output of $A_2$ decreases, so $V_+$ of $A_1$ decreases too, which opposes the increase. $A_1$ therefore has **negative feedback**, even though the signal reaches the $+$ terminal: it is $A_2$ that inverts it.
+
+<Figura src="/images/circuiti/oa-es5-1.svg" alt="Circuit of exercise 6.5 with the potentials obtained from the virtual short circuits" larghezza='24rem'>
+    Potentials obtained from the virtual short circuits.
+</Figura>
+We can therefore use the virtual short circuit for both operational amplifiers:
+
+$$
+\begin{aligned}
+A_1&: \quad V_+ = V_- = V_1 \\
+A_2&: \quad V_- = V_+ = 0\,\text{V}
+\end{aligned}
+$$
+
+#### Resistors $R_4$ and $R_3$
+
+Across $R_4$ there is $V_1$. No current flows into the input of $A_1$, so $R_3$ carries the same current as $R_4$:
+
+$$
+I_{R_3} = I_{R_4} = \frac{V_1}{R_4}
+$$
+
+$$
+V_{R_3} = R_3 \cdot I_{R_3} = \frac{R_3}{R_4}\, V_1
+$$
+
+#### Resistor $R_2$
+
+KVL along the path from ground to the virtual ground of $A_2$, through $R_4$, $R_3$ and $R_2$:
+
+$$
+V_{R_4} + V_{R_3} + V_{R_2} = 0
+$$
+
+$$
+V_{R_2} = -V_{R_4} - V_{R_3} = -\left(1 + \frac{R_3}{R_4}\right) V_1
+$$
+
+$$
+I_{R_2} = \frac{V_{R_2}}{R_2} = -\frac{V_1}{R_2}\left(1 + \frac{R_3}{R_4}\right)
+$$
+
+#### Resistor $R_1$ and output voltage
+
+No current flows into the input of $A_2$, so $I_{R_1} = I_{R_2}$. Since $R_1$ is connected between the output and the virtual ground, $V_o = V_{R_1}$:
+
+$$
+\boxed{V_o = R_1 \cdot I_{R_1} = -\frac{R_1}{R_2}\left(1 + \frac{R_3}{R_4}\right) V_1}
+$$
+
+</div>
+</details>
+
+## Frequency response exercises
+
+When there are capacitors in the circuit we work with impedances, with $Z_C = \dfrac{1}{j\omega C}$: the two rules of the ideal operational amplifier stay the same. See the lessons on the [transfer function](/en/frequenza/funzione-di-trasferimento) and on the [Bode plot](/en/frequenza/bode).
+
+### Exercise 6.6
+
+<FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuit of exercise 6.6" larghezza='20rem' posizione='testo'>
+    Exercise 6.6.
+</FiguraLato>
+
+**Given**:
+
+- $R_1 = 160\,\Omega$
+- $R_2 = 16\,\text{k}\Omega$
+- $C_1 = C_2 = 100\,\text{nF}$
+
+**Find**: derive the transfer function $H(j\omega) = \dfrac{v_o}{v_i}$ and the frequencies of the poles and zeros.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Non-inverting input
+
+No current flows into the input of the OA, so $R_1$ and $C_1$ form a voltage divider:
+
+$$
+\begin{aligned}
+v_+ &= v_i \cdot \frac{Z_{C_1}}{R_1 + Z_{C_1}} \\[6pt]
+&= v_i \cdot \frac{1}{1 + j\omega R_1 C_1}
+\end{aligned}
+$$
+
+#### Feedback network
+
+By the virtual short circuit $v_- = v_+$, so the voltage across $R_2$ is $v_+$ and its current is:
+
+$$
+i_{R_2} = \frac{v_+}{R_2}
+$$
+
+The same current flows through $C_2$, coming from the output. Therefore:
+
+$$
+v_o - v_+ = Z_{C_2} \cdot \frac{v_+}{R_2}
+$$
+
+$$
+v_o = v_+ \left(1 + \frac{Z_{C_2}}{R_2}\right)
+$$
+
+It is the formula of the non-inverting amplifier, with an impedance in place of the feedback resistor.
+
+#### Transfer function
+
+Putting the two results together:
+
+$$
+H(j\omega) = \frac{v_o}{v_i} = \frac{1}{1 + j\omega R_1 C_1}\left(1 + \frac{1}{j\omega R_2 C_2}\right)
+$$
+
+Rearranging and numbering the factors:
+
+<div className="formula-numerata">
+$$
+H(j\omega) = \frac{\overset{\text{①}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega R_2 C_2}}{\underset{\text{②}\rule[-0.35em]{0pt}{1.25em}}{j\omega R_2 C_2}\ \underset{\text{③}\rule[-0.35em]{0pt}{1.25em}}{\left(1 + j\omega R_1 C_1\right)}}
+$$
+</div>
+
+#### Poles and zeros
+
+**① Zero**:
+
+$$
+\omega_z = \frac{1}{R_2 C_2}
+$$
+
+$$
+f_z = \frac{1}{2\pi R_2 C_2} \simeq 100\,\text{Hz}
+$$
+
+**② Pole at the origin**: it lies at $\omega = 0$, so there is no pole frequency to compute, but it must always be taken into account in the diagram. Its contribution is $0\,\text{dB}$ when $\omega R_2 C_2 = 1$, that is, in this case at the same frequency as the zero ($100\,\text{Hz}$).
+
+**③ Pole**:
+
+$$
+\omega_p = \frac{1}{R_1 C_1}
+$$
+
+$$
+f_p = \frac{1}{2\pi R_1 C_1} \simeq 10\,\text{kHz}
+$$
+
+#### Bode plot
+
+The plot is the sum of the contributions of the three factors, with the frequency on a logarithmic scale.
+
+* ① **Zero at $f_z \simeq 100\,\text{Hz}$**: the magnitude is $0\,\text{dB}$ up to $f_z$, then rises at $20\,\text{dB/dec}$. The phase is $0^\circ$ up to $f_z/10 = 10\,\text{Hz}$, then rises by $45^\circ$ per decade up to $90^\circ$ at $10\,f_z = 1\,\text{kHz}$.
+* ② **Pole at the origin**: the magnitude falls at $20\,\text{dB/dec}$ over the whole axis and is $0\,\text{dB}$ at $100\,\text{Hz}$, hence $40\,\text{dB}$ at $1\,\text{Hz}$. The phase is constant at $-90^\circ$.
+* ③ **Pole at $f_p \simeq 10\,\text{kHz}$**: the magnitude is $0\,\text{dB}$ up to $f_p$, then falls at $20\,\text{dB/dec}$. The phase is $0^\circ$ up to $f_p/10 = 1\,\text{kHz}$, then falls by $45^\circ$ per decade down to $-90^\circ$ at $10\,f_p = 100\,\text{kHz}$.
+
+<Figura src="/images/circuiti/bode-es6-diagrammi-en.svg" alt="Magnitude and phase Bode plots of exercise 6.6" larghezza='40rem'>
+    Exercise 6.6: Bode plots of $H(j\omega)$. The dashed lines are the contributions ①, ② and ③, the solid blue line is their sum, that is, the final plot.
+</Figura>
+
+**Magnitude.** Up to $100\,\text{Hz}$ the zero ① and the pole ③ are worth $0\,\text{dB}$: only the pole at the origin ② matters, and the sum falls at $20\,\text{dB/dec}$ from $40\,\text{dB}$ (at $1\,\text{Hz}$) to $0\,\text{dB}$ (at $100\,\text{Hz}$). Between $100\,\text{Hz}$ and $10\,\text{kHz}$ the zero ① rises at $20\,\text{dB/dec}$ and compensates the pole at the origin ②, which falls at $20\,\text{dB/dec}$: the sum stays flat at $0\,\text{dB}$. Beyond $10\,\text{kHz}$ the pole ③ comes in as well, and the sum falls at $20\,\text{dB/dec}$.
+
+**Phase.** Up to $10\,\text{Hz}$ it is $-90^\circ$ (only the pole at the origin ②). Between $10\,\text{Hz}$ and $1\,\text{kHz}$ the zero ① rises by $45^\circ$ per decade and the sum goes from $-90^\circ$ to $0^\circ$ (it is $-45^\circ$ at $100\,\text{Hz}$). Between $1\,\text{kHz}$ and $100\,\text{kHz}$ the zero ① is fixed at $90^\circ$ and compensates the $-90^\circ$ of ②, so the phase of the sum is that of the pole ③: it falls by $45^\circ$ per decade from $0^\circ$ to $-90^\circ$. Beyond $100\,\text{kHz}$ it is $-90^\circ$.
+
+> **Check on the circuit**: around $1\,\text{kHz}$ we have $\lvert Z_{C_1} \rvert = \lvert Z_{C_2} \rvert \simeq 1.6\,\text{k}\Omega$. So $C_1$ is almost an open circuit ($\lvert Z_{C_1} \rvert \gg R_1 = 160\,\Omega$: little voltage drops across $R_1$ and $v_+ \simeq v_i$) and $C_2$ is almost a short circuit ($\lvert Z_{C_2} \rvert \ll R_2 = 16\,\text{k}\Omega$: the feedback is almost direct and $v_o \simeq v_+$). The operational amplifier behaves as a follower and $\lvert H \rvert \simeq 1 = 0\,\text{dB}$, as in the plot.
+
+</div>
+</details>
+
+### Exercise 6.7
+
+<FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuit of exercise 6.7" larghezza='20rem' posizione='testo'>
+    Exercise 6.7.
+</FiguraLato>
+
+**Given**:
+
+- $R_1 = R_3 = 144\,\text{k}\Omega$
+- $R_2 = 16\,\text{k}\Omega$
+- $C_1 = 1\,\text{nF}$
+
+**Find**: derive the transfer function $H(j\omega) = \dfrac{v_o}{v_i}$ and the frequencies of the poles and zeros.
+
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+The circuit is an inverting amplifier in which the feedback is an impedance: the series of $R_2$ and $C_1$, in parallel with $R_3$.
+
+#### Feedback impedance
+
+For the series:
+
+$$
+Z_s = R_2 + \frac{1}{j\omega C_1} = \frac{1 + j\omega R_2 C_1}{j\omega C_1}
+$$
+
+For the parallel with $R_3$:
+
+$$
+Z_p = Z_s \parallel R_3 = \frac{R_3 \cdot \dfrac{1 + j\omega R_2 C_1}{j\omega C_1}}{R_3 + \dfrac{1 + j\omega R_2 C_1}{j\omega C_1}}
+$$
+
+We multiply numerator and denominator by $j\omega C_1$:
+
+$$
+Z_p = \frac{R_3 \left(1 + j\omega R_2 C_1\right)}{1 + j\omega \left(R_2 + R_3\right) C_1}
+$$
+
+#### Transfer function
+
+$$
+H(j\omega) = \frac{v_o}{v_i} = -\frac{Z_p}{R_1}
+$$
+
+With the factors numbered:
+
+<div className="formula-numerata">
+$$
+H(j\omega) = \overset{\text{①}\rule[-0.35em]{0pt}{1.25em}}{-\frac{R_3}{R_1}}\ \frac{\overset{\text{②}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega R_2 C_1}}{\underset{\text{③}\rule[-0.35em]{0pt}{1.25em}}{1 + j\omega \left(R_2 + R_3\right) C_1}}
+$$
+</div>
+
+#### Constant, zero and pole
+
+**① Constant**: $k = -\dfrac{R_3}{R_1} = -1$. The magnitude is $0\,\text{dB}$ and the minus sign corresponds to a phase of $180^\circ$.
+
+**② Zero**:
+
+$$
+f_z = \frac{1}{2\pi R_2 C_1} \simeq 10\,\text{kHz}
+$$
+
+**③ Pole**:
+
+$$
+f_p = \frac{1}{2\pi \left(R_2 + R_3\right) C_1} \simeq 1\,\text{kHz}
+$$
+
+#### Bode plot
+
+The plot is the sum of the contributions of the three factors, with the frequency on a logarithmic scale.
+
+* ① **Constant $k = -1$**: the magnitude is $0\,\text{dB}$. The phase is $180^\circ$ (the minus sign inverts the phase, and $-180^\circ$ is the same angle).
+* ② **Zero at $f_z \simeq 10\,\text{kHz}$**: the magnitude is $0\,\text{dB}$ up to $f_z$, then rises at $20\,\text{dB/dec}$. The phase is $0^\circ$ up to $f_z/10 = 1\,\text{kHz}$, then rises by $45^\circ$ per decade up to $90^\circ$ at $10\,f_z = 100\,\text{kHz}$.
+* ③ **Pole at $f_p \simeq 1\,\text{kHz}$**: the magnitude is $0\,\text{dB}$ up to $f_p$, then falls at $20\,\text{dB/dec}$. The phase is $0^\circ$ up to $f_p/10 = 100\,\text{Hz}$, then falls by $45^\circ$ per decade down to $-90^\circ$ at $10\,f_p = 10\,\text{kHz}$.
+
+<Figura src="/images/circuiti/bode-es7-diagrammi-en.svg" alt="Magnitude and phase Bode plots of exercise 6.7" larghezza='40rem'>
+    Exercise 6.7: Bode plots of $H(j\omega)$. The dashed lines are the contributions ①, ② and ③, the solid blue line is their sum, that is, the final plot.
+</Figura>
+
+**Magnitude.** Up to $1\,\text{kHz}$ all the contributions are $0\,\text{dB}$. Between $1\,\text{kHz}$ and $10\,\text{kHz}$ only the pole ③ acts and the sum falls at $20\,\text{dB/dec}$, down to $-20\,\text{dB}$ at $10\,\text{kHz}$. Beyond $10\,\text{kHz}$ the zero ② rises at $20\,\text{dB/dec}$ and compensates the pole ③: the sum stays flat at $-20\,\text{dB}$.
+
+**Phase.** Up to $100\,\text{Hz}$ it is $180^\circ$. Between $100\,\text{Hz}$ and $1\,\text{kHz}$ only the pole ③ acts: the phase falls by $45^\circ$ per decade down to $135^\circ$. Between $1\,\text{kHz}$ and $10\,\text{kHz}$ the pole ③ goes down and the zero ② goes up, both by $45^\circ$ per decade, so the phase stays constant at $135^\circ$. Between $10\,\text{kHz}$ and $100\,\text{kHz}$ the pole ③ is fixed at $-90^\circ$ and the zero ② keeps rising: the phase climbs by $45^\circ$ per decade up to $180^\circ$, a value it keeps beyond $100\,\text{kHz}$.
+
+> **Check on the circuit**: at low frequency $C_1$ is an open circuit, only $R_3$ remains and the gain is $-\dfrac{R_3}{R_1} = -1$ ($0\,\text{dB}$). At high frequency $C_1$ is a short circuit, the feedback becomes $R_2 \parallel R_3 = 14.4\,\text{k}\Omega$ and the gain is $-\dfrac{R_2 \parallel R_3}{R_1} = -0.1$, that is, $-20\,\text{dB}$ in magnitude.
+
+</div>
+</details>

@@ -3,12 +3,14 @@
 // Uso in MDX: import SimulatoreComplessi from '../../../../components/SimulatoreComplessi.astro';
 // <SimulatoreComplessi />
 import 'katex/dist/katex.min.css';
+import { traduttore } from '../i18n';
+const t = traduttore(Astro.url.pathname);
 ---
 
 <div class="sim-cx-container" data-sim-cx>
   <div class="sim-cx-header">
-    <h3>Simulatore Piano di Gauss e Numeri Complessi</h3>
-    <p>Trascina il punto nel piano complesso oppure varia i parametri per analizzare le forme di rappresentazione di Z.</p>
+    <h3>{t('Simulatore Piano di Gauss e Numeri Complessi', 'Complex plane and complex numbers simulator')}</h3>
+    <p>{t('Trascina il punto nel piano complesso oppure varia i parametri per analizzare le forme di rappresentazione di Z.', 'Drag the point in the complex plane, or change the parameters, to explore the different ways of representing Z.')}</p>
   </div>
 
   <div class="sim-cx-grid">
@@ -27,47 +29,47 @@ import 'katex/dist/katex.min.css';
         width="700"
         height="380"
         role="img"
-        aria-label="Rappresentazione del numero complesso sul piano di Gauss"
+        aria-label={t('Rappresentazione del numero complesso sul piano di Gauss', 'The complex number drawn on the complex plane')}
       ></canvas>
 
-      <div class="sim-cx-formulas" aria-label="Rappresentazioni del numero complesso">
+      <div class="sim-cx-formulas" aria-label={t('Rappresentazioni del numero complesso', 'Representations of the complex number')}>
         <span class="formula" data-el="f-eq"></span>
       </div>
 
       <div class="sim-cx-status">
-        <span>Complesso Coniugato Z*: <strong data-el="val-conj" class="fixed-val">4.00 - j 3.00</strong></span>
-        <span>Fase in rad: <strong data-el="val-rad" class="fixed-val">0.64 rad</strong></span>
+        <span>{t('Complesso Coniugato', 'Complex conjugate')} Z*: <strong data-el="val-conj" class="fixed-val">4.00 - j 3.00</strong></span>
+        <span>{t('Fase in rad', 'Phase in rad')}: <strong data-el="val-rad" class="fixed-val">0.64 rad</strong></span>
       </div>
     </div>
 
     <!-- Pannello di Controllo -->
     <div class="sim-cx-controls-card">
-      <h4>Coordinate Complesse</h4>
+      <h4>{t('Coordinate Complesse', 'Complex coordinates')}</h4>
 
       <div class="control-group">
         <label>
-          <span>Parte Reale Re(Z): <span data-el="lbl-a">4.0</span></span>
+          <span>{t('Parte Reale', 'Real part')} Re(Z): <span data-el="lbl-a">4.0</span></span>
           <input type="range" data-el="range-a" min="-10" max="10" step="0.5" value="4" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Parte Immaginaria Im(Z): <span data-el="lbl-b">3.0</span></span>
+          <span>{t('Parte Immaginaria', 'Imaginary part')} Im(Z): <span data-el="lbl-b">3.0</span></span>
           <input type="range" data-el="range-b" min="-10" max="10" step="0.5" value="3" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Modulo |Z|: <span data-el="lbl-mod">5.0</span></span>
+          <span>{t('Modulo', 'Magnitude')} |Z|: <span data-el="lbl-mod">5.0</span></span>
           <input type="range" data-el="range-mod" min="0.5" max="12" step="0.5" value="5" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Fase &theta;: <span data-el="lbl-phase">37&deg;</span></span>
+          <span>{t('Fase', 'Phase')} &theta;: <span data-el="lbl-phase">37&deg;</span></span>
           <input type="range" data-el="range-phase" min="-180" max="180" step="5" value="37" />
         </label>
       </div>
@@ -81,6 +83,7 @@ import 'katex/dist/katex.min.css';
 
 <style>
   .sim-cx-container {
+    container-type: inline-size;
     background: var(--fa-surface, #f8f7f3);
     border: 1px solid var(--fa-border, #dedbd4);
     border-radius: 12px;
@@ -110,7 +113,8 @@ import 'katex/dist/katex.min.css';
     align-items: center;
   }
 
-  @media (max-width: 900px) {
+  /* conta la larghezza del riquadro, non quella dello schermo */
+  @container (max-width: 640px) {
     .sim-cx-grid {
       grid-template-columns: minmax(0, 1fr);
       align-items: stretch;
@@ -272,6 +276,9 @@ import 'katex/dist/katex.min.css';
 <script>
   import katex from 'katex';
 
+  const EN = document.documentElement.lang === 'en';
+  const tr = (it: string, en: string) => (EN ? en : it);
+
   const W = 700;
   const H = 380;
   const RED = '#d9381e';
@@ -391,8 +398,8 @@ import 'katex/dist/katex.min.css';
       // Etichette assi
       ctx.fillStyle = '#444';
       ctx.font = `bold 11px ${FONT}`;
-      ctx.fillText('Reale (Re)', W - 40, cy - 8);
-      ctx.fillText('Immaginario (Im)', cx + 55, 18);
+      ctx.fillText(tr('Reale (Re)', 'Real (Re)'), W - 40, cy - 8);
+      ctx.fillText(tr('Immaginario (Im)', 'Imaginary (Im)'), cx + 55, 18);
 
       // Coordinate del punto Z
       const px = cx + a * pixPerUnit;

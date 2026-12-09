@@ -1,0 +1,483 @@
+---
+title: BJT transistor (Bipolar Junction Transistor)
+description: Physical analysis, operating principles, operating regions and quantitative current relations in the NPN and PNP bipolar junction transistor.
+---
+
+import Figura from '../../../../components/Figura.astro';
+
+The **transistor** was born from the need for an electrically controlled switch. The basic idea is to supply a voltage or current signal and change the behaviour of the circuit, ideally going from an open circuit to a short circuit.
+In practice nobody managed to build a true electrically controlled switch, but rather a resistor. This is where the name comes from: *transfer* + *resistor*. Today it is certainly the most important device in electronics: there are millions of them in the device you are reading this page on. <br />
+One of the many kinds of transistor is the **bipolar junction transistor** (BJT).
+It is a three-terminal device made of two close, interconnected PN junctions, in which the current flowing between two terminals is controlled by the current injected into the third terminal.
+The term "bipolar" comes from the fact that conduction involves both types of charge carrier at the same time: **electrons** and **holes**.
+
+## Physical structure and symbols
+
+A BJT is built by alternating three semiconductor regions with different doping:
+- **Emitter (E)**: a heavily doped region ($N^+$ in the NPN case, $P^+$ in the PNP case), whose purpose is to inject carriers into the base.
+- **Base (B)**: a very thin central region, with much lighter doping than the emitter ($P$ in the NPN case, $N$ in the PNP case), designed to let most carriers pass through to the collector without recombining.
+- **Collector (C)**: a region with a larger area and lighter doping than the base, meant to collect the carriers coming from the base and to withstand the reverse voltage of the BC junction.
+
+There are two complementary configurations: **NPN** and **PNP**.
+
+<svg viewBox="0 0 1000 570" width="100%" role="img" aria-labelledby="bjt1-t bjt1-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="bjt1-t">Physical structure and symbols of an NPN and PNP BJT</title>
+<desc id="bjt1-d">Comparison between the three-layer structure (emitter, base, collector) and the circuit symbol of the NPN transistor, above, and the PNP, below. In the NPN symbol the arrow on the emitter points out of the transistor, in the PNP it points in.</desc>
+<defs>
+<marker id="bjt1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+</marker>
+</defs>
+
+<g transform="translate(140, 60)">
+<text x="175" y="-30" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">NPN structure</text>
+<text x="65" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Emitter</text>
+<text x="155" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Base</text>
+<text x="265" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Collector</text>
+<rect x="0" y="0" width="130" height="110" fill="#e7f0fd" stroke="#1f2933" stroke-width="2"/>
+<rect x="130" y="0" width="50" height="110" fill="#fdeceb" stroke="#1f2933" stroke-width="2"/>
+<rect x="180" y="0" width="170" height="110" fill="#e7f0fd" stroke="#1f2933" stroke-width="2"/>
+<text x="65" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#1d5fd1">N<tspan dy="-8" font-size="15">+</tspan></text>
+<text x="155" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#d1342b">P</text>
+<text x="265" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#1d5fd1">N</text>
+<line x1="-40" y1="55" x2="0" y2="55" stroke="#1f2933" stroke-width="3"/>
+<line x1="155" y1="110" x2="155" y2="150" stroke="#1f2933" stroke-width="3"/>
+<line x1="350" y1="55" x2="390" y2="55" stroke="#1f2933" stroke-width="3"/>
+<text x="-48" y="61" font-size="16" font-weight="600" text-anchor="end" fill="#1f2933">E</text>
+<text x="155" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">B</text>
+<text x="398" y="61" font-size="16" font-weight="600" text-anchor="start" fill="#1f2933">C</text>
+</g>
+
+<g transform="translate(700, 60)">
+<text x="65" y="-30" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">NPN symbol</text>
+<circle cx="65" cy="100" r="58" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="0" y1="100" x2="40" y2="100" stroke="#1f2933" stroke-width="3"/>
+<line x1="40" y1="50" x2="40" y2="150" stroke="#1f2933" stroke-width="5"/>
+<line x1="40" y1="70" x2="90" y2="30" stroke="#1f2933" stroke-width="3"/>
+<line x1="90" y1="30" x2="90" y2="8" stroke="#1f2933" stroke-width="3"/>
+<line x1="40" y1="130" x2="90" y2="170" stroke="#1f2933" stroke-width="3" marker-end="url(#bjt1-arr)"/>
+<line x1="90" y1="170" x2="90" y2="192" stroke="#1f2933" stroke-width="3"/>
+<text x="-10" y="106" font-size="16" font-weight="600" text-anchor="end" fill="#1f2933">B</text>
+<text x="90" y="-2" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">C</text>
+<text x="90" y="212" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">E</text>
+</g>
+
+
+<g transform="translate(140, 330)">
+<text x="175" y="-30" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">PNP structure</text>
+<text x="65" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Emitter</text>
+<text x="155" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Base</text>
+<text x="265" y="-8" font-size="13" text-anchor="middle" fill="#6b7785">Collector</text>
+<rect x="0" y="0" width="130" height="110" fill="#fdeceb" stroke="#1f2933" stroke-width="2"/>
+<rect x="130" y="0" width="50" height="110" fill="#e7f0fd" stroke="#1f2933" stroke-width="2"/>
+<rect x="180" y="0" width="170" height="110" fill="#fdeceb" stroke="#1f2933" stroke-width="2"/>
+<text x="65" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#d1342b">P<tspan dy="-8" font-size="15">+</tspan></text>
+<text x="155" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#1d5fd1">N</text>
+<text x="265" y="64" font-size="22" font-weight="700" text-anchor="middle" fill="#d1342b">P</text>
+<line x1="-40" y1="55" x2="0" y2="55" stroke="#1f2933" stroke-width="3"/>
+<line x1="155" y1="110" x2="155" y2="150" stroke="#1f2933" stroke-width="3"/>
+<line x1="350" y1="55" x2="390" y2="55" stroke="#1f2933" stroke-width="3"/>
+<text x="-48" y="61" font-size="16" font-weight="600" text-anchor="end" fill="#1f2933">E</text>
+<text x="155" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">B</text>
+<text x="398" y="61" font-size="16" font-weight="600" text-anchor="start" fill="#1f2933">C</text>
+</g>
+
+<g transform="translate(700, 330)">
+<text x="65" y="-30" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">PNP symbol</text>
+<circle cx="65" cy="100" r="58" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="0" y1="100" x2="40" y2="100" stroke="#1f2933" stroke-width="3"/>
+<line x1="40" y1="50" x2="40" y2="150" stroke="#1f2933" stroke-width="5"/>
+<line x1="40" y1="70" x2="90" y2="30" stroke="#1f2933" stroke-width="3"/>
+<line x1="90" y1="30" x2="90" y2="8" stroke="#1f2933" stroke-width="3"/>
+<line x1="90" y1="170" x2="40" y2="130" stroke="#1f2933" stroke-width="3" marker-end="url(#bjt1-arr)"/>
+<line x1="90" y1="170" x2="90" y2="192" stroke="#1f2933" stroke-width="3"/>
+<text x="-10" y="106" font-size="16" font-weight="600" text-anchor="end" fill="#1f2933">B</text>
+<text x="90" y="-2" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">C</text>
+<text x="90" y="212" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">E</text>
+</g>
+</svg>
+
+> **Note:** the arrow on the emitter terminal always shows the direction of the conventional current when the BE junction is forward biased, that is from the P material to the N material: it points out of the emitter in an NPN transistor and into the emitter in a PNP transistor.
+
+## Operating principle (NPN in the forward active region)
+
+Let's analyse the case of an **NPN** transistor working in the **forward active region** (FAR). In this mode:
+- The **base-emitter (BE)** junction is **forward** biased ($V_{BE} > 0$).
+- The **base-collector (BC)** junction is **reverse** biased ($V_{BC} < 0$, that is $V_{CB} > 0$).
+
+<svg viewBox="0 0 1100 600" width="100%" role="img" aria-labelledby="bjt2-t bjt2-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="bjt2-t">Carrier flow in an NPN BJT in the forward active region</title>
+<desc id="bjt2-d">The electrons injected from the emitter cross the thin base by diffusion. The strong electric field of the reverse-biased base-collector junction, pointing from the collector to the base, accelerates them towards the collector. A small fraction of the electrons recombines with holes in the base: the holes are supplied by the base contact and, together with the holes injected into the emitter, form the base current.</desc>
+<defs>
+<marker id="bjt2-ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1d5fd1"/>
+</marker>
+<marker id="bjt2-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#d1342b"/>
+</marker>
+<marker id="bjt2-af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#b45309"/>
+</marker>
+<marker id="bjt2-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+</marker>
+<marker id="bjt2-ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+</marker>
+<g id="bjt2-el">
+<circle r="8" fill="#1d5fd1"/>
+<line x1="-4" y1="0" x2="4" y2="0" stroke="#ffffff" stroke-width="2.2"/>
+</g>
+<g id="bjt2-ho">
+<circle r="8" fill="#d1342b"/>
+<line x1="-4" y1="0" x2="4" y2="0" stroke="#ffffff" stroke-width="2.2"/>
+<line x1="0" y1="-4" x2="0" y2="4" stroke="#ffffff" stroke-width="2.2"/>
+</g>
+</defs>
+
+<rect x="120" y="100" width="280" height="300" fill="#e7f0fd"/>
+<rect x="400" y="100" width="130" height="300" fill="#fdeceb"/>
+<rect x="530" y="100" width="450" height="300" fill="#e7f0fd"/>
+<rect x="395" y="100" width="20" height="300" fill="#ffe08a" opacity="0.6"/>
+<rect x="520" y="100" width="70" height="300" fill="#ffe08a" opacity="0.9"/>
+<rect x="120" y="100" width="860" height="300" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="400" y1="100" x2="400" y2="400" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="530" y1="100" x2="530" y2="400" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+<text x="260" y="40" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">Emitter (N⁺)</text>
+<text x="465" y="40" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">Base (P)</text>
+<text x="755" y="40" font-size="18" font-weight="600" text-anchor="middle" fill="#1f2933">Collector (N)</text>
+<text x="260" y="62" font-size="13" text-anchor="middle" fill="#6b7785">very heavy doping</text>
+<text x="465" y="62" font-size="13" text-anchor="middle" fill="#6b7785">thin, lightly doped</text>
+<text x="755" y="62" font-size="13" text-anchor="middle" fill="#6b7785">lighter doping</text>
+
+<line x1="467" y1="122" x2="416" y2="122" stroke="#1f2933" stroke-width="1.5" marker-end="url(#bjt2-ad)"/>
+<line x1="467" y1="122" x2="519" y2="122" stroke="#1f2933" stroke-width="1.5" marker-end="url(#bjt2-ad)"/>
+<text x="460" y="115" font-size="13" fill="#1f2933">W<tspan dy="4" font-size="10">B</tspan></text>
+<text x="430" y="250" font-size="12" fill="#1f2933">diffusion</text>
+
+<line x1="586" y1="125" x2="528" y2="125" stroke="#b45309" stroke-width="3.5" marker-end="url(#bjt2-af)"/>
+<line x1="586" y1="375" x2="528" y2="375" stroke="#b45309" stroke-width="3.5" marker-end="url(#bjt2-af)"/>
+<text x="557" y="116" font-size="17" font-weight="700" font-style="italic" text-anchor="middle" fill="#b45309">E</text>
+<text x="557" y="394" font-size="17" font-weight="700" font-style="italic" text-anchor="middle" fill="#b45309">E</text>
+
+<polygon points="522,158 590,153 590,167 522,162" fill="#1d5fd1" opacity="0.28"/>
+<polygon points="522,193 590,188 590,202 522,197" fill="#1d5fd1" opacity="0.28"/>
+<polygon points="522,228 590,223 590,237 522,232" fill="#1d5fd1" opacity="0.28"/>
+
+<polyline points="150,160 415,160 432,154 452,166 472,155 492,165 512,158 522,160 940,160" fill="none" stroke="#1d5fd1" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#bjt2-ae)"/>
+<polyline points="150,195 415,195 432,189 452,201 472,190 492,200 512,193 522,195 940,195" fill="none" stroke="#1d5fd1" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#bjt2-ae)"/>
+<polyline points="150,230 415,230 432,224 452,236 472,225 492,235 512,228 522,230 940,230" fill="none" stroke="#1d5fd1" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#bjt2-ae)"/>
+<polyline points="150,265 405,265 428,259 446,270 458,292 465,318 467,334" fill="none" stroke="#1d5fd1" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#bjt2-ae)"/>
+
+<use href="#bjt2-ho" x="432" y="212"/>
+<use href="#bjt2-ho" x="500" y="180"/>
+<use href="#bjt2-ho" x="500" y="248"/>
+
+<use href="#bjt2-el" x="150" y="160"/>
+<use href="#bjt2-el" x="270" y="160"/>
+<use href="#bjt2-el" x="472" y="155"/>
+<use href="#bjt2-el" x="690" y="160"/>
+<use href="#bjt2-el" x="810" y="160"/>
+<use href="#bjt2-el" x="150" y="195"/>
+<use href="#bjt2-el" x="270" y="195"/>
+<use href="#bjt2-el" x="472" y="190"/>
+<use href="#bjt2-el" x="690" y="195"/>
+<use href="#bjt2-el" x="810" y="195"/>
+<use href="#bjt2-el" x="150" y="230"/>
+<use href="#bjt2-el" x="270" y="230"/>
+<use href="#bjt2-el" x="472" y="225"/>
+<use href="#bjt2-el" x="690" y="230"/>
+<use href="#bjt2-el" x="810" y="230"/>
+<use href="#bjt2-el" x="150" y="265"/>
+<use href="#bjt2-el" x="270" y="265"/>
+
+<use href="#bjt2-ho" x="418" y="312"/>
+<line x1="404" y1="312" x2="338" y2="312" stroke="#d1342b" stroke-width="3" marker-end="url(#bjt2-ah)"/>
+<line x1="468" y1="398" x2="468" y2="364" stroke="#d1342b" stroke-width="3" marker-end="url(#bjt2-ah)"/>
+<use href="#bjt2-ho" transform="translate(468,348) scale(1.15)"/>
+
+<text x="135" y="122" font-size="15" font-weight="700" fill="#1d5fd1">Injected electrons</text>
+<text x="135" y="141" font-size="14" fill="#1d5fd1">(I<tspan dy="4" font-size="11">nE</tspan><tspan dy="-4"> ≈ I</tspan><tspan dy="4" font-size="11">C</tspan><tspan dy="-4">)</tspan></text>
+
+<text x="130" y="338" font-size="14" font-weight="600" fill="#d1342b">Holes injected into the emitter</text>
+<text x="130" y="357" font-size="13" fill="#d1342b">(I<tspan dy="4" font-size="10">pE</tspan><tspan dy="-4">, negligible: heavily doped emitter)</tspan></text>
+
+<text x="610" y="122" font-size="15" font-weight="700" fill="#b45309">Strong electric field of the BC junction</text>
+<text x="610" y="141" font-size="14" fill="#b45309">(reverse biased): accelerates electrons towards the collector</text>
+
+<text x="610" y="268" font-size="15" font-weight="700" fill="#1d5fd1">Electrons collected by the collector</text>
+<text x="610" y="287" font-size="14" fill="#1d5fd1">(current I<tspan dy="4" font-size="11">C</tspan><tspan dy="-4"> ≈ I</tspan><tspan dy="4" font-size="11">nE</tspan><tspan dy="-4">)</tspan></text>
+
+<line x1="602" y1="336" x2="486" y2="347" stroke="#6b7785" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="610" y="332" font-size="15" font-weight="700" fill="#1f2933">Few electrons return to the base:</text>
+<text x="610" y="351" font-size="14" fill="#1f2933">they recombine with holes supplied</text>
+<text x="610" y="370" font-size="14" fill="#1f2933">by the base contact (current I<tspan dy="4" font-size="11">B</tspan><tspan dy="-4">)</tspan></text>
+
+<line x1="120" y1="200" x2="40" y2="200" stroke="#1f2933" stroke-width="3"/>
+<line x1="980" y1="200" x2="1060" y2="200" stroke="#1f2933" stroke-width="3"/>
+<line x1="468" y1="400" x2="468" y2="560" stroke="#1f2933" stroke-width="3"/>
+<polygon points="96,193 78,200 96,207" fill="#1f2933"/>
+<polygon points="1036,193 1018,200 1036,207" fill="#1f2933"/>
+<polygon points="461,466 468,448 475,466" fill="#1f2933"/>
+<text x="88" y="182" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">I<tspan dy="4" font-size="12">E</tspan></text>
+<text x="1026" y="182" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2933">I<tspan dy="4" font-size="12">C</tspan></text>
+<text x="486" y="466" font-size="16" font-weight="700" fill="#1f2933">I<tspan dy="4" font-size="12">B</tspan></text>
+<text x="70" y="226" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">E</text>
+<text x="1040" y="226" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">C</text>
+<text x="486" y="424" font-size="16" font-weight="600" fill="#1f2933">B</text>
+
+<polyline points="40,200 40,560 250,560" fill="none" stroke="#1f2933" stroke-width="3"/>
+<line x1="262" y1="560" x2="800" y2="560" stroke="#1f2933" stroke-width="3"/>
+<polyline points="812,560 1060,560 1060,200" fill="none" stroke="#1f2933" stroke-width="3"/>
+<circle cx="468" cy="560" r="5" fill="#1f2933"/>
+
+<line x1="250" y1="548" x2="250" y2="572" stroke="#1f2933" stroke-width="5"/>
+<line x1="262" y1="538" x2="262" y2="582" stroke="#1f2933" stroke-width="2.5"/>
+<text x="236" y="550" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">−</text>
+<text x="277" y="550" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">+</text>
+<text x="256" y="526" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">V<tspan dy="4" font-size="12">BE</tspan></text>
+
+<line x1="800" y1="548" x2="800" y2="572" stroke="#1f2933" stroke-width="5"/>
+<line x1="812" y1="538" x2="812" y2="582" stroke="#1f2933" stroke-width="2.5"/>
+<text x="786" y="550" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">−</text>
+<text x="827" y="550" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">+</text>
+<text x="806" y="526" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2933">V<tspan dy="4" font-size="12">CB</tspan></text>
+
+<line x1="60" y1="445" x2="96" y2="445" stroke="#1d5fd1" stroke-width="3.5" marker-end="url(#bjt2-ae)"/>
+<text x="106" y="450" font-size="14" fill="#1f2933">Electrons</text>
+<use href="#bjt2-ho" x="205" y="445"/>
+<text x="219" y="450" font-size="14" fill="#1f2933">Holes</text>
+<rect x="305" y="438" width="16" height="16" fill="#ffe08a" stroke="#b45309" stroke-width="1"/>
+<text x="328" y="450" font-size="14" fill="#1f2933">Depletion</text>
+<line x1="580" y1="445" x2="620" y2="445" stroke="#1f2933" stroke-width="3" marker-end="url(#bjt2-ax)"/>
+<text x="630" y="450" font-size="14" fill="#1f2933">Conventional current (holes)</text>
+</svg>
+
+### Simplified physical mechanism
+1. **Injection from the emitter**: the forward-biased BE junction lowers the potential barrier. Since the emitter is heavily doped ($N^+$), an enormous number of electrons is injected into the base, where they become minority carriers. A much smaller hole current ($I_{pE}$) flows instead from the base to the emitter.
+2. **Transit through the base**: the base is very narrow (thickness $W_B$ much smaller than the electron diffusion length) and lightly doped. So almost all the electrons (typically over 99%) cross it by **diffusion**, driven by the concentration gradient, without recombining with the holes present.
+3. **Collection at the collector**: at the edges of the reverse-biased BC junction there is an intense electric field pointing from the collector to the base. The electrons reaching the depletion region are subject to the force $F = -qE$, which accelerates them and "shoots" them into the collector, where they form the current $I_C$.
+4. **Recombination in the base**: a small fraction of the electrons in transit recombines with holes in the base. The lost holes are replaced from the base contact: this flow makes up, together with $I_{pE}$, the base current $I_B$.
+
+## Quantitative model and current relations
+
+Applying Kirchhoff's current law to the device as a single node, we always have:
+
+$$
+I_E = I_C + I_B
+$$
+
+### Collector current ($I_C$)
+In the forward active region, the collector current depends **exponentially** on the voltage applied between base and emitter $V_{BE}$, according to the Ebers-Moll relation:
+
+$$
+I_C = I_S \cdot \left( e^{\frac{V_{BE}}{V_T}} - 1 \right) \approx I_S \cdot e^{\frac{V_{BE}}{V_T}}
+$$
+
+where:
+- $I_S$ is the **saturation current** (or transport current) of the transistor, related to the geometry and the base doping.
+- $V_T = \frac{k_B T}{q} \approx 25.9\text{ mV}$ at room temperature ($300\text{ K}$).
+
+### Base current ($I_B$)
+The base current is made of two main contributions:
+- The current of holes injected from the base into the emitter.
+- The current needed to replace the holes that recombine in the base with the electrons in transit.
+
+Since both contributions are proportional to the concentration of injected minority carriers, $I_B$ turns out to be directly proportional to $I_C$ through the **large-signal current gain ($\beta_F$)**:
+
+$$
+I_C = \beta_F \cdot I_B \implies I_B = \frac{I_C}{\beta_F}
+$$
+
+Typically $\beta_F$ (also written $h_{FE}$) takes values between **50 and 300**.
+
+### Emitter current ($I_E$) and the gain $\alpha_F$
+Writing the emitter current as a function of $I_C$:
+
+$$
+I_E = I_C + I_B = I_C \left( 1 + \frac{1}{\beta_F} \right) = I_C \cdot \frac{\beta_F + 1}{\beta_F}
+$$
+
+We define the forward alpha $\alpha_F$:
+
+$$
+\alpha_F = \frac{\beta_F}{\beta_F + 1} \implies I_C = \alpha_F \cdot I_E
+$$
+
+Since $\beta_F \gg 1$, the value of $\alpha_F$ is slightly below unity (e.g. $0.99$).
+
+## Operating regions of the BJT
+
+Depending on the bias state of the two junctions (BE and BC), the BJT can work in **four distinct regions**:
+
+| <span style={{ display: 'inline-block', minWidth: '180px', verticalAlign: 'middle', color: '#252525' }}>Operating region</span> | <span style={{ display: 'inline-block', minWidth: '160px', verticalAlign: 'middle', color: '#252525' }}>BE junction</span> | <span style={{ display: 'inline-block', minWidth: '160px', verticalAlign: 'middle', color: '#252525' }}>BC junction</span> | <span style={{ display: 'inline-block', verticalAlign: 'middle', color: '#252525' }}>Description and application</span> |
+| :--- | :--- | :--- | :--- |
+| **Cut-off** | Reverse <br />($V_{BE} < 0\, \text{ V}$) | Reverse <br />($V_{BC} < 0\, \text{ V}$) | $I_C \approx 0$, $I_B \approx 0$. The BJT is equivalent to an **open switch**. |
+| **Forward active (FAR)** | Forward <br />($V_{BE} \approx 0.7\, \text{ V}$) | Reverse <br />($V_{BC} < 0\, \text{ V}$) | $I_C = \beta_F I_B$. Used for **signal amplification**. |
+| **Saturation (SAT)** | Forward <br />($V_{BE} \approx 0.7\, \text{ V}$) | Forward <br />($V_{BC} > 0\, \text{ V}$) | $V_{CE,sat} \approx 0.2\text{ V}$. The BJT is equivalent to a **closed switch**. |
+| **Reverse active** | Reverse <br />($V_{BE} < 0\, \text{ V}$) | Forward <br />($V_{BC} > 0\, \text{ V}$) | Mirror-image operation with a very low reverse gain $\beta_R$ (typically $\beta_R \lesssim 1$). Rarely used, because it works very poorly. |
+
+### Equivalent models of the BJT
+
+The exponential relation between $I_C$ and $V_{BE}$ is accurate, but it makes hand calculations awkward. To analyse a DC circuit we therefore use a **piecewise-linear model**: in each operating region the BJT is replaced by an equivalent circuit made of simple elements (open circuits, voltage sources and controlled sources).
+
+The following models refer to the **NPN** transistor, with $I_B$ and $I_C$ entering and $I_E$ leaving.
+
+> **Note for the PNP:** the models are the same, but the current directions and the source polarities are reversed. In the conditions, $V_{BE}$, $V_{BC}$ and $V_{CE}$ become $V_{EB}$, $V_{CB}$ and $V_{EC}$.
+
+#### Cut-off model
+
+Neither junction is on, so no appreciable current flows. The transistor is replaced by **open circuits**.
+
+<Figura
+  src="/images/circuiti/bjt-interdizione.svg"
+    alt="Equivalent circuit of the NPN BJT in cut-off: the base-emitter and collector-emitter branches are open circuits"
+    didascalia="Model of the NPN BJT in cut-off"
+/>
+
+$$
+I_B = 0, \qquad I_C = 0, \qquad I_E = 0
+$$
+
+The model is valid if both junctions stay below the turn-on threshold:
+
+$$
+V_{BE} < V_{BE,on} \approx 0.7\text{ V} \qquad \text{and} \qquad V_{BC} < V_{BC,on} \approx 0.5\text{ V}
+$$
+
+> **Note:** the junctions do not necessarily have to be reverse biased. Even with a slightly positive voltage (for example $V_{BE} = 0.3\text{ V}$) the current, which depends exponentially on the voltage, is negligible.
+
+#### Forward active region (FAR) model
+
+The BE junction is on and behaves like a constant-voltage-drop diode: it is replaced by a **voltage source** $V_{BE,on}$. Between collector and emitter there is instead a **current source controlled** by the base current, of value $\beta_F I_B$.
+
+<Figura
+  src="/images/circuiti/bjt-attiva-diretta.svg"
+    alt="Equivalent circuit of the NPN BJT in the forward active region: voltage source VBE,on between base and emitter and controlled current source beta times IB between collector and emitter"
+    didascalia="Model of the NPN BJT in the forward active region"
+/>
+
+$$
+V_{BE} = V_{BE,on} \approx 0.7\text{ V}, \qquad I_C = \beta_F I_B
+$$
+
+Applying Kirchhoff's current law we get the emitter current:
+
+$$
+I_E = I_B + I_C = I_B + \beta_F I_B = (\beta_F + 1)\, I_B
+$$
+
+The model is valid if:
+
+$$
+I_B > 0 \qquad \text{and} \qquad V_{CE} > V_{CE,sat} \approx 0.2\text{ V}
+$$
+
+The second condition is equivalent to $V_{BC} = V_{BE} - V_{CE} < 0.5\text{ V}$: the BC junction is reverse biased, or forward biased so weakly that it carries a negligible current.
+
+> **Note:** this model neglects the [Early effect](#early-effect-base-width-modulation), so $I_C$ does not depend on $V_{CE}$.
+
+#### Saturation model
+
+Both junctions are on. Both the base-emitter branch and the collector-emitter branch are replaced by a **voltage source**.
+
+<Figura
+  src="/images/circuiti/bjt-saturazione.svg"
+    alt="Equivalent circuit of the NPN BJT in saturation: voltage source VBE,sat between base and emitter and voltage source VCE,sat between collector and emitter"
+    didascalia="Model of the NPN BJT in saturation"
+/>
+
+$$
+V_{BE} = V_{BE,sat} \approx 0.7\text{ V}, \qquad V_{CE} = V_{CE,sat} \approx 0.2\text{ V}
+$$
+
+As a consequence the BC junction is forward biased:
+
+$$
+V_{BC} = V_{BE} - V_{CE} \approx 0.7\text{ V} - 0.2\text{ V} = 0.5\text{ V}
+$$
+
+The currents are no longer linked by $\beta_F$: their value is imposed by the external circuit, and it is always true that $I_E = I_B + I_C$. The model is valid if:
+
+$$
+I_B > 0 \qquad \text{and} \qquad 0 < I_C < \beta_F I_B
+$$
+
+#### How to choose the model
+
+The operating region is usually not known at the start, so we proceed by **assumption and check**:
+
+1. assume a region and replace the BJT with the corresponding model;
+2. solve the circuit, which now contains only linear elements;
+3. check the validity conditions: if they are all satisfied the assumption is correct, otherwise start again with another region.
+
+### Output characteristics $I_C - V_{CE}$
+
+The output characteristics describe how the collector current $I_C$ varies with the collector-emitter voltage $V_{CE}$, for several fixed values of the base current $I_B$.
+
+<svg viewBox="0 0 1000 520" width="100%" role="img" aria-labelledby="bjt3-t bjt3-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="bjt3-t">Output characteristics Ic - Vce of an NPN BJT</title>
+<desc id="bjt3-d">Qualitative plot of the collector current output curves as a function of Vce, for four increasing, equally spaced values of the base current. The saturation region, to the left of Vce,sat, the forward active region, where the current is almost constant with a slight slope due to the Early effect, and the cut-off region, along the Vce axis, are highlighted.</desc>
+<defs>
+<marker id="bjt3-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+</marker>
+<marker id="bjt3-ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+</marker>
+</defs>
+
+<rect x="100" y="50" width="60" height="390" fill="#fff2c2" opacity="0.6"/>
+<rect x="100" y="436" width="740" height="4" fill="#9aa5b1" opacity="0.6"/>
+<line x1="160" y1="440" x2="160" y2="50" stroke="#6b7785" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+<line x1="100" y1="440" x2="900" y2="440" stroke="#1f2933" stroke-width="2" marker-end="url(#bjt3-ax)"/>
+<line x1="100" y1="440" x2="100" y2="36" stroke="#1f2933" stroke-width="2" marker-end="url(#bjt3-ax)"/>
+<text x="912" y="446" font-size="18" font-style="italic" fill="#1f2933">V<tspan dy="4" font-size="12" font-style="normal">CE</tspan></text>
+<text x="68" y="46" font-size="18" font-style="italic" fill="#1f2933">I<tspan dy="4" font-size="12" font-style="normal">C</tspan></text>
+
+<line x1="160" y1="440" x2="160" y2="450" stroke="#1f2933" stroke-width="2"/>
+<text x="112" y="470" font-size="15" fill="#1f2933">V<tspan dy="4" font-size="11">CE,sat</tspan><tspan dy="-4"> ≈ 0.2 V</tspan></text>
+
+<path d="M 100 440 C 109 395 138 365 160 365 L 840 354.5" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M 100 440 C 118 350 138 290 160 290 L 840 269" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M 100 440 C 127 305 138 215 160 215 L 840 183.5" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M 100 440 C 136 260 138 140 160 140 L 840 98" fill="none" stroke="#0f766e" stroke-width="3"/>
+<line x1="100" y1="436" x2="840" y2="436" stroke="#6b7785" stroke-width="2" stroke-dasharray="6 4"/>
+
+<text x="852" y="359" font-size="15" font-weight="600" fill="#0f766e">I<tspan dy="4" font-size="11">B1</tspan></text>
+<text x="852" y="274" font-size="15" font-weight="600" fill="#0f766e">I<tspan dy="4" font-size="11">B2</tspan></text>
+<text x="852" y="188" font-size="15" font-weight="600" fill="#0f766e">I<tspan dy="4" font-size="11">B3</tspan></text>
+<text x="852" y="103" font-size="15" font-weight="600" fill="#0f766e">I<tspan dy="4" font-size="11">B4</tspan></text>
+<text x="852" y="140" font-size="13" fill="#6b7785">I<tspan dy="4" font-size="10">B</tspan><tspan dy="-4"> increasing</tspan></text>
+
+<text transform="rotate(-90 130 105)" x="130" y="110" font-size="15" font-weight="600" text-anchor="middle" fill="#b58900">Saturation</text>
+
+<path d="M 160 74 L 160 66 L 840 66 L 840 74" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="500" y="56" font-size="16" font-weight="600" text-anchor="middle" fill="#0f766e">Forward active region</text>
+<text x="360" y="90" font-size="13" fill="#1f2933">I<tspan dy="4" font-size="10">C</tspan><tspan dy="-4"> ≈ β</tspan><tspan dy="4" font-size="10">F</tspan><tspan dy="-4">·I</tspan><tspan dy="4" font-size="10">B</tspan><tspan dy="-4">, with a slight slope (Early effect)</tspan></text>
+
+<text x="425" y="424" font-size="14" fill="#6b7785">Cut-off (I<tspan dy="4" font-size="10">B</tspan><tspan dy="-4"> = 0): I</tspan><tspan dy="4" font-size="10">C</tspan><tspan dy="-4"> ≈ 0</tspan></text>
+
+<text x="900" y="500" font-size="13" text-anchor="end" fill="#6b7785">Qualitative trend, not to scale</text>
+</svg>
+
+> **Reading the plot**:
+>  - **cut-off** is equivalent to an open circuit: for any voltage the current is zero.
+>  - **saturation** behaves *almost* like a short circuit: the current can rise a lot but the voltage stays low ($V_{CE,sat} \approx 0.2\, \text{V}$).
+>  - the **forward active region** is the amplification zone, in which the base current is amplified $\beta$ times and the transistor behaves like a variable resistor.
+
+### Early effect (base-width modulation)
+In the active region, an increase in $V_{CE}$ causes an increase in the reverse voltage $V_{CB}$ across the collector junction. This widens the BC depletion region, reducing the effective base thickness ($W_B$). As a consequence:
+- Recombination in the base decreases.
+- The gradient of carrier concentration increases.
+- The current $I_C$ increases slightly as $V_{CE}$ increases (in fact the lines in the output characteristic plot are not flat).
+
+This phenomenon is modelled by introducing the **Early voltage ($V_A$)**, typically of the order of $50\text{–}200\text{ V}$:
+
+$$
+I_C = I_S \cdot e^{\frac{V_{BE}}{V_T}} \left( 1 + \frac{V_{CE}}{V_A} \right)
+$$
+
+Extending backwards the nearly straight sections of the curves in the active region, they all meet at the point $V_{CE} = -V_A$.

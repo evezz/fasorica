@@ -1,0 +1,162 @@
+---
+title: Phasors and the phasor transform
+description: From sinusoids to the frequency domain, the definition of phasor, an interactive phasor diagram and Ohm's law in sinusoidal steady state for R, L and C.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+import SimulatoreFasori from '../../../../components/SimulatoreFasori.astro';
+import FasoreScroll from '../../../../components/FasoreScroll.astro';
+
+<FasoreScroll />
+
+Analysing AC circuits directly in the time domain means solving differential equations (that is, equations whose unknown is a function, such as a voltage or a current, and which also contain the derivatives of that function).
+This happens because reactive components (capacitor and inductor) have a derivative in their defining equation.
+Introducing **phasors** (an idea of Charles Proteus Steinmetz) turns differential equations in time into **algebraic equations** (no derivatives!!), which dramatically simplifies the analysis of linear circuits.
+
+## Definition of phasor
+
+Consider a generic sinusoidal voltage $v(t)$ in the time domain:
+
+$$
+v(t) = V_m \cos(\omega t + \phi)
+$$
+
+This formula is complete, since it gives all the information needed to describe the signal: the **peak amplitude** $V_m$, the **angular frequency** $\omega$ and the **initial phase** $\phi$.
+However, the shape of every signal inside the circuit will always be sinusoidal. So we can slim the formula down by forgetting about the cosine.
+Moreover, the frequency never changes inside the circuit (if it is linear, and basic circuits are), so to describe the signal we can focus on just two parameters: the **peak amplitude** $V_m$ and the **initial phase** $\phi$.
+This is the idea behind phasors: to represent a sinusoidal signal we only carry along $V_m$ and $\phi$.
+Using Euler's formula ($e^{j x} = \cos x + j \sin x$), we can write the sinusoid as the real part of a complex exponential:
+
+$$
+v(t) = \text{Re}\left\{ V_m e^{j(\omega t + \phi)} \right\} = \text{Re}\left\{ \underbrace{V_m e^{j\phi}}_{\text{Phasor } \mathbf{V}} \cdot e^{j\omega t} \right\}
+$$
+
+Isolating the part that does not depend on time $t$ (precisely because the frequency does not change and we do not want to drag it along), we define the **voltage phasor $\mathbf{V}$**:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.3rem;">
+$$
+\boxed{\mathbf{V} = V_m e^{j\phi} = V_m \angle \phi}
+$$
+</div>
+
+A phasor is a complex number written in **[polar form](/en/fasori/numeri-complessi#2-polar-form)** that holds the **peak amplitude** $V_m$ and the **initial phase** $\phi$ of the signal.
+
+## Phasor diagram simulator
+<SimulatoreFasori />
+
+## The key relation between derivative and phasor
+Let's now see how phasors actually turn differential equations into algebraic ones.
+<br />We start from the definition of phasor.
+Every steady sinusoidal voltage $v(t) = V_m \cos(\omega t + \phi)$ can be written, using Euler's identity, as the real part of a rotating complex number:
+
+$$
+v(t) = \text{Re}\left\{ V_m e^{j(\omega t + \phi)} \right\} = \text{Re}\left\{ \underbrace{V_m e^{j\phi}}_{\mathbf{V} \text{ (Phasor)}} \cdot e^{j\omega t} \right\}
+$$
+
+If we apply the time derivative $\frac{\text{d}}{\text{d}t}$ to $v(t)$, the derivative acts only on the time-dependent term $e^{j\omega t}$:
+
+$$
+\frac{\text{d}}{\text{d}t} v(t) = \frac{\text{d}}{\text{d}t} \text{Re}\left\{ \mathbf{V} e^{j\omega t} \right\} = \text{Re}\left\{ \mathbf{V} \cdot \frac{\text{d}}{\text{d}t}\left( e^{j\omega t} \right) \right\}
+$$
+
+Recalling the derivative rule for the complex exponential $\frac{\text{d}}{\text{d}t}\left(e^{a t}\right) = a e^{a t}$ (here $a = j\omega$):
+
+$$
+\frac{\text{d}}{\text{d}t}\left( e^{j\omega t} \right) = j\omega \, e^{j\omega t}
+$$
+
+Substituting this result into the expression of the derivative we get:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.25rem;">
+$$
+\frac{\text{d}}{\text{d}t} v(t) = \text{Re}\left\{ (j\omega \mathbf{V}) \cdot e^{j\omega t} \right\}
+$$
+</div>
+
+So the time derivative really does correspond to a multiplication by $j\omega$.
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.35rem;">
+$$
+\boxed{\frac{\text{d}}{\text{d}t} \ \Longleftrightarrow \ j\omega}
+$$
+</div>
+
+Differentiating a sinusoid in time is the same as **multiplying its phasor by the complex factor $j\omega$**.
+That is why differential equations become algebraic!
+
+
+To understand what the operator $j\omega$ actually does, let's first write it in **polar form**:
+
+$$
+j\omega = \omega \cdot j = \omega \cdot e^{j 90^\circ} = \omega \angle 90^\circ
+$$
+
+Now take the starting phasor $\mathbf{V} = V_m e^{j\phi} = V_m \angle \phi$ and carry out the product of $\mathbf{V}$ and $j\omega$ explicitly:
+
+$$
+\mathbf{V}_{\text{derivative}} = j\omega \mathbf{V} = (\omega \cdot e^{j 90^\circ}) \cdot (V_m \cdot e^{j\phi}) = (\omega V_m) \cdot e^{j(\phi + 90^\circ)}
+$$
+
+In compact polar notation:
+
+$$
+\mathbf{V}_{\text{derivative}} = (\omega V_m) \angle (\phi + 90^\circ)
+$$
+
+Going back from the phasor domain to the **time-domain expression** $v_{\text{derivative}}(t)$:
+
+$$
+v_{\text{derivative}}(t) = \text{Re}\left\{ \mathbf{V}_{\text{derivative}} \cdot e^{j\omega t} \right\} = \boxed{\textcolor{red}{\omega} V_m \cos(\omega t + \phi \textcolor{red}{+ 90^\circ})}
+$$
+
+So multiplying by $j\omega$ has just two very clear effects:
+1. **It scales the amplitude** by multiplying the peak $V_m$ by the angular frequency $\omega$ (the faster the signal, the larger the derivative).
+2. **It adds $90^\circ$ to the phase**, producing a **$90^\circ$ phase lead**. (It is counterintuitive, but adding inside the cosine means *advancing* the sinusoid!)
+
+
+By duality, the inverse of differentiation (integration in time) corresponds to **algebraic division by $j\omega$**:
+
+$$
+\boxed{\int \text{d}t \quad \Longleftrightarrow \quad \frac{1}{j\omega} = -j \frac{1}{\omega}}
+$$
+
+Since $-j = 1 \angle (-90^\circ)$, integrating a sinusoidal signal **reduces** the amplitude by a factor $\omega$ and introduces a **phase lag of $-90^\circ$**.
+
+## Component equations in sinusoidal steady state
+Thanks to this long mathematical explanation, the defining equations of resistors, capacitors and inductors become linear algebraic relations of the form **$\mathbf{V} = \mathbf{Z} \cdot \mathbf{I}$** (generalised Ohm's law):
+
+### 1. Resistor ($R$)
+In a resistor voltage and current are linked by $v(t) = R \cdot i(t)$. In phasor form:
+
+$$
+\mathbf{V} = R \cdot \mathbf{I}
+$$
+
+*   **Effect:** voltage and current are perfectly **in phase** ($\Delta\phi = 0^\circ$). The resistance simply scales the amplitude of the current.
+
+### 2. Capacitor ($C$)
+In a capacitor the current is the derivative of the voltage, $i(t) = C \frac{\text{d}v(t)}{\text{d}t}$. In phasor form:
+
+$$
+\mathbf{I} = j\omega C \cdot \mathbf{V} \implies \mathbf{V} = \frac{1}{j\omega C} \cdot \mathbf{I} = -j \frac{1}{\omega C} \cdot \mathbf{I}
+$$
+
+Since $-j = 1 e^{-j 90^\circ}$, the voltage is shifted by $-90^\circ$ with respect to the current.
+
+*   **Effect:** the voltage **lags** the current by **$90^\circ$** (or the current leads the voltage). The voltage is scaled by a factor $\frac{1}{\omega C}$ (the higher the frequency, the smaller the voltage).
+
+
+### 3. Inductor ($L$)
+In an inductor the voltage is proportional to the derivative of the current, $v(t) = L \frac{\text{d}i(t)}{\text{d}t}$. In phasor form:
+
+$$
+\mathbf{V} = j\omega L \cdot \mathbf{I}
+$$
+
+Since $j = 1 e^{j 90^\circ}$, the voltage is shifted by $+90^\circ$ with respect to the current.
+
+*   **Effect:** the voltage **leads** the current by **$90^\circ$** (or the current lags the voltage). The voltage is scaled by a factor $\omega L$ (the higher the frequency, the larger the voltage).
+
+
+The advantage we get from phasors is huge: we can now treat every component with one simple generalised Ohm's law! ☺
+This topic is covered in detail in the lesson on [impedance](/en/fasori/impedenza).

@@ -3,12 +3,14 @@
 // Uso in MDX: import SimulatoreSinusoide from '../../../../components/SimulatoreSinusoide.astro';
 // <SimulatoreSinusoide />
 import 'katex/dist/katex.min.css';
+import { traduttore } from '../i18n';
+const t = traduttore(Astro.url.pathname);
 ---
 
 <div class="sim-sin-container" data-sim-sin>
   <div class="sim-sin-header">
-    <h3>Simulatore del Segnale Sinusoidale</h3>
-    <p>Visualizza l'andamento temporale di v(t) = V<sub>m</sub>&middot;cos(&omega;t + &phi;) e calcola il valore efficace V<sub>rms</sub>.</p>
+    <h3>{t('Simulatore del Segnale Sinusoidale', 'Sinusoidal signal simulator')}</h3>
+    <p>{t('Visualizza l\'andamento temporale di', 'Watch how, over time,')} v(t) = V<sub>m</sub>&middot;cos(&omega;t + &phi;) {t('e calcola il valore efficace', 'evolves and compute its RMS value')} V<sub>rms</sub>.</p>
   </div>
 
   <div class="sim-sin-grid">
@@ -27,46 +29,46 @@ import 'katex/dist/katex.min.css';
         width="700"
         height="380"
         role="img"
-        aria-label="Grafico del segnale sinusoidale nel tempo"
+        aria-label={t('Grafico del segnale sinusoidale nel tempo', 'Plot of the sinusoidal signal over time')}
       ></canvas>
 
-      <div class="sim-sin-formulas" aria-label="Formula della sinusoide corrente">
+      <div class="sim-sin-formulas" aria-label={t('Formula della sinusoide corrente', 'Formula of the sinusoid shown')}>
         <span class="formula" data-el="f-eq"></span>
       </div>
 
       <div class="sim-sin-status">
-        <span>Pulsazione &omega;: <strong data-el="val-omega" class="fixed-val">314.16 rad/s</strong></span>
-        <span>Sfasamento &phi;: <strong data-el="val-phi-rad" class="fixed-val">0.00 rad</strong></span>
+        <span>{t('Pulsazione', 'Angular frequency')} &omega;: <strong data-el="val-omega" class="fixed-val">314.16 rad/s</strong></span>
+        <span>{t('Sfasamento', 'Phase')} &phi;: <strong data-el="val-phi-rad" class="fixed-val">0.00 rad</strong></span>
       </div>
     </div>
 
     <!-- Pannello di Controllo -->
     <div class="sim-sin-controls-card">
-      <h4>Parametri del Segnale</h4>
+      <h4>{t('Parametri del Segnale', 'Signal parameters')}</h4>
 
       <div class="control-group">
         <label>
-          <span>Ampiezza di Picco V<sub>m</sub>: <span data-el="lbl-vm">5 V</span></span>
+          <span>{t('Ampiezza di Picco', 'Peak amplitude')} V<sub>m</sub>: <span data-el="lbl-vm">5 V</span></span>
           <input type="range" data-el="range-vm" min="1" max="10" step="0.5" value="5" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Frequenza f: <span data-el="lbl-f">50 Hz</span></span>
+          <span>{t('Frequenza', 'Frequency')} f: <span data-el="lbl-f">50 Hz</span></span>
           <input type="range" data-el="range-f" min="10" max="100" step="5" value="50" />
         </label>
       </div>
 
       <div class="control-group">
         <label>
-          <span>Fase Iniziale &phi;: <span data-el="lbl-phi">0&deg;</span></span>
+          <span>{t('Fase Iniziale', 'Initial phase')} &phi;: <span data-el="lbl-phi">0&deg;</span></span>
           <input type="range" data-el="range-phi" min="-180" max="180" step="15" value="0" />
         </label>
       </div>
 
       <div class="actions">
-        <button data-el="btn-reset" class="btn-secondary" type="button">Reset Parametri</button>
+        <button data-el="btn-reset" class="btn-secondary" type="button">{t('Reset Parametri', 'Reset parameters')}</button>
       </div>
     </div>
   </div>
@@ -74,6 +76,7 @@ import 'katex/dist/katex.min.css';
 
 <style>
   .sim-sin-container {
+    container-type: inline-size;
     background: var(--fa-surface, #f8f7f3);
     border: 1px solid var(--fa-border, #dedbd4);
     border-radius: 12px;
@@ -103,7 +106,8 @@ import 'katex/dist/katex.min.css';
     align-items: center;
   }
 
-  @media (max-width: 900px) {
+  /* conta la larghezza del riquadro, non quella dello schermo */
+  @container (max-width: 640px) {
     .sim-sin-grid {
       grid-template-columns: minmax(0, 1fr);
       align-items: stretch;
@@ -263,6 +267,9 @@ import 'katex/dist/katex.min.css';
 <script>
   import katex from 'katex';
 
+  const EN = document.documentElement.lang === 'en';
+  const tr = (it: string, en: string) => (EN ? en : it);
+
   const W = 700;
   const H = 380;
   const RED = '#d9381e';
@@ -372,7 +379,7 @@ import 'katex/dist/katex.min.css';
         ctx.fillText(`${t} ms`, xPos, gy + gh + 16);
       }
       ctx.font = `bold 11px ${FONT}`;
-      ctx.fillText('Tempo t (ms)', gx + gw / 2, gy + gh + 32);
+      ctx.fillText(tr('Tempo t (ms)', 'Time t (ms)'), gx + gw / 2, gy + gh + 32);
 
       // Linea livello V_rms (tratteggiata)
       const Vrms = Vm / Math.sqrt(2);

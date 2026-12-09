@@ -1,0 +1,161 @@
+---
+title: "Karnaugh maps"
+description: "A graphical method for simplifying Boolean functions of up to 4 variables, with groupings, don't-care conditions and the product-of-sums form."
+---
+Simplifying a Boolean expression with the laws of algebra works, but it takes intuition: it is not always clear which rule to apply. The **Karnaugh map** (K-map) is a truth table drawn in a special way, which lets you **see** the terms that can be simplified and obtain the minimal expression with an almost mechanical method.
+
+It works well up to 4 variables (with 5 or 6 it becomes awkward; beyond that, software is used).
+
+## The key idea
+
+Two **adjacent** cells of the map differ in **only one variable**. If the function is `1` in both, that variable can be eliminated, because `X·A + X·A' = X`.
+
+To obtain this property the rows and columns are **not** in binary order, but in **Gray code**: `00, 01, 11, 10`. Between two consecutive values only one bit ever changes (which does not happen in binary!).
+
+> **⚠︎ Common mistake:** writing the headings in binary `00, 01, 10, 11`. The map does not work that way!
+
+## 2-variable map
+
+Rows = values of `A`, columns = values of `B`.
+
+| $\downarrow$A \ B$\rightarrow$ | 0 | 1 |
+| --- | --- | --- |
+| 0 | m0 | m1 |
+| 1 | m2 | m3 |
+
+Each cell is a **minterm** (`m0` = combination `00`, `m1` = `01`, etc.). A `1` is written in the cells where the function is 1.
+
+Example: `F = Σm(1, 2, 3)`, that is, our function gives 1 in minterms 1, 2 and 3.
+
+| $\downarrow$A \ B$\rightarrow$ | 0 | 1 |
+| --- | --- | --- |
+| 0 | 0 | 1 |
+| 1 | 1 | 1 |
+
+- the group `m1, m3` (column `B = 1`) gives `B`;
+- the group `m2, m3` (row `A = 1`) gives `A`.
+
+Result: `F = A + B`.
+
+## 3-variable map
+
+Rows = `A`, columns = `BC` in Gray code.
+
+| $\downarrow$A \ BC$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | m0 | m1 | m3 | m2 |
+| 1 | m4 | m5 | m7 | m6 |
+
+## 4-variable map
+
+Rows = `AB`, columns = `CD`, both in Gray code.
+
+| $\downarrow$AB \ CD$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | m0 | m1 | m3 | m2 |
+| 01 | m4 | m5 | m7 | m6 |
+| 11 | m12 | m13 | m15 | m14 |
+| 10 | m8 | m9 | m11 | m10 |
+
+## Grouping rules
+
+We group the cells that contain `1`, following these rules:
+
+1. a group contains a number of cells that is a **power of 2**: 1, 2, 4, 8, 16;
+2. groups are **rectangles** (or squares) of adjacent cells, **never L-shaped or irregular**;
+3. the map is "**wrapped around**" on itself: the left column is adjacent to the right one, the top row to the bottom one; the **four corners** are also adjacent to each other;
+4. groups must be **as large as possible**;
+5. every `1` must be covered by **at least one group**;
+6. groups can **overlap**; use the smallest possible number of groups.
+
+### How to read a group
+
+Inside a group we look at the variables and keep only those that **do not change**:
+
+- a variable that is always `1` in the group appears *direct* (`A`);
+- a variable that is always `0` appears *negated* (`A'`);
+- a variable that changes between `0` and `1` **disappears**.
+
+The larger the group, the more variables get simplified. In the end we take the **OR** (the sum) of the terms obtained from each group.
+
+## Example 1: three variables
+
+Let us go back to the function from the [previous lesson](/en/digitale/boole-porte/#building-a-truth-table), which is `1` for `ABC = 000, 010, 100, 110, 111`, that is, `F = Σm(0, 2, 4, 6, 7)`.
+
+| $\downarrow$A \ BC$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 |
+
+Groups:
+
+- **Group of 4**: `m0, m2, m4, m6` (column `00` and column `10`, which are adjacent). Here `A` and `B` change, while `C = 0` always → term `C'`.
+- **Group of 2**: `m6, m7` (row `A = 1`, columns `10` and `11`). Here `A = 1` and `B = 1` always, `C` changes → term `A·B`.
+
+Result:
+
+```
+F = C' + A·B
+```
+
+The same result obtained with algebra, but in a few seconds.
+
+## Example 2: four variables
+
+`F(A, B, C, D) = Σm(0, 1, 2, 5, 8, 9, 10)`
+
+| $\downarrow$AB \ CD$\rightarrow$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | 1 | 1 | 0 | 1 |
+| 01 | 0 | 1 | 0 | 0 |
+| 11 | 0 | 0 | 0 | 0 |
+| 10 | 1 | 1 | 0 | 1 |
+
+Groups:
+
+- **The four corners** `m0, m2, m8, m10`: here `B = 0` and `D = 0` always → `B'·D'`.
+- **Group of 4** `m0, m1, m8, m9` (the two left columns, rows `00` and `10` adjacent through the wrap-around): here `B = 0` and `C = 0` → `B'·C'`.
+- **Group of 2** `m1, m5` (column `01`, rows `00` and `01`): here `A = 0`, `C = 0`, `D = 1` → `A'·C'·D`.
+
+Result:
+
+```
+F = B'·D' + B'·C' + A'·C'·D
+```
+
+## Don't-care conditions
+
+Sometimes some combinations of the inputs **never occur** (for example a 4-bit code that represents only the digits 0 to 9: the combinations 10 to 15 are not used). In those cases it does not matter what the output is. On the map they are marked with `X`.
+
+**Rule:** the `X`s can be taken as `1` or as `0`, **whichever is more convenient**: they are included in groups if they help make larger groups, otherwise they are ignored. It is not compulsory to cover them.
+
+Example: `F(A, B, C) = Σm(1, 3, 5)` with a don't-care at `m7`.
+
+| A \ BC | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | X | 0 |
+
+- **Without using the X:** two groups of 2 are needed, `A'·C` and `B'·C`, so `F = A'·C + B'·C`.
+- **Using the X as 1:** a single group of 4 (the whole column `01` and column `11`), with `C = 1` always, so `F = C`.
+
+The expression is much simpler.
+
+## Product-of-sums form (groups of zeros)
+
+So far we have grouped the `1`s, obtaining a **sum of products**. We can also group the **zeros**: this gives the expression of `F'`, which is then negated with De Morgan, giving a **product of sums**.
+
+With the function of [Example 1](/en/digitale/karnaugh/#example-1-three-variables), the zeros are at `m1, m3, m5`:
+
+- group `m1, m3` (`A = 0`, `C = 1`) → `A'·C`;
+- group `m1, m5` (`B = 0`, `C = 1`) → `B'·C`.
+
+So `F' = A'·C + B'·C`, and with De Morgan:
+
+```
+F = (A + C')·(B + C')
+```
+
+Check with algebra: `(A + C')(B + C') = AB + AC' + BC' + C' = AB + C'` ✓
+
+Both forms are correct; we choose the one that needs fewer gates (in this case the sum of products).

@@ -18,7 +18,7 @@ $$
 V_{out} = a \cdot V_d
 $$
 dove:
- - $a$ è il guadagno a circuito aperto (idealmente infinito, realmente attorno a qualche migliaia)
+ - $a$ è il guadagno a circuito aperto (idealmente infinito, realmente attorno a qualche migliaio)
  - $V_d$ è la tensione differenziale, ossia la differenza fra la tensione sul piedino $+$ e quella sul piedino $-$.
 
 <Figura src="/images/vo_vd_opamp.svg" alt="Caratteristica di uscita Op-Amp" larghezza='40rem'>
@@ -26,8 +26,8 @@ dove:
 </Figura>
 
 Come si nota dalla caratteristica di uscita, l'OA ha tre zone di funzionamento principali:
- - Zona di **saturazione positiva**: la tensione di uscita è più alta della tensione di alimentazione positiva, quindi l'uscita **satura** al valore massimo che può raggiungere. Solitamente questo valore è leggermente inferiore alla tensione di alimentazione positiva.
- - Zona di **saturazione negativa**: la tensione di uscita è più bassa della tensione di alimentazione negativa, quindi l'uscita **satura** al valore minimo che può raggiungere. Solitamente questo valore è leggermente superiore alla tensione di alimentazione negativa.
+ - Zona di **saturazione positiva**: la tensione che l'uscita dovrebbe raggiungere, $a \cdot V_d$, è più alta della tensione di alimentazione positiva, quindi l'uscita **satura** al valore massimo che può raggiungere. Solitamente questo valore è leggermente inferiore alla tensione di alimentazione positiva.
+ - Zona di **saturazione negativa**: la tensione che l'uscita dovrebbe raggiungere, $a \cdot V_d$, è più bassa della tensione di alimentazione negativa, quindi l'uscita **satura** al valore minimo che può raggiungere. Solitamente questo valore è leggermente superiore alla tensione di alimentazione negativa.
  - Zona **lineare**: l'uscita vale $a \cdot V_d$. La retta ha pendenza $a$.
 
 > **Osservazione**: dato che $a$ è un valore alto (nell'ordine delle migliaia, idealmente infinito) la zona lineare è molto stretta attorno a $V_d = 0\, \text{V}$. In alcuni OA, il valore di saturazione positivo e negativo coincidono con i valori delle alimentazioni: questi dispositivi si dicono **rail-to-rail**.
@@ -140,7 +140,7 @@ $$
 I=\frac{V_--V_{out}}{R_f} =-\frac{V_{out}}{R_f}
 $$
 
-Ora eguagliamo le due espressioni poichè nell'OA non entra corrente. Si ottiene:
+Ora eguagliamo le due espressioni poiché nell'OA non entra corrente. Si ottiene:
 
 $$
 \frac{V_{in}}{R_{in}}=-\frac{V_{out}}{R_f}

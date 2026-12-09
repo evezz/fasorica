@@ -7,6 +7,8 @@ import starlight from '@astrojs/starlight';
 // import cloudflare from '@astrojs/cloudflare';  <-- Metti due barre qui
 
 export default defineConfig({
+    // Indirizzo pubblico del sito: serve a sitemap, indirizzi canonici e lingue alternative.
+    site: 'https://fasorica.org',
     markdown: {
         processor: unified({
             remarkPlugins: [remarkMath],
@@ -23,6 +25,13 @@ export default defineConfig({
             description: 'Lezioni, appunti e strumenti interattivi per capire l’elettronica e le materie affini.',
             head: [
                 {
+                    tag: 'meta',
+                    attrs: {
+                        name: 'color-scheme',
+                        content: 'light dark',
+                    },
+                },
+                {
                     tag: 'link',
                     attrs: {
                         rel: 'icon',
@@ -33,6 +42,7 @@ export default defineConfig({
 
             components: {
                 Header: './src/components/CustomHeader.astro',
+                ThemeProvider: './src/components/starlight/ThemeProvider.astro',
                 Sidebar: './src/components/starlight/Sidebar.astro',
                 PageSidebar: './src/components/starlight/PageSidebar.astro',
                 PageTitle: './src/components/starlight/PageTitle.astro',

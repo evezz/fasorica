@@ -1,0 +1,340 @@
+---
+title: "Flip-flops and counters"
+description: "From combinational to sequential circuits: latches, SR, D, JK and T flip-flops, and asynchronous and synchronous counters."
+---
+
+So far we have seen **combinational circuits**: the output depends **only on the inputs at that moment**. An AND gate, for example, does not "remember" anything.
+
+A **sequential circuit**, on the other hand, has a **memory**: the output depends both on the current inputs and on the **state** the circuit is in, that is, on what happened before. It is the basis of everything that has to remember something: registers, memories, counters, digital clocks.
+
+The simplest memory element, the one that remembers **one bit**, is the **flip-flop**.
+
+## The clock
+
+Sequential circuits coordinate themselves with a periodic signal called the **clock**, which alternates between `0` and `1` at a regular rate.
+
+- **rising edge**: the moment the clock goes from `0` to `1`;
+- **falling edge**: the moment it goes from `1` to `0`.
+
+A **synchronous** flip-flop changes state only at an edge (rising or falling, depending on the model). Between one edge and the next it ignores the inputs. This makes the behaviour of the circuit predictable.
+
+## The SR latch: the simplest memory
+
+If we take two NOR gates and connect the output of each to an input of the other (**feedback**), we get a circuit that can "stay" in one of two states: the **SR latch**.
+
+It has two inputs and an output `Q` (plus its complement `Q'`):
+
+- `S` = **Set** (drives `Q` to 1);
+- `R` = **Reset** (drives `Q` to 0).
+
+![SR latch built with two NOR gates connected in feedback](/images/circuiti/ff-latch-sr.svg)
+
+| S | R | Effect |
+| --- | --- | --- |
+| 0 | 0 | **memory**: `Q` stays as it is |
+| 0 | 1 | reset: `Q = 0` |
+| 1 | 0 | set: `Q = 1` |
+| 1 | 1 | **forbidden** (invalid state) |
+
+How to read the diagram: the output of each NOR gate comes back as an input of the other. Let us try with `S = 1` and `R = 0`:
+
+1. the bottom gate has a `1` at its input, so `Q' = 0`;
+2. this `0` reaches the top gate, which now has both inputs at `0`, so `Q = 1`;
+3. if `S` now goes back to `0`, the bottom gate receives `Q = 1` from the other side and keeps giving `Q' = 0`: the state is **self-sustaining**. This is the memory.
+
+The latch is **level-sensitive**: it changes every time the inputs change. The flip-flop, on the other hand, is **edge-sensitive** and therefore easier to control. The rest of the lesson uses flip-flops.
+
+## Flip-flops
+
+For each one we denote by `Q` the current state and by `Q(t+1)` the state **after the next clock edge**.
+
+Here are the symbols of the four types. The **small triangle** next to the clock input indicates that the flip-flop is edge-sensitive; `Q` and `Q'` are the two outputs, one the complement of the other.
+
+![Symbols of the SR, D, JK and T flip-flops](/images/circuiti/ff-simboli.svg)
+
+### SR flip-flop
+
+Like the latch, but enabled by the clock. The combination `S = R = 1` remains forbidden.
+
+| S | R | Q(t+1) |
+| --- | --- | --- |
+| 0 | 0 | Q (no change) |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | forbidden |
+
+The circuit is obtained from the latch by adding two AND gates, which let `S` and `R` through only when the clock is `1`:
+
+![SR flip-flop: a NOR latch preceded by two enabling AND gates](/images/circuiti/ff-sr-clock-en.svg)
+
+- with `CLK = 0` the two ANDs give `0` and the latch stays in **memory**;
+- with `CLK = 1` the ANDs let `S` and `R` through, and the circuit behaves like the latch above.
+
+> **Beware:** this circuit is sensitive to the **level** of the clock (as long as `CLK = 1` the output follows the inputs), not to the edge. To get a true edge-triggered flip-flop we use the two-stage (master-slave) structure that we see in the D flip-flop.
+
+### D flip-flop (Data / Delay)
+
+It is the simplest and the most widely used. It has a single input, and at every clock edge it **copies** `D` to the output.
+
+| D | Q(t+1) |
+| --- | --- |
+| 0 | 0 |
+| 1 | 1 |
+
+Characteristic equation: `Q(t+1) = D`.
+
+It is the basic element of **registers** (a row of D flip-flops that stores a word of several bits) and of memories.
+
+**How it is built.** We start from the SR latch with a clock and connect `S = D` and `R = D'` through a NOT gate. In this way `S` and `R` can never be `1` together and the forbidden state disappears:
+
+![D latch: an SR latch with a clock in which R is the complement of S, obtained with an inverter](/images/circuiti/ff-d-latch-en.svg)
+
+This circuit is a **D latch**: with `CLK = 1` the output `Q` follows `D` (it is said to be "transparent"), with `CLK = 0` it keeps the last value. To obtain a flip-flop that changes only on the **rising edge**, two D latches are put in series: the first with the inverted clock (**master**), the second with the normal clock (**slave**).
+
+![Rising-edge D flip-flop: two D latches in series, master and slave](/images/circuiti/ff-d-master-slave-en.svg)
+
+- with `CLK = 0` the master is transparent and copies `D`, while the slave is closed and holds the output;
+- when `CLK` goes from `0` to `1`, the master closes and keeps the value of `D` at that instant, while the slave opens and copies it to the output;
+- with `CLK = 1` the master is closed: changes in `D` do not get through. `Q` can therefore change only at the instant of the rising edge.
+
+### JK flip-flop
+
+It solves the problem of the forbidden state of the SR: the combination `J = K = 1` becomes useful and makes the output **toggle**.
+
+| J | K | Q(t+1) | Effect |
+| --- | --- | --- | --- |
+| 0 | 0 | Q | holds |
+| 0 | 1 | 0 | reset |
+| 1 | 0 | 1 | set |
+| 1 | 1 | Q' | toggles |
+
+Characteristic equation: `Q(t+1) = J·Q' + K'·Q`.
+
+**How it is built.** From the characteristic equation we see that it is enough to compute that function and feed it to a D flip-flop, bringing the outputs `Q` and `Q'` back:
+
+![JK flip-flop built with a D flip-flop, two AND gates, an OR and an inverter](/images/circuiti/ff-jk.svg)
+
+You can check it with the four cases of the table:
+
+- `J = 0, K = 0`: `D = Q`, so it holds;
+- `J = 1, K = 0`: `D = 1`, so it sets;
+- `J = 0, K = 1`: `D = 0`, so it resets;
+- `J = 1, K = 1`: `D = Q'`, so it toggles.
+
+> **Why not simply connect `Q` and `Q'` to the ANDs of the SR flip-flop?** Because with `J = K = 1` and the clock at `1` the output would toggle continuously for as long as the high level lasts (*race-around*). With an edge-triggered D flip-flop, on the other hand, the input is read only once per clock cycle.
+
+### T flip-flop (Toggle)
+
+A JK flip-flop with `J` and `K` tied together into a single input `T`.
+
+| T | Q(t+1) |
+| --- | --- |
+| 0 | Q (holds) |
+| 1 | Q' (toggles) |
+
+Characteristic equation: `Q(t+1) = T ⊕ Q`.
+
+It can be built in two ways: by tying together the `J` and `K` inputs of a JK flip-flop, or by putting an XOR gate in front of a D flip-flop, because `D = T ⊕ Q`.
+
+![T flip-flop: (a) JK with J and K tied together, (b) D flip-flop with XOR gate](/images/circuiti/ff-t-en.svg)
+
+With `T = 0` the XOR returns `Q` and the flip-flop holds its state; with `T = 1` it returns `Q'` and the state toggles.
+
+### Summary of the flip-flops
+
+| Type | Inputs | Behaviour in brief |
+| --- | --- | --- |
+| SR | S, R | set / reset / hold (11 forbidden) |
+| D | D | copies `D` to the output |
+| JK | J, K | set / reset / hold / toggle |
+| T | T | holds (`T = 0`) or toggles (`T = 1`) |
+
+### Forcing signals: preset and clear
+
+Many flip-flops have two extra **asynchronous** inputs (they act immediately, without waiting for the clock):
+
+- **PRESET**: forces `Q = 1`;
+- **CLEAR** (or RESET): forces `Q = 0`.
+
+They are used to bring the circuit into a known initial state, for example at power-up.
+
+## An example in time: the frequency divider
+
+Let us take a T flip-flop with `T = 1` and a rising-edge clock. At **every rising edge** the output toggles. The waveform looks like this (each `--` is a high level, each `__` a low level of the clock):
+
+```
+CLK:  --__--__--__--__
+Q:    ----____----____
+```
+
+`Q` changes every two half-periods, that is, it has a period **twice** that of the clock: its frequency is **half**. A T flip-flop is therefore a **divide-by-2 frequency divider**. Chaining several of them divides the frequencies by 4, 8, 16, … and this is how seconds are obtained from a quartz oscillator (32,768 Hz = 2¹⁵).
+
+## Counters
+
+A **counter** is a sequential circuit that, at every clock pulse, moves to a next state following a fixed sequence, typically that of the binary numbers.
+
+- An `n`-bit counter has `2ⁿ` states: it counts from `0` to `2ⁿ − 1` and then starts over.
+- The number of states is called the **modulus**: a 3-bit counter is a **modulo-8** counter.
+- Counting can be **upwards** (up), **downwards** (down), or in both directions (up/down).
+
+Count sequence of a 3-bit counter (`Q2` is the most significant bit):
+
+| Pulse | Q2 | Q1 | Q0 | Value |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 |
+| 2 | 0 | 1 | 0 | 2 |
+| 3 | 0 | 1 | 1 | 3 |
+| 4 | 1 | 0 | 0 | 4 |
+| 5 | 1 | 0 | 1 | 5 |
+| 6 | 1 | 1 | 0 | 6 |
+| 7 | 1 | 1 | 1 | 7 |
+| 8 | 0 | 0 | 0 | 0 (starts over) |
+
+Observe the behaviour of each bit:
+
+- `Q0` toggles at **every** pulse;
+- `Q1` toggles every time `Q0` goes from 1 to 0 (that is, when `Q0 = 1` and a new pulse arrives);
+- `Q2` toggles when `Q0 = 1` **and** `Q1 = 1`.
+
+The two families of counters differ in **how** they exploit this rule.
+
+### Asynchronous (ripple) counter
+
+T flip-flops are used (or JK with `J = K = 1`, hence always in toggle mode). The external clock reaches only the first flip-flop; **the output of each flip-flop acts as the clock of the next**.
+
+```
+CLK  →  FF0 (Q0)  →  FF1 (Q1)  →  FF2 (Q2)
+```
+
+- **Advantage:** a very simple circuit, with no additional gates.
+- **Disadvantage:** the switchings propagate like a wave (*ripple*) from one flip-flop to the next. Each flip-flop adds a delay, and for a few instants the counter shows wrong values (*glitches*). For long counters or at high frequency this is a problem.
+
+> **Practical note:** with falling-edge flip-flops `Q` is connected directly to the clock input of the next one to count upwards; with rising-edge flip-flops `Q'` must be used.
+
+The outputs divide the frequency: `Q0` has frequency `f/2`, `Q1` has `f/4`, `Q2` has `f/8`.
+
+### Synchronous counter
+
+All the flip-flops receive **the same clock** and toggle at the same instant. What changes is the `T` input of each one, computed with logic gates from the rules seen above.
+
+For a 3-bit **up** counter:
+
+```
+T0 = 1
+T1 = Q0
+T2 = Q0·Q1
+```
+
+(in general `Tk = Q0·Q1·…·Q(k−1)`: a bit toggles only when all the less significant bits are 1).
+
+For a **down** counter the negated outputs are used: `T1 = Q0'`, `T2 = Q0'·Q1'`.
+
+- **Advantage:** no accumulating delays, hence no glitches and a higher speed.
+- **Disadvantage:** additional gates are needed.
+
+| | Asynchronous | Synchronous |
+| --- | --- | --- |
+| Clock | first flip-flop only | all flip-flops |
+| Extra logic gates | none | yes (AND) |
+| Maximum speed | low (the delays add up) | high |
+| Glitches | possible | absent |
+
+### Counters with a modulus other than 2ⁿ
+
+We do not always want to count up to 7 or 15. A **decade counter** (BCD) has to count from 0 to 9. A simple way to get it is the **asynchronous** one: an ordinary 4-bit counter is left to count; when it reaches `10 = 1010₂` an AND gate on `Q3` and `Q1` detects the combination and activates the **CLEAR** of the flip-flops, which resets the counter and makes it start again from 0.
+
+## Designing a synchronous counter
+
+With what we have seen in the previous lessons we can design a counter with any sequence. The procedure is:
+
+1. **List the states** and the desired sequence (state table: current state → next state);
+2. **choose the type of flip-flop** (D, T or JK);
+3. work out for each flip-flop **the input values needed** to make those transitions, using the excitation table;
+4. **simplify** the input expressions with **Karnaugh maps**, exploiting the `X`s for the unused states;
+5. **draw** the circuit.
+
+### Excitation table
+
+It says which inputs are needed to obtain a given transition `Q → Q(t+1)`.
+
+| Q → Q(t+1) | D | T | J | K |
+| --- | --- | --- | --- | --- |
+| 0 → 0 | 0 | 0 | 0 | X |
+| 0 → 1 | 1 | 1 | 1 | X |
+| 1 → 0 | 0 | 1 | X | 1 |
+| 1 → 1 | 1 | 0 | X | 0 |
+
+(The `X` means "don't care": for the JK there are two ways to obtain certain transitions, so an input can be either 0 or 1.)
+
+### Example: modulo-3 counter with D flip-flops
+
+We want the sequence `00 → 01 → 10 → 00 → …`. The state `11` should never appear, so for it the output is a don't-care.
+
+| Current state Q1 Q0 | Next state Q1⁺ Q0⁺ |
+| --- | --- |
+| 0 0 | 0 1 |
+| 0 1 | 1 0 |
+| 1 0 | 0 0 |
+| 1 1 | X X |
+
+For a D flip-flop `D = Q(t+1)`, so the inputs coincide with the next state.
+
+**Input `D1`** (it is 1 only for the state `01`; `11` is a don't-care):
+
+| Q1 \ Q0 | 0 | 1 |
+| --- | --- | --- |
+| 0 | 0 | 1 |
+| 1 | 0 | X |
+
+Grouping the two elements of the column `Q0 = 1` (using the `X` as 1): `D1 = Q0`.
+
+**Input `D0`** (it is 1 only for the state `00`):
+
+| Q1 \ Q0 | 0 | 1 |
+| --- | --- | --- |
+| 0 | 1 | 0 |
+| 1 | 0 | X |
+
+The `1` is isolated (`00` and `11` are not adjacent): `D0 = Q1'·Q0' = (Q1 + Q0)'`, that is, a NOR gate.
+
+The complete circuit is made of just **two D flip-flops and a NOR gate**:
+
+```
+D1 = Q0
+D0 = (Q1 + Q0)'
+```
+
+Check: from `00` → `D1 = 0`, `D0 = 1` → `01` ✓; from `01` → `D1 = 1`, `D0 = 0` → `10` ✓; from `10` → `D1 = 0`, `D0 = 0` → `00` ✓. And if because of a disturbance the counter ended up in state `11`, it would return on its own to `10`, hence to the correct sequence.
+
+## Where they are used
+
+- **Counters:** timers, digital clocks, event counting, memory address generation.
+- **Registers:** groups of D flip-flops that store a word; connected in cascade they become **shift registers**, used to convert serial data into parallel data.
+- **Finite state machines:** traffic-light controllers, vending machines, communication protocols, and processors too.
+
+## Exercises
+
+1. A JK flip-flop has `Q = 0`. What is `Q` after a clock pulse with `J = 1`, `K = 1`? And after a second pulse with the same inputs?
+2. How many flip-flops are needed for a counter with 100 states? By how much does the output of the most significant bit of a 5-bit counter divide the clock frequency?
+3. Write the equations of the `T` inputs of a synchronous **up** 4-bit counter.
+4. An asynchronous up 3-bit counter starts from `000`. After 11 pulses, what value does it show?
+
+<details>
+<summary>Solutions</summary>
+
+1. With `J = K = 1` the flip-flop toggles: after the first pulse `Q = 1`, after the second `Q = 0`.
+2. `7` flip-flops are needed (2⁶ = 64 is too few, 2⁷ = 128 is enough). In the 5-bit counter the most significant bit has frequency `f/32`, that is, the clock divided by 2⁵.
+3. `T0 = 1`, `T1 = Q0`, `T2 = Q0·Q1`, `T3 = Q0·Q1·Q2`.
+4. The 3-bit counter counts modulo 8: after 11 pulses it shows `11 mod 8 = 3`, that is, `011`.
+
+</details>
+
+## Summary
+
+- A sequential circuit has memory: the output also depends on the state.
+- The flip-flop stores 1 bit and changes state only on the clock edges.
+- Four main types: **SR** (set/reset), **D** (copy), **JK** (like SR but `11` toggles), **T** (toggles when `T = 1`).
+- A T flip-flop with `T = 1` divides the clock frequency by 2.
+- **Asynchronous** counters are simple but slow (cascaded delays); **synchronous** ones have a common clock and inputs computed with logic gates.
+- To design a counter: state table, excitation table, Karnaugh maps for simplification, and final circuit.

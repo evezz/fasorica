@@ -196,3 +196,29 @@ h1 {
     font-size: 16px;
   }
 }
+
+
+/* tema scuro */
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] body {
+  color: #e8e6e1;
+  background: #181817;
+}
+
+:root[data-theme='dark'] .hero-background {
+  opacity: 0.17;
+}
+
+:root[data-theme='dark'] .subtitle {
+  color: #bdbab2;
+}
+
+:root[data-theme='dark'] .cta {
+  color: #181817;
+  background: #eceae5;
+}
+
+:root[data-theme='dark'] .cta:hover {
+  background: #fff;
+}

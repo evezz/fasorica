@@ -1,0 +1,133 @@
+---
+title: Bode plot
+description: A complete guide to drawing asymptotic Bode plots of magnitude and phase, and how to obtain them starting from an AC circuit.
+---
+
+import Figura from '../../../../components/Figura.astro';
+
+The **Bode plot** (devised by Hendrik Wade Bode) is the fundamental graphical tool for visualising the frequency response $H(j\omega)$ of a circuit or of an LTI system. It consists of two Cartesian graphs, one above the other:
+
+1. **Magnitude plot $|H(j\omega)|_{\text{dB}}$**: in decibels ($\text{dB}$) as a function of the angular frequency $\omega$.
+2. **Phase plot $\arg(H(j\omega))$**: in degrees ($\deg$) as a function of the angular frequency $\omega$.
+
+The horizontal axis ($\omega$) always uses a **base-10 logarithmic scale**, which makes it possible to analyse the behaviour of the circuit over an extremely wide frequency range (from fractions of a hertz to megahertz).
+
+> Note: a Bode plot is *always* both magnitude and phase, never one without the other.
+
+## Drawing the Bode plot starting from a circuit
+In this section we see how to get to the Bode plot, and therefore to the frequency behaviour, starting from an electric circuit.
+Let's take a very simple circuit, an RC filter:
+
+  <Figura src="/images/circuiti/RC.svg" alt="RC circuit" larghezza='40rem'>
+    RC filter.
+  </Figura>
+
+In the [lesson devoted](/en/frequenza/filtri-rc) to this kind of circuit we have already computed the transfer function, which is:
+$$
+H(j\omega) = \frac{1}{1 + j\omega RC}
+$$
+
+Now we want to draw this function, that is, to create graphs that show at a glance how the filter behaves as the frequency changes. These graphs are the Bode plot. To understand how to proceed, it is a good idea to read the lesson on the [transfer function](/en/frequenza/funzione-di-trasferimento) first. <br />
+To get back to the standard notation, we can rewrite the transfer function as:
+$$
+H(j\omega) = \frac{1}{1 + j\frac{\omega}{\omega_p}} \quad \text{with} \quad \omega_p = \frac{1}{RC}
+$$
+
+The angular frequency $\omega_p = \frac{1}{RC}$ is called the **cutoff angular frequency**. In the same way we define the **cutoff frequency** as $f_p = \frac{1}{2 \pi RC}$.<br />
+This transfer function has $K=1$, no zeros and one pole not at the origin, at angular frequency $\omega_p$. Let's now draw the magnitude and phase plots of this transfer function.
+
+## Magnitude plot
+The magnitude of the transfer function of the circuit is:
+
+$$
+|H(j\omega)| = \frac{1}{\sqrt{1 + (\omega RC)^2}}
+$$
+
+Now, to draw the plot, we have to convert it to $\text{dB}$:
+
+$$
+|H(j\omega)|_{\text{dB}} = 20 \log \left| \frac{1}{\sqrt{1 + (\omega RC)^2}} \right| = 20 \log \frac{1}{\sqrt{1 + (\omega RC)^2}}
+$$
+
+Let's analyse its behaviour as $\omega$ changes:
+- for $\omega \to 0: \quad |H(j\omega)|_{\text{dB}} \to 20 \log(1) = 0$
+- for $\omega=\omega_p: \quad |H(j\omega)|_{\text{dB}} = 20 \log \left(\frac{1}{\sqrt{2}}\right) \approx -3\, \text{dB}$
+- for $\omega \to \infty: \quad |H(j\omega)|_{\text{dB}} \to 20 \log(0) \to -\infty$
+
+To look more closely at the trend as $\omega \to \infty$, we can neglect $1$ compared with $(\omega RC)^2$ under the square root, obtaining the approximation:
+
+$$
+|H(j\omega)|_{\text{dB}} \approx 20 \log \left( \frac{1}{\omega RC} \right) = -20 \log(\omega RC) = -20 \log(\omega) + 20 \log(\omega_p)
+$$
+
+This is the equation of a **straight line with slope $-20 \text{ dB/decade}$** on the logarithmic frequency scale.
+
+Comparing the two limiting behaviours, we define two asymptotes:
+1. **Low-frequency asymptote ($\omega \ll \omega_p$):** a horizontal line at $0 \text{ dB}$.
+2. **High-frequency asymptote ($\omega \gg \omega_p$):** a line sloping at $-20 \text{ dB/decade}$.
+
+The two asymptotes meet exactly at the cutoff angular frequency $\omega = \omega_p = \frac{1}{RC}$, where the asymptotic plot changes slope.
+
+### Error of the asymptotic approximation
+The real curve differs from the piecewise-linear asymptotic one mainly around the cutoff angular frequency. Let's compute the real value at $\omega = \omega_p$:
+
+$$
+|H(j\omega_p)|_{\text{dB}} = 20 \log \left( \frac{1}{\sqrt{1 + 1}} \right) = 20 \log \left( \frac{1}{\sqrt{2}} \right) \approx -3.01 \text{ dB}
+$$
+
+At the angular frequency of the pole $\omega_p$, the real curve lies about **$3 \text{ dB}$ below** the point where the asymptotes cross.
+
+
+## Phase plot
+The phase (or argument) of the transfer function is:
+
+$$
+\angle(H(j\omega)) = -\arctan(\omega RC) = -\arctan\left(\frac{\omega}{\omega_p}\right)
+$$
+
+Let's look at the value of the phase at the key points:
+
+- for $\omega \to 0: \quad \arg(H(j\omega)) \to -\arctan(0) = \mathbf{0^\circ}$
+- for $\omega = \omega_p: \quad \arg(H(j\omega_p)) = -\arctan(1) = \mathbf{-45^\circ}$
+- for $\omega \to \infty: \quad \arg(H(j\omega)) \to -\arctan(\infty) = \mathbf{-90^\circ}$
+
+### Asymptotic approximation of the phase
+To draw the phase easily, we use an approximation made of three straight segments:
+
+1. For $\omega \le 0.1 \omega_p$ **(one decade below the pole):** the phase is approximated by the horizontal line at **$0^\circ$**.
+2. For $\omega \ge 10 \omega_p$ **(one decade above the pole):** the phase is approximated by the horizontal line at **$-90^\circ$**.
+3. In the range **between $0.1 \omega_p$ and $10 \omega_p$:** the phase decreases linearly from $0^\circ$ to $-90^\circ$, passing through $-45^\circ$ at $\omega = \omega_p$, with a slope of **$-45^\circ/\text{decade}$**.
+
+
+## Bode plot of the RC circuit
+The generic Bode plot of the RC circuit is therefore the same as that of a [pole not at the origin](/en/frequenza/funzione-di-trasferimento/#5-pole-not-at-the-origin-11j%CF%89%CF%89p1leftfrac11--j-fracomegaomega_p1right1j%CF%89p1%CF%891).
+
+<Figura src="/images/circuiti/bode-polo-en.svg" alt="Bode magnitude and phase plot of the RC filter" larghezza='40rem'>
+  Bode magnitude and phase plot for a real pole at angular frequency $\omega_p$.
+</Figura>
+
+### Designing for a given $f_p$
+Let's see an example of how to choose the parameters of the filter. Suppose we want to build a filter with cutoff frequency $f_p = 50\, \text{Hz}$. How do we do it?<br />
+The only formula we need is $f_p = \frac{1}{2 \pi RC}$. We fix one parameter between R and C and find the other. <br />
+For example, we can fix $C = 4.7\, \mu\text{F}$ (a standard value) and find $R = \frac{1}{2 \pi Cf_p} = 677.3\, \Omega$. The closest standard value is $R = 680\, \Omega$. With this value, once the filter is built we expect $f_p = 49.8\, \text{Hz}$. In a specific application this must always be taken into account: if, for example, we did not want to cut anything below $50\, \text{Hz}$, we would have to choose a smaller resistor, comparing it with those available in the [standard series](https://en.wikipedia.org/wiki/E_series_of_preferred_numbers).<br />
+The Bode plot of our filter then looks like this:
+
+> Note that the horizontal axis is now in $\text{Hz}$ for clarity.
+
+<Figura src="/images/circuiti/bode-rc-en.svg" alt="Bode plot of the filter designed with $R = 680\, \Omega$ and $C = 4.7\, \mu\text{F}$" larghezza='40rem'>
+  Bode plot of the filter with $R = 680\, \Omega$ and $C = 4.7\, \mu\text{F}$.
+</Figura>
+
+### Interpretation
+Consider the output signal as the frequency of the input sinusoid changes:
+- Below $10\, \text{Hz}$ the gain is $0\, \text{dB}$, that is $1$. The phase at frequencies close to $0$ is $0$, then it starts to fall, shifting the output signal, which lags more and more.
+- After $10\, \text{Hz}$ the gain starts to drop and, as we expect, at about $50\, \text{Hz}$ it is $-3\, \text{dB}$, that is, the peak value of the sinusoid $V_m$ is now $V_m \cdot \frac{1}{\sqrt{2}}$ (for example from $5\, \text{V}$ we go to $3.54\, \text{V}$). The phase falls gradually and at about $50\, \text{Hz}$ it is $-45\degree$, so to compute the delay in seconds (written $\Delta T$) we set up the proportion:
+$$
+\Delta T : T = \varphi : 360\degree \rightarrow \Delta T = \frac{T \cdot \varphi}{360\degree} = \frac{\frac{1}{50\, \text{Hz}} \cdot 45\degree}{360\degree} = 2.5\, \text{ms}
+$$
+- At $1\, \text{kHz}$ the gain is about $-26\, \text{dB}$ (that is $V_{out} = 10^{\frac{-26}{20}}\cdot V_m = 0.050 \cdot V_m$), so the output is almost zero. Moreover the phase is almost $-90\, \degree$, that is, the output lags by a quarter of a period.
+
+These considerations are simply a reading of the plot, which highlights the [low-pass filter](/en/frequenza/filtri-rc/#the-low-pass-rc-filter) behaviour of the circuit.
+
+
+

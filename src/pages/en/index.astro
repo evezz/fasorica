@@ -1,0 +1,50 @@
+---
+import '../../styles/home.css';
+import Navbar from '../../components/Navbar.astro';
+import ScriptTema from '../../components/ScriptTema.astro';
+import LinguaAlternative from '../../components/LinguaAlternative.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <ScriptTema />
+    <LinguaAlternative />
+    <title>Fasorica</title>
+
+    <meta
+      name="description"
+      content="Lessons, notes and interactive tools for studying electronics and related subjects."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <Navbar />
+
+    <main class="hero">
+      <img
+        class="hero-background"
+        src="/images/landingPage_background.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <div class="hero-content">
+        <h1>A digital library<br />of electronics and circuits.</h1>
+
+        <p class="subtitle">
+          Lessons, notes and interactive tools to understand electronics <br /> and related subjects.
+        </p>
+
+        <a href="/en/lezioni/" class="cta">
+          Explore the lessons
+          <span>→</span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

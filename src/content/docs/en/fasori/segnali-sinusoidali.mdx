@@ -1,0 +1,63 @@
+---
+title: Sinusoidal signals
+description: Analytical representation, amplitude, frequency, phase, root mean square (RMS) value and an introduction to phasors in AC circuits.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+import SimulatoreSinusoide from '../../../../components/SimulatoreSinusoide.astro';
+
+In **alternating current (AC)** circuits, voltage and current signals vary in time as **sinusoidal** functions.
+A sinusoid is simply the graph of a periodic mathematical function that describes how electrical quantities evolve in time.
+
+## Analytical representation of a sinusoid
+
+A generic time-varying sinusoidal voltage $v(t)$ is written mathematically as:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.25rem;">
+$$
+\boxed{v(t) = V_m \cdot \cos(\omega t + \phi)}
+$$
+</div>
+
+where the characteristic quantities are:
+
+*   **Peak amplitude ($V_m$):** the maximum value reached by the signal (in volts, $\text{V}$). Not to be confused with the peak-to-peak amplitude $V_{pp}$, the difference between the maximum and minimum values of the signal ($V_{pp} = 2 \cdot V_m$).
+*   **Angular frequency ($\omega$):** it measures how fast the angle changes in time, in radians per second ($\text{rad/s}$). It is linked to the frequency $f$ by:
+    <div style="text-align: center; margin: 1.25rem 0; font-size: 1.5rem;">
+    $$\omega = 2\pi f = \frac{2\pi}{T}$$
+    </div>
+*   **Frequency ($f$):** the number of complete cycles per second, measured in hertz ($\text{Hz} = \text{s}^{-1}$).
+*   **Period ($T$):** the duration of one complete cycle (in seconds, $\text{s}$), equal to $T = \frac{1}{f}$.
+*   **Initial phase ($\phi$):** the phase angle at $t = 0$, in radians ($\text{rad}$) or degrees ($\degree$).
+
+
+## Root mean square (RMS) value
+
+In AC circuits the peak amplitude $V_m$ does not directly describe the ability of a signal to deliver power to a load. For this we introduce a new parameter, the **root mean square value** ($V_{\text{rms}}$), defined as the DC voltage that would dissipate the same average power in an equivalent resistor.
+
+The general mathematical definition of the RMS value of a periodic signal $v(t)$ with period $T$ is:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size: 1.15rem;">
+$$
+V_{\text{rms}} = \sqrt{\frac{1}{T} \int_{0}^{T} v^2(t) \, \text{d}t}
+$$
+</div>
+
+> *Root mean square* means exactly that: the value is computed by squaring the function, taking its mean (with the integral over the period) and finally taking the square root.
+
+Substituting the sinusoid $v(t) = V_m \cos(\omega t + \phi)$ and solving the integral with the trigonometric identity $\cos^2(x) = \frac{1 + \cos(2x)}{2}$, we obtain the fundamental relation:
+
+<div style="text-align: center; margin: 1.5rem 0; font-size: 1.3rem;">
+$$
+\boxed{V_{\text{rms}} = \frac{V_m}{\sqrt{2}} \approx 0.707 \cdot V_m}
+$$
+</div>
+
+> The European mains voltage of $230\text{ V}$ is an **RMS value**. The actual peak amplitude reached in our sockets is $V_m = 230 \cdot \sqrt{2} \approx 325\text{ V}$.
+
+
+## Interactive sinusoidal signal simulator
+
+Change the amplitude $V_m$, the frequency $f$ and the initial phase $\phi$ to see how the waveform $v(t)$ changes in the time domain and how its RMS value $V_{\text{rms}}$ varies.
+
+<SimulatoreSinusoide />

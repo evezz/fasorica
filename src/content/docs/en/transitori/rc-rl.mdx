@@ -1,0 +1,177 @@
+---
+title: Transients in RC and RL circuits
+description: Time response of first-order circuits, the time constant, and charging, discharging and energising processes.
+---
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+import SimulatoreRC from '../../../../components/SimulatoreRC.astro';
+import SimulatoreRL from '../../../../components/SimulatoreRL.astro';
+
+**Transients** are the transition phase in which a circuit moves from one steady state to another following a sudden change (e.g. opening or closing a switch).
+
+In circuits containing a single reactive element (a capacitor or an inductor) and resistors, the time-varying behaviour is described by a **first-order linear differential equation**. Such circuits are called **first-order circuits**.
+
+## The RC circuit
+
+A first-order RC circuit is made of a network of resistors (which can be simplified using [Thévenin](/en/fondamenti/thevenin-norton/)) and a capacitor of capacitance $C$.
+
+### Charging the capacitor (step response)
+
+Suppose the capacitor is initially **uncharged**, $v_C(0) = 0$, and at the instant $t = 0$ it is connected to a DC voltage source $V_g$ through the resistance $R$:
+
+Applying Kirchhoff's voltage law (KVL) to the loop:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v_R(t) + v_C(t) = V_g \quad \rightarrow \quad R \cdot i(t) + v_C(t) = V_g
+$$
+</div>
+
+Substituting the defining equation of the capacitor $i(t) = C \cdot \frac{\text{d}v_C(t)}{\text{d}t}$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+R C \cdot \frac{\text{d}v_C(t)}{\text{d}t} + v_C(t) = V_g
+$$
+</div>
+
+Solving the non-homogeneous differential equation with the initial condition $v_C(0) = 0$, we obtain the law describing how the voltage evolves over time:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{v_C(t) = V_g \cdot \left(1 - e^{-\frac{t}{\tau}}\right)} \quad \text{with} \quad \boxed{\tau = R C}
+$$
+</div>
+
+The **time constant** $\tau$ (expressed in seconds, $\text{s}$) sets how quickly the circuit responds:
+- At $t = \tau$, the voltage has risen to $63.2\%$ of its final value ($1 - e^{-1} \approx 0.632$).
+- For $t \ge 5\tau$, the transient is conventionally considered **over** ($1 - e^{-5} \approx 0.9933$, that is, more than $99\%$ of the final value).
+
+The charging current $i(t)$ starts from a maximum value of $\frac{V_g}{R}$ at the instant $t = 0^+$ and decreases exponentially towards zero:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+i(t) = C \cdot \frac{\text{d}v_C(t)}{\text{d}t} = \frac{V_g}{R} \cdot e^{-\frac{t}{\tau}}
+$$
+</div>
+
+### Discharging the capacitor (natural response)
+
+Consider a capacitor initially **charged** to the voltage $V_0$. At the instant $t = 0$ the source is disconnected and the capacitor is connected to a resistance $R$.
+
+Applying Kirchhoff's voltage law (KVL) to the loop:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v_R(t) + v_C(t) = 0 \quad \rightarrow \quad R \cdot i(t) + v_C(t) = 0
+$$
+</div>
+
+Substituting the defining equation of the capacitor $i(t) = C \cdot \frac{\text{d}v_C(t)}{\text{d}t}$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+R C \cdot \frac{\text{d}v_C(t)}{\text{d}t} + v_C(t) = 0
+$$
+</div>
+
+Solving the homogeneous differential equation by separation of variables, with the initial condition $v_C(0) = V_0$, we get:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{v_C(t) = V_0 \cdot e^{-\frac{t}{\tau}}}
+$$
+</div>
+
+During the discharge:
+- At $t = \tau$, the voltage has dropped to $36.8\%$ of its initial value ($e^{-1} \approx 0.368$).
+- For $t \ge 5\tau$, the transient is conventionally considered **over** ($e^{-5} \approx 0.0067$, that is, less than $1\%$ of the initial value).
+
+<SimulatoreRC />
+
+> **A note on the time scale:** So that the whole phenomenon is always clearly visible, the animation always lasts 6 real seconds, whatever values of $R$ and $C$ you choose.
+The time scale factor shown at the bottom centre (e.g. $\times 0.39$ or $\times 8.3$) tells you by how many times the simulation has been slowed down or sped up compared with real time, in order to show exactly the $5\tau$ window.
+
+## The RL circuit
+
+A first-order RL circuit is made of a network of resistors and an inductor of inductance $L$. The formulas are practically identical to those of the RC circuit, but with the electrical quantities swapped: the current takes the role of the voltage and vice versa (and the formula for $\tau$ changes).
+
+### Energising the inductor (step response)
+
+Suppose the inductor is initially **de-energised**, $i(0) = 0$, and at the instant $t = 0$ it is connected to a DC voltage source $V_g$ through the resistance $R$:
+
+Applying KVL to the loop:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v_R(t) + v_L(t) = V_g \quad \rightarrow \quad R \cdot i(t) + L \cdot \frac{\text{d}i(t)}{\text{d}t} = V_g
+$$
+</div>
+
+Solving the non-homogeneous differential equation with the initial condition $i(0) = 0$, the current evolves over time as:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{i(t) = \frac{V_g}{R} \cdot \left(1 - e^{-\frac{t}{\tau}}\right)} \quad \text{with} \quad \boxed{\tau = \frac{L}{R}}
+$$
+</div>
+
+> Note that for the RL circuit the time constant is **$\tau = \frac{L}{R}$**. As the inductance $L$ increases, the circuit shows more "inertia" against changes in current, so the transient lasts longer.
+
+The voltage across the inductor $v_L(t)$ starts from its peak value $V_g$ at the instant $t = 0^+$ (when the inductor behaves like an open circuit) and decreases exponentially towards zero as $t \to \infty$ (when it behaves like a short circuit):
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v_L(t) = L \cdot \frac{\text{d}i(t)}{\text{d}t} = V_g \cdot e^{-\frac{t}{\tau}}
+$$
+</div>
+
+### Current decay (natural response)
+
+Consider an inductor initially carrying a steady-state current $I_0 = \frac{V_g}{R}$. At the instant $t = 0$ the source is disconnected and the circuit is closed onto a resistance $R$.
+
+Applying KVL to the loop and substituting the defining equation of the inductor $v_L(t) = L \cdot \frac{\text{d}i(t)}{\text{d}t}$:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+R \cdot i(t) + L \cdot \frac{\text{d}i(t)}{\text{d}t} = 0
+$$
+</div>
+
+Solving the homogeneous differential equation by separation of variables, with the initial condition $i(0) = I_0$, we obtain the law of current decay:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.25rem">
+$$
+\boxed{i(t) = I_0 \cdot e^{-\frac{t}{\tau}}}
+$$
+</div>
+
+During the decay, the voltage induced across the inductor reverses its polarity to oppose the decrease in current:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.15rem">
+$$
+v_L(t) = L \cdot \frac{\text{d}i(t)}{\text{d}t} = -R \cdot I_0 \cdot e^{-\frac{t}{\tau}} = -V_g \cdot e^{-\frac{t}{\tau}}
+$$
+</div>
+
+<SimulatoreRL />
+
+## General formula for first-order transients
+
+Any generic quantity $x(t)$ (voltage or current) in a first-order circuit with constant inputs can be calculated directly, without solving the differential equation every time, using the **general step-response formula**:
+
+<div style="text-align: center; margin: 1.25rem 0; font-size:1.3rem">
+$$
+\boxed{x(t) = x(\infty) + \left[ x(0^+) - x(\infty) \right] \cdot e^{-\frac{t}{\tau}}}
+$$
+</div>
+
+Where:
+- **$x(0^+)$** is the value of the quantity an instant after the switch changes position.
+- **$x(\infty)$** is the steady-state value once the transient is over ($t \to \infty$).
+- **$\tau$** is the time constant seen by the reactive component ($\tau = R_{th}C$ or $\tau = \frac{L}{R_{th}}$).
+
+To apply the formula we need to remember the continuity properties of the reactive components at the switching instant $t = 0$:
+
+1. **Capacitor:** the voltage is continuous $\rightarrow v_C(0^+) = v_C(0^-)$.
+2. **Inductor:** the current is continuous $\rightarrow i_L(0^+) = i_L(0^-)$.
