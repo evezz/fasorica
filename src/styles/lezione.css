@@ -1,30 +1,22 @@
 /* =========================================================
    FASORICA — PAGINE DI LEZIONE
+
+   Barre laterali, indice, riquadri e figure delle lezioni.
+   I colori di base (variabili --fa-*) sono in custom.css,
+   quelli del tema scuro in tema.css.
    ========================================================= */
-
-:root {
-  --fa-accent: #45443f;
-  --fa-accent-soft: #ecebe5;
-  --fa-card: #ffffff;
-  --fa-warn-soft: #f7eddf;
-  --fa-warn-border: #e3cfae;
-  --sl-sidebar-width: 21rem;
-
-  --sl-content-width: 100%;
-  --sl-content-pad-x: clamp(1.25rem, 4vw, 3.5rem);
-}
 
 
 /* =========================================================
-   SIDEBAR DESTRO
+   BARRE LATERALI
    ========================================================= */
 
+/* barra destra: nascosta, l'indice dei paragrafi sta a sinistra */
 .right-sidebar-container {
   display: none;
 }
 
-
-/* Barra sinistra */
+/* barra sinistra: link per tornare all'indice delle lezioni */
 .fa-torna {
   display: block;
   margin: 0 0 1.25rem;
@@ -33,34 +25,73 @@
   color: var(--fa-text-muted) !important;
   text-decoration: none !important;
 }
-.fa-torna:hover { color: var(--fa-text) !important; }
+
+.fa-torna:hover {
+  color: var(--fa-text) !important;
+}
+
+/* la barra sinistra parte sotto la navbar (l'altezza è in custom.css) */
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    inset-block-start: var(--sl-nav-height);
+  }
+}
 
 
 /* =========================================================
-   INDICE "ON THIS PAGE"
+   INDICE DEI PARAGRAFI
    ========================================================= */
 
 starlight-toc h2,
 #starlight__on-this-page {
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.75rem;
 
-  font-size: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
 
-  color: var(--fa-text);
-}
-
-starlight-toc a {
   color: var(--fa-text-muted);
 }
 
-starlight-toc a:hover {
-  color: var(--fa-text);
+starlight-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  border-left: 1px solid var(--fa-border);
 }
 
+starlight-toc ul ul {
+  border-left: 0;
+  padding-left: 0.75rem;
+}
+
+starlight-toc a {
+  display: block;
+
+  margin-left: -1px;
+  padding: 0.3rem 0.9rem;
+
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  color: var(--fa-text-muted) !important;
+
+  border-left: 2px solid transparent;
+
+  text-decoration: none !important;
+}
+
+starlight-toc a:hover {
+  color: var(--fa-text) !important;
+}
+
+/* paragrafo che si sta leggendo */
 starlight-toc a[aria-current='true'] {
   color: var(--fa-text) !important;
-  font-weight: inherit;
+  font-weight: 600;
+
   background: var(--fa-surface-hover);
+
   border-left-color: var(--fa-accent);
   border-radius: 0 6px 6px 0;
 }
@@ -99,10 +130,7 @@ starlight-toc a[aria-current='true'] {
    LAYOUT DEL CONTENUTO DELLA LEZIONE
    ========================================================= */
 
-body .page .sl-container {
-  max-width: none !important;
-}
-
+/* il testo occupa tutta la larghezza disponibile */
 body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   max-width: none !important;
 }
@@ -112,6 +140,8 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
    SPAZIATURA DELLE SEZIONI
    ========================================================= */
 
+/* La linea sotto i titoli h2 sta sull'involucro, non sul titolo
+   (per gli h2 scritti a mano nell'HTML vale la regola di custom.css). */
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
   margin-top: 3.25rem;
 
@@ -145,7 +175,9 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   font-size: 1.6em;
 }
 
-
+.sl-markdown-content .formula-numerata .katex-display {
+  padding-top: 0.6em;
+}
 
 
 /* =========================================================
@@ -260,7 +292,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
 
 
 /* =========================================================
-   FORMULE
+   FORMULA IN EVIDENZA
    ========================================================= */
 
 .sl-markdown-content .formula-box {
@@ -341,6 +373,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   text-align: center;
 }
 
+
 /* =========================================================
    TABELLA UNITÀ
    ========================================================= */
@@ -355,7 +388,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   margin: 1.5rem auto;
 
   border: 1px solid var(--fa-border);
-  border-radius: var(--fa-radius, 10px);
+  border-radius: var(--fa-radius);
 
   background: var(--fa-surface);
 
@@ -409,7 +442,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   margin: 0 !important;
   padding: 0.35rem 0.8rem;
 
-  border-bottom: 1px solid var(--fa-border-light, #f0efe9);
+  border-bottom: 1px solid var(--fa-border-light);
 }
 
 .unita-riga-testo {
@@ -462,6 +495,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   visibility: hidden;
 }
 
+
 /* =========================================================
    WIDGET OHM
    ========================================================= */
@@ -497,11 +531,6 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   font-size: 0.92rem;
 }
 
-
-/* =========================================================
-   CONTROLLI OHM
-   ========================================================= */
-
 .ohm-control {
   margin-top: 0.85rem;
 }
@@ -529,24 +558,7 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
 
 
 /* =========================================================
-   RISULTATO OHM
-   ========================================================= */
-
-.ohm-result {
-  margin-top: 1rem;
-
-  color: var(--fa-text);
-
-  font-size: 0.95rem;
-}
-
-.ohm-result strong {
-  font-weight: 650;
-}
-
-
-/* =========================================================
-   CIRCUITO
+   CIRCUITO DEL WIDGET OHM
    ========================================================= */
 
 .ohm-circuit {
@@ -587,19 +599,6 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   stroke-linejoin: round;
 }
 
-.battery-line {
-  stroke: var(--fa-text);
-  stroke-linecap: round;
-}
-
-.battery-long {
-  stroke-width: 6;
-}
-
-.battery-short {
-  stroke-width: 3;
-}
-
 .circuit-label {
   fill: var(--fa-text-muted);
 
@@ -620,29 +619,6 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
   fill: #00a8ff;
 }
 
-.circuit-current {
-  display: flex;
-
-  align-items: baseline;
-  justify-content: center;
-
-  gap: 0.5rem;
-
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-
-  color: var(--fa-text-muted);
-
-  font-size: 1.0625rem;
-}
-
-.circuit-current strong {
-  color: var(--fa-text);
-
-  font-size: 1.0625rem;
-  font-weight: 650;
-}
-
 .particle-note {
   margin: 0.75rem 0 0;
 
@@ -653,81 +629,122 @@ body .page .sl-markdown-content > :where(p, ul, ol, blockquote) {
 
 
 /* =========================================================
-   LABORATORI
+   LINK NEI CONTENUTI
    ========================================================= */
 
-.lab {
-  display: grid;
-
-  grid-template-columns: minmax(14rem, 20rem) 1fr;
-
-  gap: 1.25rem;
-
-  margin-block: 1.5rem;
-  padding: 1.25rem;
-
-  border: 1px solid var(--fa-border);
-  border-left: 4px solid var(--sl-color-accent);
-
-  border-radius: var(--fa-radius);
-
-  background: var(--sl-color-accent-low);
+/* colore del testo, sottolineati; blu (--fa-link-hover) al passaggio del mouse */
+.sl-markdown-content a {
+  color: var(--fa-text) !important;
+  text-underline-offset: 3px !important;
+  transition: color 0.15s ease !important;
 }
 
-.lab > * {
+.sl-markdown-content a:hover,
+.sl-markdown-content a:focus {
+  color: var(--fa-link-hover) !important;
+}
+
+
+/* =========================================================
+   FIGURE
+   ========================================================= */
+
+/* circuiti inseriti con il Markdown (![...](/images/circuiti/...)) */
+.sl-markdown-content p > img[src^='/images/circuiti/'] {
+  display: block;
+  max-width: min(100%, 36rem);
+  zoom: 1.25;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+/* figura principale: riquadro centrato (componente Figura) */
+.sl-markdown-content .figura {
+  width: var(--fig-w, 34rem);
+  max-width: 100%;
+
+  margin: 1.5rem auto;
+  padding: 1rem 1.5rem 0.75rem;
+
+  text-align: center;
+
+  background: var(--fa-card);
+
+  border: 1px solid var(--fa-border);
+  border-radius: 10px;
+}
+
+.sl-markdown-content .figura img {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+}
+
+.sl-markdown-content .figura figcaption {
+  margin-top: 0.5rem;
+
+  font-size: 0.9rem;
+
+  color: var(--fa-text-muted);
+}
+
+/* figura affiancata al testo (componente FiguraLato) */
+.sl-markdown-content .fig-lato {
+  --fig-w: 17rem;
+
+  float: right;
+  width: min(var(--fig-w), 82%);
+  margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.sl-markdown-content .fig-lato.fig-sinistra {
+  float: left;
+  margin: 0.25rem 1.75rem 1rem 0;
+}
+
+.sl-markdown-content .fig-lato img {
+  display: block;
+  width: 100%;
+  height: auto;
   margin: 0;
 }
 
-.lab input[type="range"] {
-  width: 100%;
+.sl-markdown-content .fig-lato figcaption {
+  margin-top: 0.4rem;
 
-  accent-color: var(--sl-color-accent);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+
+  color: var(--fa-text-muted);
 }
 
-
-/* =========================================================
-   NAVBAR / SIDEBAR
-   ========================================================= */
-
-:root {
-  --sl-nav-height: 72px;
+.sl-markdown-content .fig-lato figcaption p {
+  margin: 0;
 }
 
-@media (min-width: 50rem) {
-  .sidebar-pane {
-    inset-block-start: 72px;
+/* i titoli non si affiancano mai a una figura laterale */
+.sl-markdown-content .sl-heading-wrapper {
+  clear: both;
+}
+
+@media (max-width: 40rem) {
+  .sl-markdown-content .fig-lato,
+  .sl-markdown-content .fig-lato.fig-sinistra {
+    float: none;
+    width: min(var(--fig-w), 100%);
+    margin: 1rem auto;
   }
 }
 
 
 /* =========================================================
-   LAYOUT VERTICALE
+   SCHERMI STRETTI
    ========================================================= */
-
-body .page .main-frame {
-  padding-top: 0 !important;
-}
-
-body .page .content-panel + .content-panel {
-  border-top: 0 !important;
-  padding-top: 0.5rem;
-}
-
-body .page .content-panel:first-child {
-  padding-top: 1.25rem;
-  padding-bottom: 0;
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 49.99rem) {
-  :root {
-    --sl-nav-height: 64px;
-  }
-}
 
 @media (max-width: 700px) {
 
@@ -780,201 +797,4 @@ body .page .content-panel:first-child {
   .circuit-svg {
     width: 100%;
   }
-
-  .lab {
-    grid-template-columns: 1fr;
-  }
 }
-
-/* =========================================================
-   LINK NEI CONTENUTI
-   ========================================================= */
-
-.sl-markdown-content a {
-  color: var(--fa-text) !important; /* Blu scuro ben visibile */
-  text-underline-offset: 3px !important;
-  transition: color 0.15s ease !important;
-}
-
-.sl-markdown-content a:hover,
-.sl-markdown-content a:focus {
-  color: var(--fa-link-hover) !important; /* Blu leggermente più scuro su hover, mai bianco */
-}
-
-/* =========================================================
-   CIRCUITI
-   ========================================================= */
-
-  .sl-markdown-content p > img[src^='/images/circuiti/'] {
-   display: block;
-   max-width: min(100%, 36rem);
-   zoom:1.25;
-   height: auto;
-   margin: 1.5rem auto;
-  }
-
-  /* =========================================================
-   FIGURE A LATO
-   ========================================================= */
-
-  .sl-markdown-content .fig-lato {
-  --fig-w: 17rem;
-  float: right;
-  width: min(var(--fig-w), 82%);
-  margin: 0.25rem 0 1rem 1.75rem;
-}
-.sl-markdown-content .fig-lato.fig-sinistra { float: left; margin: 0.25rem 1.75rem 1rem 0; }
-.sl-markdown-content .fig-lato img { display: block; width: 100%; height: auto; margin: 0; }
-.sl-markdown-content .fig-lato figcaption {
-  margin-top: 0.4rem;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--fa-text-muted);
-}
-.sl-markdown-content .fig-lato figcaption p { margin: 0; }
-.sl-markdown-content .sl-heading-wrapper { clear: both; }
-
-@media (max-width: 40rem) {
-  .sl-markdown-content .fig-lato,
-  .sl-markdown-content .fig-lato.fig-sinistra { float: none; width: min(var(--fig-w), 100%); margin: 1rem auto; }
-}
-
-starlight-toc h2,
-#starlight__on-this-page {
-  margin: 0 0 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--fa-text-muted);
-}
-starlight-toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--fa-border); }
-starlight-toc ul ul { border-left: 0; padding-left: 0.75rem; }
-starlight-toc a {
-  display: block;
-  margin-left: -1px;
-  padding: 0.3rem 0.9rem;
-  border-left: 2px solid transparent;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--fa-text-muted) !important;
-  text-decoration: none !important;
-}
-starlight-toc a:hover { color: var(--fa-text) !important; }
-starlight-toc a[aria-current='true'] {
-  color: var(--fa-text) !important;
-  font-weight: 600;
-  border-left-color: var(--fa-accent);
-}
-
-/* Figura principale */
-.sl-markdown-content .figura {
-  width: fit-content;
-  max-width: min(100%, var(--fig-w, 34rem));
-  margin: 1.75rem auto;
-  padding: 1rem 1.5rem 0.75rem;
-  text-align: center;
-  background: var(--fa-card);
-  border: 1px solid var(--fa-border);
-  border-radius: 10px;
-}
-.sl-markdown-content .figura img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-.sl-markdown-content .figura figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--fa-text-muted); }
-
-/* Testo + circuito fisso */
-.sl-markdown-content .con-figura {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--fig-w, 18rem);
-  column-gap: 2.5rem;
-  align-items: start;
-  margin: 1.5rem 0;
-}
-.sl-markdown-content .con-figura-lato {
-  position: sticky;
-  top: calc(var(--sl-nav-height, 72px) + 1rem);
-  margin: 0;
-}
-.sl-markdown-content .con-figura-lato img { display: block; width: 100%; height: auto; margin: 0; }
-.sl-markdown-content .con-figura-lato figcaption { margin-top: 0.4rem; font-size: 0.85rem; text-align: center; color: var(--fa-text-muted); }
-@media (max-width: 60rem) {
-  .sl-markdown-content .con-figura { grid-template-columns: 1fr; }
-  .sl-markdown-content .con-figura-lato { position: static; order: -1; width: min(var(--fig-w, 18rem), 100%); margin: 0 auto 1rem; }
-}
-
-.sl-markdown-content .formula-numerata .katex-display {
-  padding-top: 0.6em;
-}
-
-
-.pn-figure {
-  /* colori: modificali per adattarli al sito */
-  --ink: #1f2933;
-  --muted: #6b7785;
-  --p-fill: #fdeceb;
-  --n-fill: #e7f0fd;
-  --depl-fill: #fff2c2;
-  --depl-edge: #b58900;
-  --electron: #1d5fd1;
-  --hole: #d1342b;
-  --field: #15803d;
-  --curve: #0f766e;
- 
-  margin: 2rem auto;
-  max-width: 860px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--ink);
-}
-.pn-figure svg { display: block; width: 100%; height: auto; }
-.pn-figure figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
- 
-/* regioni */
-.pn-figure .region-p   { fill: var(--p-fill); }
-.pn-figure .region-n   { fill: var(--n-fill); }
-.pn-figure .depletion  { fill: var(--depl-fill); }
-.pn-figure .frame      { fill: none; stroke: var(--ink); stroke-width: 2; }
-.pn-figure .junction   { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 5; }
-.pn-figure .edge       { stroke: var(--depl-edge); stroke-width: 1.5; stroke-dasharray: 5 4; }
-.pn-figure .guide      { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .8; }
- 
-/* portatori mobili */
-.pn-figure .carrier-e  { fill: var(--electron); }
-.pn-figure .carrier-h  { fill: #fff; stroke: var(--hole); stroke-width: 2; }
-.pn-figure .sign       { fill: none; stroke-width: 2.2; stroke-linecap: round; }
-.pn-figure .sign-e     { stroke: #fff; }
-.pn-figure .sign-h     { stroke: var(--hole); }
- 
-/* ioni fissi */
-.pn-figure .ion-neg    { fill: #cfe0fb; stroke: var(--electron); stroke-width: 2; }
-.pn-figure .ion-pos    { fill: #f9d3d0; stroke: var(--hole); stroke-width: 2; }
-.pn-figure .sign-ion-neg { stroke: var(--electron); }
-.pn-figure .sign-ion-pos { stroke: var(--hole); }
- 
-/* evidenziazione dei portatori che si muovono (fig. 2) */
-.pn-figure .halo-e     { fill: none; stroke: var(--electron); stroke-width: 2; stroke-dasharray: 3 3; }
-.pn-figure .halo-h     { fill: none; stroke: var(--hole);     stroke-width: 2; stroke-dasharray: 3 3; }
- 
-/* frecce */
-.pn-figure .arrow-e     { stroke: var(--electron); stroke-width: 3.5; fill: none; }
-.pn-figure .arrow-h     { stroke: var(--hole);     stroke-width: 3.5; fill: none; }
-.pn-figure .arrow-field { stroke: var(--field);    stroke-width: 4.5; fill: none; }
-.pn-figure .mk-e        { fill: var(--electron); }
-.pn-figure .mk-h        { fill: var(--hole); }
-.pn-figure .mk-field    { fill: var(--field); }
-.pn-figure .mk-ink      { fill: var(--ink); }
- 
-/* grafico */
-.pn-figure .axis  { stroke: var(--ink); stroke-width: 2; fill: none; }
-.pn-figure .tick  { stroke: var(--ink); stroke-width: 2; fill: none; }
-.pn-figure .dim   { stroke: var(--ink); stroke-width: 1.5; fill: none; }
-.pn-figure .curve { stroke: var(--curve); stroke-width: 4; fill: none; stroke-linejoin: round; }
- 
-/* testi */
-.pn-figure text       { fill: var(--ink); }
-.pn-figure .t-title   { font-size: 17px; font-weight: 600; text-anchor: middle; }
-.pn-figure .t-small   { font-size: 14px; text-anchor: middle; }
-.pn-figure .t-leg     { font-size: 13.5px; }
-.pn-figure .t-axis    { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; }
-.pn-figure .t-end     { text-anchor: end; }
-.pn-figure .t-mid     { text-anchor: middle; }
-.pn-figure .field-label { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 20px; text-anchor: middle; fill: var(--field); }
-.pn-figure sub { font-size: .75em; }
-

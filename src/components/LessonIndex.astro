@@ -192,8 +192,9 @@ const etichetta = { superiori: t.superiori, universita: t.universita };
     border-bottom: 1px solid var(--lz-border);
   }
 
+  /* il campo di ricerca occupa una riga intera, i filtri vanno sotto */
   .lz-cerca {
-    flex: 1 1 20rem;
+    flex: 1 0 100%;
 
     min-width: 0;
 
@@ -230,37 +231,53 @@ const etichetta = { superiori: t.superiori, universita: t.universita };
      ========================================================= */
 
   .lz-filtri {
-    display: flex;
-    align-items: center;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    gap: 2px;
+    gap: 2px !important;
 
-    padding: 3px;
+    width: fit-content !important;
+    height: 40px !important;
 
-    background: var(--lz-surface);
+    margin: 0 !important;
+    padding: 3px !important;
 
-    border: 1px solid var(--lz-border);
-    border-radius: 8px;
+    background: var(--fa-surface) !important;
+
+    border: 1px solid var(--fa-border) !important;
+    border-radius: 8px !important;
+
+    box-shadow: none !important;
   }
 
   .lz-filtri button {
-    height: 34px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    padding: 0 0.85rem;
+    height: 32px !important;
 
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 500;
+    margin: 0 !important;
+    padding: 0 0.9rem !important;
+
+    font-family: inherit !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
 
     color: var(--fa-text-muted) !important;
     background: transparent !important;
 
     border: 0 !important;
-    border-radius: 6px;
+    border-radius: 6px !important;
+
+    box-shadow: none !important;
+    outline: none !important;
 
     cursor: pointer;
 
-    box-shadow: none !important;
+    white-space: nowrap;
   }
 
   .lz-filtri button:hover {
@@ -543,10 +560,6 @@ const etichetta = { superiori: t.superiori, universita: t.universita };
 
     .lz-controlli {
       align-items: stretch;
-    }
-
-    .lz-cerca {
-      flex-basis: 100%;
     }
 
     .lz-filtri {

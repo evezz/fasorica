@@ -70,7 +70,6 @@
 :root[data-theme='dark'] .sl-markdown-content :is(
   img,
   svg[role='img'],
-  .pn-figure,
   .sim-cx-container,
   .sim-fas-container,
   .sim-rc-container,
@@ -118,14 +117,13 @@
 
 /* una figura dentro un riquadro già invertito non va invertita di nuovo */
 :root[data-theme='dark'] .sl-markdown-content :is(
-  .pn-figure,
   .sim-cx-container,
   .sim-fas-container,
   .sim-rc-container,
   .sim-rl-container,
   .sim-sin-container,
   .rcf
-) :is(img, svg[role='img'], .pn-figure) {
+) :is(img, svg[role='img']) {
   filter: none;
 }
 
