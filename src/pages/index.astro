@@ -3,6 +3,13 @@ import '../styles/home.css';
 import Navbar from '../components/Navbar.astro';
 import ScriptTema from '../components/ScriptTema.astro';
 import LinguaAlternative from '../components/LinguaAlternative.astro';
+
+const title = 'Fasorica';
+const description =
+  'Lezioni, appunti e strumenti interattivi per studiare elettronica e materie affini.';
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
 <html lang="it">
@@ -10,14 +17,20 @@ import LinguaAlternative from '../components/LinguaAlternative.astro';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="color-scheme" content="light dark" />
+
     <ScriptTema />
     <LinguaAlternative />
-    <title>Fasorica</title>
 
-    <meta
-      name="description"
-      content="Lezioni, appunti e strumenti interattivi per studiare elettronica e materie affini."
-    />
+    <title>{title}</title>
+
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.href} />
+
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
