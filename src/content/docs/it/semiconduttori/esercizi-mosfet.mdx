@@ -1,0 +1,644 @@
+---
+title: "Esercizi svolti sui MOSFET"
+description: "Esercizi svolti sul MOSFET, passo per passo: MOSFET come interruttore, rete di polarizzazione a 4 resistori e regioni di funzionamento."
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+In questa pagina trovi esercizi svolti sui MOSFET. Per le formule e le spiegazioni vedi la lezione sul [MOSFET](/it/semiconduttori/mosfet/). Ci sono anche gli [esercizi sui diodi](/it/semiconduttori/esercizi/) e gli [esercizi sul BJT](/it/semiconduttori/esercizi-bjt/).
+
+> **✐ Regole pratiche importanti per diodi e transistor**
+>    * Con questi dispositivi conviene ragionare per *ipotesi*. Questo significa ipotizzare una possibile regione di funzionamento del dispositivo, risolvere il circuito sostituendo al dispositivo il suo modello e verificare che l'ipotesi sia corretta. Se sotto una determinata ipotesi il circuito è impossibile da risolvere o presenta un assurdo, allora l'ipotesi iniziale è sbagliata.<br />
+       Man mano che si acquisisce esperienza nel risolvere i circuiti, si riesce a capire a colpo d'occhio la regione di funzionamento dei dispositivi.<br />
+      
+
+## Esercizi sui MOSFET
+Anche per i MOSFET a canale N ad arricchimento si ragiona per ipotesi: si sceglie una regione di funzionamento, si usa la corrente corrispondente e poi si verifica che le condizioni siano rispettate. In tutti gli esercizi la corrente di gate è nulla ($I_G = 0$) e $\lambda = 0$.
+ 
+- **OFF (interdizione)**: $V_{GS} < V_{TN}$ $\Rightarrow$ $I_{DS} = 0$;
+- **LIN (lineare)**: $V_{GS} > V_{TN}$ e $V_{GS} - V_{TN} > V_{DS}$ $\Rightarrow$ $I_{DS} = K_n \left(V_{GS} - V_{TN} - \dfrac{V_{DS}}{2}\right) V_{DS}$;
+- **SAT (saturazione)**: $V_{GS} > V_{TN}$ e $V_{GS} - V_{TN} < V_{DS}$ $\Rightarrow$ $I_{DS} = \dfrac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2$.
+Se la verifica fallisce, l'ipotesi è sbagliata e si passa alla successiva.
+ 
+### Esercizio 5.10: MOSFET come interruttore
+ 
+<FiguraLato src="/images/circuiti/mos-es10.svg" alt="Circuito dell'esercizio 5.10" larghezza='15rem' posizione='testo'>
+    Esercizio 5.10 (*MOSFET come interruttore*).
+</FiguraLato>
+**Dati**
+ 
+- $V_{CC} = 5\,\text{V}$
+- $R_D = 1\,\text{k}\Omega$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 10\,\dfrac{\text{mA}}{\text{V}^2}$
+- $V_i$ varia da $0$ a $V_{CC}$<br />
+
+**Richiesta:** determinare $V_o = f(V_i)$, cioè la transcaratteristica del circuito.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Dal circuito si vede che $V_{GS} = V_i$ e che $V_{DS} = V_o$. Studiamo il funzionamento al variare di $V_i$.
+ 
+##### Caso 1: $V_i = 0$
+ 
+$$
+V_i = V_{GS} = 0 \quad\Rightarrow\quad V_{GS} < V_{TN}
+$$
+ 
+Il MOS è spento (interdetto): $I_{DS} = 0$, quindi non c'è caduta su $R_D$ ($V_{R_D} = 0$) e:
+ 
+$$
+V_o = V_{CC}
+$$
+ 
+##### Caso 2: $V_i < V_{TN}$
+ 
+Anche in questo caso $V_{GS} < V_{TN}$: il MOS rimane spento e $V_o = V_{CC}$.
+ 
+##### Caso 3: $V_i > V_{TN}$
+ 
+Ora il MOS è acceso. Ci chiediamo se sia in lineare o in saturazione, cioè se sia $V_{GS} - V_{TN} > V_{DS}$ oppure $V_{GS} - V_{TN} < V_{DS}$. Con $V_{GS} = V_i$ e $V_{DS} = V_o$ le due condizioni diventano:
+ 
+- **lineare**: $V_i - V_{TN} > V_o$
+- **saturazione**: $V_i - V_{TN} < V_o$
+La retta $V_o = V_i - V_{TN}$ separa quindi il comportamento lineare da quello in saturazione. L'origine sta nel semipiano della saturazione.
+
+##### Caso 3a: saturazione
+ 
+Con $V_{GS} > V_{TN}$ e $V_{GS} - V_{TN} < V_{DS}$ la corrente è:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2
+$$
+ 
+$$
+V_{R_D} = R_D \cdot I_{DS}
+$$
+ 
+$$
+V_o = V_{CC} - V_{R_D} = V_{CC} - R_D \cdot \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 = V_{CC} - R_D \cdot \frac{K_n}{2}\left(V_i - V_{TN}\right)^2
+$$
+ 
+È una parabola con vertice in $(V_{TN},\, V_{CC})$ e concavità rivolta verso il basso (per il segno "$-$" davanti al termine in $V_i^2$).
+ 
+##### Caso 3b: lineare
+ 
+Con $V_{GS} > V_{TN}$ e $V_{GS} - V_{TN} > V_{DS}$ la corrente è:
+ 
+$$
+I_{DS} = K_n \left(V_{GS} - V_{TN} - \frac{V_{DS}}{2}\right) V_{DS}
+$$
+ 
+$$
+V_o = V_{CC} - R_D \cdot I_{DS} = V_{CC} - R_D \cdot K_n \left(V_{GS} - V_{TN} - \frac{V_{DS}}{2}\right) V_{DS}
+$$
+ 
+Sostituendo $V_{GS} = V_i$ e $V_{DS} = V_o$:
+ 
+$$
+V_o = V_{CC} - R_D \cdot K_n \left(V_i - V_{TN} - \frac{V_o}{2}\right) V_o
+$$
+ 
+Per $V_o$ molto piccola possiamo trascurare $\dfrac{V_{DS}}{2}$:
+ 
+$$
+V_o = V_{CC} - R_D \cdot \underbrace{K_n \left(V_{GS} - V_{TN}\right)}_{1/R_{DS}} \cdot V_o
+$$
+ 
+Il MOS si comporta come un resistore $R_{DS}$ in serie a $R_D$:
+ 
+<FiguraLato src="/images/circuiti/mos-es10-rds.svg" alt="Modello del MOS in lineare per Vo piccola" larghezza='15rem' posizione='testo'>
+    Modello del MOS in lineare per $V_o$ piccola.
+</FiguraLato>
+$$
+V_o = V_{CC} \cdot \frac{R_{DS}}{R_D + R_{DS}}
+$$
+ 
+Si ottiene la stessa espressione di prima, infatti $V_o = V_{CC} - \dfrac{R_D}{R_{DS}} \cdot V_o$.
+ 
+Per esempio, con $V_i = V_{CC} = 5\,\text{V}$:
+ 
+$$
+R_{DS} = \frac{1}{K_n \left(V_{GS} - V_{TN}\right)} = \frac{1}{10\,\text{mA/V}^2 \cdot 4\,\text{V}} = 25\,\Omega
+$$
+ 
+$$
+V_o = V_{CC} \cdot \frac{R_{DS}}{R_D + R_{DS}} = 5\,\text{V} \cdot \frac{25\,\Omega}{1000\,\Omega + 25\,\Omega} \simeq 122\,\text{mV}
+$$
+ 
+<Figura src="/images/circuiti/mos-es10-trans.svg" alt="Transcaratteristica Vo in funzione di Vi con le zone di funzionamento" larghezza='35rem'>
+    Transcaratteristica $V_o = f(V_i)$ con le zone di funzionamento.
+</Figura>
+
+#### Retta di carico
+ 
+Per vedere come si muove il punto di lavoro al variare di $V_i$ scriviamo la retta di carico (LKT alla maglia di uscita, con $V_o = V_{DS}$):
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} = V_o = V_{DS}
+$$
+ 
+$$
+I_{DS} = \frac{V_{CC} - V_{DS}}{R_D}
+$$
+ 
+Interseca l'asse $I_{DS}$ in $\dfrac{V_{CC}}{R_D} = 5\,\text{mA}$ e l'asse $V_{DS}$ in $V_{CC} = 5\,\text{V}$. Per $V_i < V_{TN}$ (casi 1 e 2) il MOS è spento e il punto di lavoro è in $V_{DS} = V_{CC}$. Al crescere di $V_i$ il punto si sposta lungo la retta di carico: prima in saturazione (3a), poi in lineare (3b), dove per $V_i = V_{CC}$ la $V_o$ è molto piccola.
+ 
+<Figura src="/images/circuiti/mos-es10-retta.svg" alt="Retta di carico e punti di lavoro al variare di Vi" larghezza='35rem'>
+    Retta di carico e punti di lavoro al variare di $V_i$.
+</Figura>
+#### Potenza dissipata
+ 
+Nella zona OFF il MOS non dissipa potenza ($I_{DS} = 0$). Nelle zone SAT e LIN, invece, dissipa potenza ($P_{diss} \neq 0$). Per questo il MOS usato come interruttore deve commutare in fretta.
+ 
+</div>
+</details>
+
+ 
+### Esercizio 5.11
+ 
+<FiguraLato src="/images/circuiti/mos-es11.svg" alt="Circuito dell'esercizio 5.11" larghezza='15rem' posizione='testo'>
+    Esercizio 5.11.
+</FiguraLato>
+**Dati**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $I_{R_1} = 0{,}5\,\mu\text{A}$
+- $V_G = 5\,\text{V}$
+- $V_D = 8\,\text{V}$<br />
+
+**Richiesta:** determinare $R_1$, $R_2$ e $R_D$ e il punto di lavoro $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Dobbiamo fare un'ipotesi di funzionamento. Il MOS non può essere spento: il source è a massa, quindi $V_{GS} = V_G = 5\,\text{V} > V_{TN}$.
+ 
+#### Ipotesi 1: MOS in lineare
+ 
+Verifichiamo se $V_{GS} > V_{TN}$ e se $V_{GS} - V_{TN} > V_{DS}$.
+ 
+$$
+V_{GS} = V_G - V_S = 5\,\text{V} > V_{TN} \quad \checkmark
+$$
+ 
+$$
+V_{GS} - V_{TN} = 4\,\text{V} \;>\; V_{DS} = 8\,\text{V} \;?
+$$
+ 
+No, quindi il MOS non è in lineare. **✗ Ipotesi non valida.**
+ 
+#### Ipotesi 2: MOS in saturazione
+ 
+Verifichiamo se $V_{GS} > V_{TN}$ e se $V_{GS} - V_{TN} < V_{DS}$.
+ 
+$$
+V_{GS} = 5\,\text{V} > V_{TN} \quad \checkmark \qquad\qquad V_{GS} - V_{TN} = 4\,\text{V} < V_{DS} = 8\,\text{V} \quad \checkmark
+$$
+ 
+Entrambe le condizioni sono soddisfatte: **l'ipotesi è corretta.** La corrente è:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 = \frac{1\,\text{mA/V}^2}{2}\left(5\,\text{V} - 1\,\text{V}\right)^2 = 8\,\text{mA}
+$$
+ 
+**Calcolo di $R_D$.**
+ 
+$$
+V_{R_D} = V_{CC} - V_D = 15\,\text{V} - 8\,\text{V} = 7\,\text{V}
+$$
+ 
+$$
+R_D = \frac{V_{R_D}}{I_{DS}} = \frac{7\,\text{V}}{8\,\text{mA}} = 875\,\Omega
+$$
+ 
+**Calcolo di $R_1$ e $R_2$.**
+ 
+$$
+V_{R_1} = V_{CC} - V_G = 15\,\text{V} - 5\,\text{V} = 10\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{10\,\text{V}}{0{,}5\,\mu\text{A}} = 20\,\text{M}\Omega
+$$
+ 
+$$
+V_{R_2} = V_G - 0 = 5\,\text{V}
+$$
+ 
+Poiché $I_G = 0$, la corrente in $R_2$ è la stessa di $R_1$:
+ 
+$$
+R_2 = \frac{V_{R_2}}{I_{R_2}} = \frac{5\,\text{V}}{0{,}5\,\mu\text{A}} = 10\,\text{M}\Omega
+$$
+ 
+Il punto di lavoro del transistor è:
+ 
+$$
+Q(V_{DS_Q},\, I_{DS_Q}) = Q(8\,\text{V},\; 8\,\text{mA})
+$$
+ 
+#### Retta di carico
+ 
+LKT alla maglia di uscita:
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} - V_{DS} = 0
+$$
+ 
+$$
+I_{DS} = \frac{V_{CC} - V_{DS}}{R_D}
+$$
+ 
+Interseca l'asse $I_{DS}$ in $\dfrac{V_{CC}}{R_D} \simeq 17\,\text{mA}$ e l'asse $V_{DS}$ in $V_{CC} = 15\,\text{V}$. Il punto $Q$ si trova sull'intersezione tra la retta di carico e la curva caratteristica relativa a $V_{GS} = 5\,\text{V}$.
+ 
+<Figura src="/images/circuiti/mos-es11-retta.svg" alt="Retta di carico e punto di lavoro Q" larghezza='35rem'>
+    Retta di carico e punto di lavoro Q.
+</Figura>
+$$
+R_1 = 20\,\text{M}\Omega \qquad R_2 = 10\,\text{M}\Omega \qquad R_D = 875\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Esercizio 5.12: rete di polarizzazione MOS a 4 resistori
+ 
+<FiguraLato src="/images/circuiti/mos-es12.svg" alt="Circuito dell'esercizio 5.12" larghezza='15rem' posizione='testo'>
+    Esercizio 5.12 (*Rete di polarizzazione MOS a 4 resistori*).
+</FiguraLato>
+**Dati**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $R_1 = 11\,\text{M}\Omega$
+- $R_2 = 4\,\text{M}\Omega$
+- $R_D = 4\,\text{k}\Omega$
+- $R_S = 500\,\Omega$<br />
+
+**Richiesta:** determinare il punto di lavoro $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Il MOS non può essere spento: se lo fosse, sarebbe $I_{DS} = 0$ e quindi $V_S = 0$, da cui $V_{GS} = V_G > V_{TN}$, che è una contraddizione. Si potrebbe verificare anche che non può essere in lineare; procediamo direttamente con la saturazione e verifichiamo l'ipotesi.
+ 
+#### Ipotesi: MOS in saturazione
+ 
+Verifichiamo se $V_{GS} > V_{TN}$ e se $V_{GS} - V_{TN} < V_{DS}$, con:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2
+$$
+ 
+Poiché $I_G = 0$, $R_1$ e $R_2$ sono in serie e formano un partitore:
+ 
+$$
+V_G = V_{R_2} = V_{CC} \cdot \frac{R_2}{R_1 + R_2} = 15\,\text{V} \cdot \frac{4\,\text{M}\Omega}{15\,\text{M}\Omega} = 4\,\text{V}
+$$
+ 
+Per la tensione tra gate e source:
+ 
+$$
+V_{GS} = V_G - V_S \qquad\qquad V_S = R_S \cdot I_{DS} \;\Rightarrow\; I_{DS} = \frac{V_S}{R_S}
+$$
+ 
+Sostituendo nell'espressione di $I_{DS}$ in saturazione:
+ 
+$$
+\frac{V_S}{R_S} = \frac{K_n}{2}\left(V_G - V_S - V_{TN}\right)^2
+$$
+ 
+$$
+\frac{V_S}{500\,\Omega} = \frac{1\,\text{mA/V}^2}{2}\left(3\,\text{V} - V_S\right)^2
+$$
+ 
+Esprimendo le tensioni in volt si ottiene:
+ 
+$$
+4 V_S = V_S^2 + 9 - 6 V_S \quad\Rightarrow\quad V_S^2 - 10 V_S + 9 = 0
+$$
+ 
+Le due soluzioni sono:
+ 
+$$
+V_{S_1} = 1\,\text{V} \;\Rightarrow\; V_{GS_1} = 3\,\text{V} \quad\checkmark \qquad\qquad V_{S_2} = 9\,\text{V} \;\Rightarrow\; V_{GS_2} = -5\,\text{V} \quad\text{(scartata)}
+$$
+ 
+La seconda va scartata, perché darebbe $V_{GS} < V_{TN}$. Con $V_S = 1\,\text{V}$:
+ 
+$$
+I_{DS} = \frac{V_S}{R_S} = \frac{1\,\text{V}}{500\,\Omega} = 2\,\text{mA}
+$$
+ 
+$$
+V_{R_D} = R_D \cdot I_{DS} = 4\,\text{k}\Omega \cdot 2\,\text{mA} = 8\,\text{V}
+$$
+ 
+$$
+V_{DS} = V_{CC} - V_{R_D} - V_S = 15\,\text{V} - 8\,\text{V} - 1\,\text{V} = 6\,\text{V}
+$$
+ 
+Verifichiamo le condizioni:
+ 
+$$
+V_{GS} = 3\,\text{V} > V_{TN} \quad\checkmark \qquad\qquad V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 6\,\text{V} \quad\checkmark
+$$
+ 
+L'ipotesi è corretta. Il punto di lavoro è:
+ 
+$$
+Q(V_{DS_Q},\, I_{DS_Q}) = Q(6\,\text{V},\; 2\,\text{mA})
+$$
+ 
+#### Retta di carico
+ 
+LKT alla maglia di uscita (ora comprende anche $R_S$):
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} - V_{DS} - R_S \cdot I_{DS} = 0
+$$
+ 
+$$
+V_{CC} - \left(R_D + R_S\right) I_{DS} - V_{DS} = 0
+$$
+ 
+Interseca l'asse $I_{DS}$ in $\dfrac{V_{CC}}{R_D + R_S} \simeq 3{,}33\,\text{mA}$ e l'asse $V_{DS}$ in $V_{CC} = 15\,\text{V}$. Il punto $Q$ si trova sull'intersezione con la curva caratteristica relativa a $V_{GS} = 3\,\text{V}$.
+ 
+<Figura src="/images/circuiti/mos-es12-retta.svg" alt="Retta di carico e punto di lavoro Q" larghezza='35rem'>
+    Retta di carico e punto di lavoro Q.
+</Figura>
+</div>
+</details>
+
+ 
+### Esercizio 5.13
+ 
+<FiguraLato src="/images/circuiti/mos-es13.svg" alt="Circuito dell'esercizio 5.13" larghezza='20rem' posizione='testo'>
+    Esercizio 5.13.
+</FiguraLato>
+**Dati**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $Q(V_{DS},\, I_{DS}) = Q(5\,\text{V},\; 2\,\text{mA})$
+- $V_S = 2\,\text{V}$
+- $I_1 = 1\,\text{mA}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $\lambda = 0$
+- $V_\gamma = 0{,}7\,\text{V}$ (diodi $D_1$ e $D_2$)<br />
+
+**Richiesta:** dimensionare $R_1$, $R_2$, $R_D$ e $R_S$ in modo da ottenere il punto di lavoro $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Ipotesi: MOS in SAT, $D_1$ ON, $D_2$ ON
+ 
+Per il MOS verifichiamo che $V_{GS} > V_{TN}$ e $V_{GS} - V_{TN} < V_{DS}$, da cui $I_{DS} = \dfrac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2$.
+ 
+Per i diodi siamo sicuri che siano accesi: $I_{D_1} = I_1 > 0$ e $I_{D_2} = I_{DS} + I_{D_1} > 0$. Quindi $V_{D_1} = V_{D_2} = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/mos-es13-1.svg" alt="Circuito con i potenziali ricavati nell'ipotesi di diodi accesi" larghezza='15rem' posizione='testo'>
+    Potenziali ricavati con l'ipotesi $D_1$, $D_2$ accesi.
+</FiguraLato>
+**Verifica dell'ipotesi sul MOS.** Dal punto di lavoro $I_{DS} = 2\,\text{mA}$ ricaviamo $V_{GS}$:
+ 
+$$
+2\,\text{mA} = \frac{1\,\text{mA/V}^2}{2}\left(V_{GS} - 1\right)^2
+$$
+ 
+$$
+4 = V_{GS}^2 + 1 - 2 V_{GS} \quad\Rightarrow\quad V_{GS}^2 - 2 V_{GS} - 3 = 0
+$$
+ 
+$$
+V_{GS} = 3\,\text{V} \quad\checkmark \qquad\qquad V_{GS} = -1\,\text{V} \quad\text{(scartata)}
+$$
+ 
+La seconda soluzione va scartata ($V_{GS} < V_{TN}$). Con $V_{GS} = 3\,\text{V}$ le condizioni sul MOS sono verificate:
+ 
+$$
+V_{GS} = 3\,\text{V} > V_{TN} \quad\checkmark \qquad\qquad V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 5\,\text{V} \quad\checkmark
+$$
+ 
+**Potenziali.**
+ 
+$$
+V_G = V_S + V_{GS} = 2\,\text{V} + 3\,\text{V} = 5\,\text{V}
+$$
+ 
+$$
+V_D = V_S + V_{DS} = 2\,\text{V} + 5\,\text{V} = 7\,\text{V}
+$$
+ 
+$$
+V_A = V_{D_2} = V_\gamma = 0{,}7\,\text{V} \qquad\qquad V_B = V_A + V_{D_1} = 1{,}4\,\text{V}
+$$
+ 
+**Calcolo di $R_D$.**
+ 
+$$
+V_{R_D} = V_{CC} - V_D = 15\,\text{V} - 7\,\text{V} = 8\,\text{V}
+$$
+ 
+$$
+R_D = \frac{V_{R_D}}{I_{DS}} = \frac{8\,\text{V}}{2\,\text{mA}} = 4\,\text{k}\Omega
+$$
+ 
+**Calcolo di $R_S$.**
+ 
+$$
+V_{R_S} = V_S - V_A = 2\,\text{V} - 0{,}7\,\text{V} = 1{,}3\,\text{V}
+$$
+ 
+$$
+R_S = \frac{V_{R_S}}{I_{DS}} = \frac{1{,}3\,\text{V}}{2\,\text{mA}} = 650\,\Omega
+$$
+ 
+**Calcolo di $R_1$ e $R_2$.** Poiché $I_G = 0$, la corrente $I_1$ attraversa sia $R_1$ sia $R_2$.
+ 
+$$
+V_{R_1} = V_{CC} - V_G = 15\,\text{V} - 5\,\text{V} = 10\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_1} = \frac{10\,\text{V}}{1\,\text{mA}} = 10\,\text{k}\Omega
+$$
+ 
+$$
+V_{R_2} = V_G - V_B = 5\,\text{V} - 1{,}4\,\text{V} = 3{,}6\,\text{V}
+$$
+ 
+$$
+R_2 = \frac{V_{R_2}}{I_1} = \frac{3{,}6\,\text{V}}{1\,\text{mA}} = 3{,}6\,\text{k}\Omega
+$$
+ 
+**Verifica dei diodi.** $I_{D_1}$ è la stessa corrente $I_1$ che scorre in $R_2$; nel nodo A si sommano a $I_{DS}$:
+ 
+$$
+I_{D_1} = I_1 = 1\,\text{mA} > 0 \quad\checkmark
+$$
+ 
+$$
+I_{D_2} = I_{DS} + I_{D_1} = 2\,\text{mA} + 1\,\text{mA} = 3\,\text{mA} > 0 \quad\checkmark
+$$
+ 
+Tutte le ipotesi sono verificate:
+ 
+$$
+R_1 = 10\,\text{k}\Omega \qquad R_2 = 3{,}6\,\text{k}\Omega \qquad R_D = 4\,\text{k}\Omega \qquad R_S = 650\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Esercizio 5.14
+ 
+<FiguraLato src="/images/circuiti/mos-es14.svg" alt="Circuito dell'esercizio 5.14" larghezza='20rem' posizione='testo'>
+    Esercizio 5.14.
+</FiguraLato>
+**Dati**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $R_1 = R_2 = 2\,\text{k}\Omega$
+- $R_S = 500\,\Omega$
+- $\lambda = 0$
+- il MOS è in saturazione
+- Zener: $\begin{cases} V_z = 4\,\text{V} \\ R_z = 0\,\Omega \\ V_\gamma = 0{,}7\,\text{V}\end{cases}$<br />
+
+**Richiesta:** determinare il punto di lavoro del MOS e la corrente nello Zener.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Soluzione
+</summary>
+<div style={{ marginTop: '1rem' }}>
+Il testo ci dice che il MOS è in saturazione. Resta da ipotizzare lo stato dello Zener.
+ 
+#### Ipotesi: Zener in zona Zener
+ 
+Verifichiamo se $I_D < 0$, da cui $V_D = -V_z$.
+ 
+<FiguraLato src="/images/circuiti/mos-es14-1.svg" alt="Circuito modellizzato dopo l'ipotesi" larghezza='15rem' posizione='testo'>
+    Circuito modellizzato dopo l'ipotesi.
+</FiguraLato>
+Lo Zener è collegato tra il gate e la massa, quindi:
+ 
+$$
+V_G = V_z = 4\,\text{V}
+$$
+ 
+**Corrente e tensioni del MOS.** In saturazione:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 \qquad\qquad V_{GS} = V_G - V_S = V_G - V_{R_S} = V_G - R_S \cdot I_{DS}
+$$
+ 
+Poiché $I_{DS} = \dfrac{V_S}{R_S}$:
+ 
+$$
+\frac{V_S}{R_S} = \frac{K_n}{2}\left(V_G - V_S - V_{TN}\right)^2
+$$
+ 
+$$
+\frac{V_S}{500\,\Omega} = \frac{1\,\text{mA/V}^2}{2}\left(3\,\text{V} - V_S\right)^2
+$$
+ 
+Esprimendo le tensioni in volt si ottiene:
+ 
+$$
+4 V_S = V_S^2 + 9 - 6 V_S \quad\Rightarrow\quad V_S^2 - 10 V_S + 9 = 0
+$$
+ 
+$$
+V_S = 9\,\text{V} \;\Rightarrow\; V_{GS} = -5\,\text{V} \quad\text{(scartata)} \qquad\qquad V_S = 1\,\text{V} \;\Rightarrow\; V_{GS} = 3\,\text{V} \quad\checkmark
+$$
+ 
+Con $V_S = 1\,\text{V}$:
+ 
+$$
+I_{DS} = \frac{V_S}{R_S} = \frac{1\,\text{V}}{500\,\Omega} = 2\,\text{mA}
+$$
+ 
+**Potenziale del drain.** Scriviamo le tensioni e le correnti dei due resistori e la LKC al nodo di drain:
+ 
+$$
+\begin{cases}
+V_{R_1} = V_{CC} - V_D \qquad\qquad I_{R_1} = \dfrac{V_{R_1}}{R_1} = \dfrac{V_{CC} - V_D}{R_1} \\[8pt]
+V_{R_2} = V_D - V_G \qquad\qquad\;\; I_{R_2} = \dfrac{V_{R_2}}{R_2} = \dfrac{V_D - V_G}{R_2} \\[8pt]
+I_{R_1} - I_{R_2} - I_{DS} = 0
+\end{cases}
+$$
+ 
+Sostituendo le prime due equazioni nella terza:
+ 
+$$
+\frac{V_{CC} - V_D}{R_1} - \frac{V_D - V_G}{R_2} - I_{DS} = 0
+$$
+ 
+Essendo $R_1 = R_2 = R = 2\,\text{k}\Omega$ e $R \cdot I_{DS} = 2\,\text{k}\Omega \cdot 2\,\text{mA} = 4\,\text{V}$, moltiplicando per $R$:
+ 
+$$
+V_{CC} - V_D = V_D - V_G + 4\,\text{V}
+$$
+ 
+$$
+2 V_D = V_{CC} + V_G - 4\,\text{V} = 15\,\text{V}
+$$
+ 
+$$
+V_D = \frac{V_{CC}}{2} = 7{,}5\,\text{V}
+$$
+ 
+Le correnti nei resistori sono:
+ 
+$$
+I_{R_1} = \frac{V_{CC} - V_D}{R_1} = \frac{7{,}5\,\text{V}}{2\,\text{k}\Omega} = 3{,}75\,\text{mA}
+$$
+ 
+$$
+I_{R_2} = \frac{V_D - V_G}{R_2} = \frac{3{,}5\,\text{V}}{2\,\text{k}\Omega} = 1{,}75\,\text{mA}
+$$
+ 
+**Verifica delle ipotesi.** Poiché $I_G = 0$, tutta la corrente di $R_2$ scorre nello Zener, ma nel verso opposto a quello di $I_D$ (dal catodo all'anodo):
+ 
+$$
+I_D = -I_{R_2} = -1{,}75\,\text{mA} < 0 \quad\checkmark
+$$
+ 
+Per il MOS:
+ 
+$$
+V_{DS} = V_D - V_S = 7{,}5\,\text{V} - 1\,\text{V} = 6{,}5\,\text{V}
+$$
+ 
+$$
+V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 6{,}5\,\text{V} \quad\checkmark
+$$
+ 
+Tutte le ipotesi sono verificate:
+ 
+$$
+V_D = 7{,}5\,\text{V} \qquad V_S = 1\,\text{V} \qquad I_{DS} = 2\,\text{mA} \qquad V_{DS} = 6{,}5\,\text{V} \qquad I_D = -1{,}75\,\text{mA}
+$$
+ 
+</div>
+</details>

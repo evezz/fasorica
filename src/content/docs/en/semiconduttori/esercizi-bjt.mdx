@@ -1,0 +1,629 @@
+---
+title: "Solved BJT transistor exercises"
+description: "Solved BJT exercises, step by step: operating point and load line, the BJT as a switch, four-resistor bias networks with NPN and PNP."
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects solved exercises on BJT transistors. For the formulas and explanations see the lesson on the [BJT transistor](/en/semiconduttori/bjt/). There are also [diode exercises](/en/semiconduttori/esercizi/) and [MOSFET exercises](/en/semiconduttori/esercizi-mosfet/).
+
+> **✐ Important rules of thumb for diodes and transistors**
+>    * With these devices it is best to reason by *hypothesis*. This means assuming a possible operating region for the device, solving the circuit by replacing the device with its model, and checking that the hypothesis is correct. If under a given hypothesis the circuit cannot be solved or leads to an absurdity, then the initial hypothesis is wrong.<br />
+       As you gain experience in solving circuits, you will be able to tell the operating region of the devices at a glance.<br />
+      
+
+## BJT exercises
+
+The BJTs too are handled by hypothesis: choose an operating region, use the corresponding model and then check that the conditions are met.
+ 
+> - **OFF (cut-off)**: $V_{BE} < 0$ and $V_{BC} < 0$ $\Rightarrow$ $I_B = I_C = I_E = 0$;
+> - **FAR (forward active region)**: $V_{BE} = V_{BE_{ON}}$ and $V_{BC} < 0$ $\Rightarrow$ $I_C = \beta_F \cdot I_B$;
+> - **saturation**: $V_{BE} = V_{BE_{ON}}$ and $V_{CE} = V_{CE_{SAT}}$ $\Rightarrow$ check that $I_B > \dfrac{I_C}{\beta_F}$. <br />
+> If the check fails, the hypothesis is wrong and we move on to the next one.
+ 
+ 
+### Exercise 5.5: two-resistor bias network
+
+<FiguraLato src="/images/circuiti/bjt-es5.svg" alt="Circuit of exercise 5.5" larghezza='15rem' posizione='testo'>
+    Exercise 5.5 <br /> (*Two-resistor bias network*).
+</FiguraLato>
+**Given**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $R_B = 100\,\text{k}\Omega$
+- $R_C = 500\,\Omega$
+- BJT: $\begin{cases} \beta_F = 100\\ V_{BE_{ON}} = 0.7\,\text{V}\\ V_{CE_{SAT}} = 0.2\,\text{V} \end{cases}$<br />
+
+**Find**: determine the operating point $Q$ of the transistor and the load line.
+
+> The **operating point** $Q$ is the point on the voltage-current plot ($I_C$ and $V_{CE}$) at which the transistor sits under static conditions, that is, with no signal variations. The **load line** represents all the possible combinations of $I_C$ and $V_{CE}$ for a given circuit.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+##### Hypothesis 1: BJT OFF (cut-off)
+ 
+We check whether $V_{BE} < 0$ and $V_{BC} < 0$, hence $I_B = I_C = I_E = 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-1.svg" alt="Circuit modelled after hypothesis 1" larghezza='15rem' posizione='testo'>
+    Circuit modelled after hypothesis 1.
+</FiguraLato>
+With $I_B = 0$ there is no voltage drop across $R_B$, so $V_B = V_{CC}$. The emitter is grounded ($V_E = 0$):
+ 
+$$
+V_{BE} = V_B - V_E = V_{CC} - 0 = V_{CC} = 15\,\text{V}
+$$
+ 
+But $V_{BE} = 15\,\text{V} > 0$, so the BJT cannot be off. **✗ Hypothesis not valid.**
+ 
+##### Hypothesis 2: BJT in saturation
+ 
+With $V_{BE} > 0$ and $V_{BC} > 0$ both junctions conduct: $V_{BE} = V_{BE_{ON}}$ and $V_{BC} = V_{BC_{ON}}$. In addition $V_{CE} = V_{CE_{SAT}}$, and we must check that $I_B > \dfrac{I_C}{\beta_F}$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-2.svg" alt="Circuit modelled after hypothesis 2" larghezza='15rem' posizione='testo'>
+    Circuit modelled after hypothesis 2.
+</FiguraLato>
+We obtain $V_{BC_{ON}}$ with KVL:
+ 
+$$
+V_{CE_{SAT}} + V_{BC_{ON}} - V_{BE_{ON}} = 0
+$$
+ 
+$$
+V_{BC_{ON}} = V_{BE_{ON}} - V_{CE_{SAT}} = 0.7\,\text{V} - 0.2\,\text{V} = 0.5\,\text{V} > 0 \quad \checkmark
+$$
+ 
+$V_{BE_{ON}} = 0.7\,\text{V} > 0$ is satisfied as well. It remains to check that $I_B > \dfrac{I_C}{\beta_F}$.
+ 
+Base current:
+ 
+$$
+V_{R_B} = V_{CC} - V_B = V_{CC} - V_{BE_{ON}} = 14.3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = \frac{14.3\,\text{V}}{100\,\text{k}\Omega} = 143\,\mu\text{A}
+$$
+ 
+Collector current (the emitter is grounded, so $V_C = V_{CE_{SAT}}$):
+ 
+$$
+V_{R_C} = V_{CC} - V_C = V_{CC} - V_{CE_{SAT}} = 14.8\,\text{V}
+$$
+ 
+$$
+I_C = \frac{V_{R_C}}{R_C} = \frac{14.8\,\text{V}}{500\,\Omega} = 29.6\,\text{mA}
+$$
+ 
+We check the saturation condition:
+ 
+$$
+I_B > \frac{I_C}{\beta_F} \;?\qquad 143\,\mu\text{A} > \frac{29.6\,\text{mA}}{100} = 296\,\mu\text{A} \;✗
+$$
+ 
+No, so the BJT is not in saturation. **✗ Hypothesis not valid.**
+ 
+##### Hypothesis 3: BJT in FAR
+ 
+With $V_{BE} > 0$ and $V_{BC} < 0$ we have $V_{BE} = V_{BE_{ON}}$ and $I_C = \beta_F \cdot I_B$. We check that $V_{BC} < 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es5-3.svg" alt="Circuit modelled after hypothesis 3" larghezza='15rem' posizione='testo'>
+    Circuit modelled after hypothesis 3.
+</FiguraLato>
+Base current, as in the previous hypothesis:
+ 
+$$
+V_{R_B} = V_{CC} - V_{BE_{ON}} = 14.3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = 143\,\mu\text{A}
+$$
+ 
+Collector and emitter currents:
+ 
+$$
+I_C = \beta_F \cdot I_B = 14.3\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 14.443\,\text{mA}
+$$
+ 
+Potentials and voltages:
+ 
+$$
+V_{R_C} = R_C \cdot I_C = 7.15\,\text{V}
+$$
+ 
+$$
+V_C = V_{CC} - V_{R_C} = 7.85\,\text{V}
+$$
+ 
+$$
+V_{BC} = V_B - V_C = V_{BE_{ON}} - V_C = 0.7\,\text{V} - 7.85\,\text{V} = -7.15\,\text{V} < 0 \quad \checkmark
+$$
+ 
+$$
+V_{CE} = V_C - V_E = V_C - 0 = 7.85\,\text{V}
+$$
+ 
+The check is satisfied: **the hypothesis is correct.** We have found the operating point of the transistor:
+ 
+$$
+Q(V_{CE_Q},\, I_{C_Q}) = Q(7.85\,\text{V},\; 14.3\,\text{mA})
+$$
+ 
+##### Load line
+ 
+To obtain the load line we need an equation containing $I_C$ and $V_{CE}$. We write KVL for the output loop:
+ 
+$$
+V_{CC} - V_{R_C} - V_{CE} = 0
+$$
+ 
+$$
+V_{CC} - R_C \cdot I_C - V_{CE} = 0
+$$
+ 
+We solve for $I_C$ and obtain the **load line**:
+ 
+$$
+I_C = \frac{V_{CC} - V_{CE}}{R_C} = -\frac{V_{CE}}{R_C} + \frac{V_{CC}}{R_C}
+$$
+ 
+It meets the $I_C$ axis at $\dfrac{V_{CC}}{R_C} = 30\,\text{mA}$ (for $V_{CE} = 0$) and the $V_{CE}$ axis at $V_{CC} = 15\,\text{V}$ (for $I_C = 0$). The point $Q$ lies at the intersection of the load line and the characteristic curve for $I_B = 143\,\mu\text{A}$.
+ 
+<Figura src="/images/circuiti/bjt-es5-retta.svg" alt="Load line and operating point Q" larghezza='40rem' posizione='testo'>
+    Load line and operating point Q.
+</Figura>
+</div>
+</details>
+
+ 
+### Exercise 5.6: BJT as a switch
+ 
+<FiguraLato src="/images/circuiti/bjt-es6.svg" alt="Circuit of exercise 5.6" larghezza='15rem' posizione='testo'>
+    Exercise 5.6 <br /> (*BJT as a switch*).
+</FiguraLato>
+**Given**:
+ 
+- $V_{CC} = 5\,\text{V}$
+- $R_B = 4.3\,\text{k}\Omega$
+- $R_C = 150\,\Omega$
+- $V_\gamma = 2\,\text{V}$ (LED)
+- BJT: $\begin{cases} \beta_F = 100\\ V_{BE_{ON}} = 0.7\,\text{V}\\ V_{CE_{SAT}} = 0.2\,\text{V} \end{cases}$<br />
+
+**Find**: study the behaviour of the circuit for $V_{in} = 0\,\text{V}$ (logic 0) and for $V_{in} = 5\,\text{V}$ (logic 1), and calculate the power dissipated.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+##### Case 1: $V_{in} = 0\,\text{V}$ (logic 0)
+ 
+**Hypothesis: BJT OFF and D OFF.**
+ 
+For the BJT we check that $V_{BE} < 0$ and $V_{BC} < 0$, hence $I_B = I_C = I_E = 0$. For the diode we check that $V_D < V_\gamma$, hence $I_C = I_D = 0$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-1.svg" alt="Circuit modelled in case 1" larghezza='15rem' posizione='testo'>
+    Circuit modelled in case 1 (BJT and diode off).
+</FiguraLato>
+With $V_{in} = 0\,\text{V}$ and $I_B = 0$ the base is grounded:
+ 
+$$
+V_{BE} = V_B - V_E = 0
+$$
+ 
+$V_D$ turns out to be $0$, because the current $I_D$ is $0$. We compute the potentials in the collector branch:
+ 
+$$
+V_A = V_{CC} - V_{R_C} = V_{CC}
+$$
+ 
+$$
+V_C = V_A - V_D = V_{CC}
+$$
+ 
+$$
+V_{BC} = 0 - V_{CC} = -V_{CC} = -5\,\text{V}
+$$
+ 
+All the hypotheses are verified: **with $V_{in} = 0\,\text{V}$ the BJT and the diode are off.**
+ 
+##### Case 2: $V_{in} = 5\,\text{V}$ (logic 1)
+ 
+**Hypothesis 1: BJT in FAR and D ON.**
+ 
+For the BJT $V_{BE} > 0$ and $V_{BC} < 0$, hence $I_C = \beta_F \cdot I_B$. For the diode $I_D > 0$, so $V_D = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-2.svg" alt="Circuit modelled in case 2, hypothesis 1" larghezza='15rem' posizione='testo'>
+    Circuit modelled in case 2, hypothesis 1 (BJT in FAR, D on).
+</FiguraLato>
+$$
+V_{R_B} = V_{in} - V_{BE_{ON}} = 5\,\text{V} - 0.7\,\text{V} = 4.3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = \frac{4.3\,\text{V}}{4.3\,\text{k}\Omega} = 1\,\text{mA}
+$$
+ 
+$$
+I_C = \beta_F \cdot I_B = 100\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 101\,\text{mA}
+$$
+ 
+$$
+V_{R_C} = R_C \cdot I_D = R_C \cdot I_C = 150\,\Omega \cdot 100\,\text{mA} = 15\,\text{V}
+$$
+ 
+But $15\,\text{V}$ would drop across $R_C$ with a supply of only $5\,\text{V}$: impossible. **✗ Hypothesis not valid.**
+ 
+**Hypothesis 2: BJT in saturation and D ON.**
+ 
+For the BJT $V_{BE} > 0$ and $V_{BC} > 0$, so $V_{BE} = V_{BE_{ON}}$ and $V_{CE} = V_{CE_{SAT}}$, and we must check that $I_B > \dfrac{I_C}{\beta_F}$. For the diode $I_D > 0$, so $V_D = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-3.svg" alt="Circuit modelled in case 2, hypothesis 2" larghezza='15rem' posizione='testo'>
+    Circuit modelled in case 2, hypothesis 2 (BJT in saturation, D on).
+</FiguraLato>
+Base current:
+ 
+$$
+V_{R_B} = V_{in} - V_{BE_{ON}} = 4.3\,\text{V}
+$$
+ 
+$$
+I_B = \frac{V_{R_B}}{R_B} = 1\,\text{mA}
+$$
+ 
+Collector current: the potential at node A is set by the diode and the BJT in series.
+ 
+$$
+V_A = V_{CE_{SAT}} + V_\gamma = 0.2\,\text{V} + 2\,\text{V} = 2.2\,\text{V}
+$$
+ 
+$$
+V_{R_C} = V_{CC} - V_A = 5\,\text{V} - 2.2\,\text{V} = 2.8\,\text{V}
+$$
+ 
+$$
+I_C = \frac{V_{R_C}}{R_C} = \frac{2.8\,\text{V}}{150\,\Omega} \simeq 18.7\,\text{mA}
+$$
+ 
+$$
+I_E = I_B + I_C = 19.7\,\text{mA}
+$$
+ 
+We check the conditions:
+ 
+$$
+V_{BC} = V_{BE_{ON}} - V_{CE_{SAT}} = 0.5\,\text{V} > 0 \quad \checkmark
+$$
+ 
+$$
+I_B > \frac{I_C}{\beta_F} \;?\qquad 1\,\text{mA} > \frac{18.7\,\text{mA}}{100} = 0.187\,\text{mA} \quad \checkmark
+$$
+ 
+The hypotheses are verified: **with $V_{in} = 5\,\text{V}$ the BJT is in saturation and the diode is on.**
+ 
+##### Why use a BJT?
+ 
+In saturation the BJT behaves almost like a short circuit, but $0.2\,\text{V}$ still drop across it.
+ 
+So why not drive the LED directly with $V_{in}$, as in the circuit below?
+ 
+<FiguraLato src="/images/circuiti/bjt-es6-diretto.svg" alt="LED driven directly, without a BJT" larghezza='15rem' posizione='testo'>
+    LED driven directly, without a BJT.
+</FiguraLato>
+Because of the **power dissipated**. With the BJT:
+ 
+1. $V_{in} = 0\,\text{V}$: $P = 0$ (everything off).
+2. $V_{in} = 5\,\text{V}$ (BJT in saturation, D on):
+$$
+P_{R_B} = V_{R_B} \cdot I_B = 4.3\,\text{V} \cdot 1\,\text{mA} = 4.3\,\text{mW}
+$$
+ 
+$$
+P_{R_C} = V_{R_C} \cdot I_C = 2.8\,\text{V} \cdot 18.7\,\text{mA} = 52.4\,\text{mW}
+$$
+ 
+$$
+P_D = V_D \cdot I_D = 2\,\text{V} \cdot 18.7\,\text{mA} = 37.4\,\text{mW}
+$$
+ 
+For the BJT (we have not seen the formula yet, so for now we use it as an approximation):
+ 
+$$
+P_{BJT} \simeq V_{CE} \cdot I_C = 0.2\,\text{V} \cdot 18.7\,\text{mA} = 3.74\,\text{mW} \qquad (+\, V_{BE} \cdot I_B = 0.7\,\text{mW})
+$$
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.7
+
+<FiguraLato src="/images/circuiti/bjt-es7.svg" alt="Circuit of exercise 5.7" larghezza='15rem' posizione='testo'>
+    Exercise 5.7.
+</FiguraLato>
+**Given**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $I_{R_1} = 1\,\text{mA}$
+- $R_E = 70\,\Omega$
+- $V_{CE_2} = 5\,\text{V}$
+- BJT: $\begin{cases} \beta_F = 99\\ V_{BE_{ON}} = 0.7\,\text{V} \end{cases}$<br />
+- $V_\gamma = 0.7\,\text{V}$ (diode $D_1$)<br />
+
+**Find**: calculate $R_1$ and $R_C$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+$D_1$ and $T_1$ are in series: either both are on or both are off. So we assume that they are all on.
+ 
+##### Hypothesis: $T_1$ ON, $T_2$ ON, $D_1$ ON
+ 
+We assume $T_1$ and $T_2$ in FAR and $D_1$ on. In $T_1$ base and collector are shorted, so $V_{BE_1} > 0$ and $V_{CB_1} = 0$.
+ 
+$$
+\begin{cases}
+V_{BE_1} > 0 & \Rightarrow\; I_{C_1} = \beta_F \cdot I_{B_1} \\[4pt]
+V_{BE_2} > 0,\; V_{BC_2} < 0 & \Rightarrow\; I_{C_2} = \beta_F \cdot I_{B_2} \\[4pt]
+I_{D_1} > 0 & \Rightarrow\; V_{D_1} = V_\gamma
+\end{cases}
+$$
+ 
+This way we know all the potentials. At node A there are the voltage of $D_1$ and the base-emitter voltage of $T_1$:
+ 
+$$
+V_A = V_{D_1} + V_{BE_1} = V_\gamma + V_{BE_{ON}} = 1.4\,\text{V}
+$$
+ 
+Node A is also the base of $T_2$, so the emitter and collector of $T_2$ are:
+ 
+$$
+V_{E_2} = V_A - V_{BE_{ON}} = 0.7\,\text{V}
+$$
+ 
+$$
+V_{C_2} = V_{CE_2} + V_{E_2} = 5\,\text{V} + 0.7\,\text{V} = 5.7\,\text{V}
+$$
+ 
+**Calculation of $R_1$.**
+ 
+$$
+V_{R_1} = V_{CC} - V_A = 15\,\text{V} - 1.4\,\text{V} = 13.6\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{13.6\,\text{V}}{1\,\text{mA}} = 13.6\,\text{k}\Omega
+$$
+ 
+**Calculation of $R_C$.** We start from the $R_E$ branch:
+ 
+$$
+I_{E_2} = \frac{V_{R_E}}{R_E} = \frac{0.7\,\text{V}}{70\,\Omega} = 10\,\text{mA}
+$$
+ 
+$$
+I_{B_2} = \frac{I_{E_2}}{\beta_F + 1} = \frac{10\,\text{mA}}{100} = 100\,\mu\text{A}
+$$
+ 
+$$
+I_{C_2} = I_{E_2} - I_{B_2} = 9.9\,\text{mA}
+$$
+ 
+$$
+V_{R_C} = V_{CC} - V_{C_2} = 15\,\text{V} - 5.7\,\text{V} = 9.3\,\text{V}
+$$
+ 
+$$
+R_C = \frac{V_{R_C}}{I_{C_2}} = \frac{9.3\,\text{V}}{9.9\,\text{mA}} \simeq 939\,\Omega
+$$
+ 
+**Checking the hypotheses.** KCL at node A:
+ 
+$$
+I_{D_1} = I_{R_1} - I_{B_2} = 1\,\text{mA} - 100\,\mu\text{A} = 0.9\,\text{mA} > 0 \quad \checkmark
+$$
+ 
+$$
+V_{BC_2} = V_{B_2} - V_{C_2} = 1.4\,\text{V} - 5.7\,\text{V} = -4.3\,\text{V} < 0 \quad \checkmark
+$$
+ 
+All the hypotheses are verified:
+ 
+$$
+R_1 = 13.6\,\text{k}\Omega \qquad\qquad R_C \simeq 939\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.8: 4-resistor bias network with PNP
+ 
+<FiguraLato src="/images/circuiti/bjt-es8.svg" alt="Circuit of exercise 5.8" larghezza='15rem' posizione='testo'>
+    Exercise 5.8 (*4-resistor bias network with PNP*).
+</FiguraLato>
+**Given**:
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_E = 14\,\text{V}$
+- $I_C = 100\,\text{mA}$
+- $I_{R_1} = 10\,\text{mA}$
+- $R_C = 100\,\Omega$
+- BJT (PNP): $\begin{cases} \beta_F = 100\\ V_{EB_{ON}} = 0.7\,\text{V} \end{cases}$<br />
+
+**Find**: calculate $R_E$, $R_1$ and $R_2$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+##### Hypothesis: BJT in FAR
+ 
+For a PNP in FAR $V_{EB} > 0$ and $V_{CB} < 0$, hence $I_C = \beta_F \cdot I_B$ and $V_{EB} = V_{EB_{ON}}$.
+ 
+Currents in the transistor:
+ 
+$$
+I_B = \frac{I_C}{\beta_F} = \frac{100\,\text{mA}}{100} = 1\,\text{mA}
+$$
+ 
+$$
+I_E = I_C + I_B = 101\,\text{mA}
+$$
+ 
+Voltages across the collector and emitter resistors. The collector is connected to ground through $R_C$, so $V_C = V_{R_C}$:
+ 
+$$
+V_{R_C} = R_C \cdot I_C = 100\,\Omega \cdot 100\,\text{mA} = 10\,\text{V}
+$$
+ 
+$$
+V_{R_E} = V_{CC} - V_E = 15\,\text{V} - 14\,\text{V} = 1\,\text{V}
+$$
+ 
+$$
+V_{EC} = V_E - V_C = 14\,\text{V} - 10\,\text{V} = 4\,\text{V}
+$$
+ 
+**Calculation of $R_E$.**
+ 
+$$
+R_E = \frac{V_{R_E}}{I_E} = \frac{1\,\text{V}}{101\,\text{mA}} \simeq 9.9\,\Omega
+$$
+ 
+**Calculation of $R_1$ and $R_2$.** The base potential is:
+ 
+$$
+V_B = V_E - V_{EB_{ON}} = 14\,\text{V} - 0.7\,\text{V} = 13.3\,\text{V}
+$$
+ 
+$$
+V_{R_1} = V_{CC} - V_B = 15\,\text{V} - 13.3\,\text{V} = 1.7\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{1.7\,\text{V}}{10\,\text{mA}} = 170\,\Omega
+$$
+ 
+In a PNP the base current **leaves** the transistor and reaches node B, so KCL at node B is:
+ 
+$$
+I_{R_1} + I_B = I_{R_2} \quad\Rightarrow\quad I_{R_2} = 10\,\text{mA} + 1\,\text{mA} = 11\,\text{mA}
+$$
+ 
+$$
+R_2 = \frac{V_B}{I_{R_2}} = \frac{13.3\,\text{V}}{11\,\text{mA}} \simeq 1.21\,\text{k}\Omega
+$$
+ 
+**Checking the hypothesis.**
+ 
+$$
+V_{CB} = V_C - V_B = 10\,\text{V} - 13.3\,\text{V} = -3.3\,\text{V} < 0 \quad \checkmark
+$$
+ 
+The hypothesis is correct:
+ 
+$$
+R_E \simeq 9.9\,\Omega \qquad R_1 = 170\,\Omega \qquad R_2 \simeq 1.21\,\text{k}\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.9: 4-resistor bias network with NPN
+
+<FiguraLato src="/images/circuiti/bjt-es9.svg" alt="Circuit of exercise 5.9" larghezza='15rem' posizione='testo'>
+    Exercise 5.9 (*4-resistor bias network with NPN*).
+</FiguraLato>
+**Given**:
+ 
+- $V_{CC} = 5\,\text{V}$
+- $V_E = 1\,\text{V}$
+- $I_{R_1} = 1\,\text{mA}$
+- $R_L = R_C$
+- BJT: $\begin{cases} \beta_F = 200\\ V_{BE_{ON}} = 0.7\,\text{V} \end{cases}$<br />
+- Operating point: $Q(V_{CE},\, I_C) = Q(2.5\,\text{V},\; 1\,\text{mA})$<br />
+
+**Find**: size $R_C$, $R_E$, $R_1$ and $R_2$ so as to obtain the operating point $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+The BJT works in FAR, so $I_C = \beta_F \cdot I_B$.
+ 
+**Calculation of $R_C$.** The supply voltage is shared among $R_C$, the BJT ($V_{CE}$) and $R_E$ ($V_E$):
+ 
+$$
+V_{R_C} = V_{CC} - V_{CE} - V_E = 5\,\text{V} - 2.5\,\text{V} - 1\,\text{V} = 1.5\,\text{V}
+$$
+ 
+$$
+R_C = \frac{V_{R_C}}{I_C} = \frac{1.5\,\text{V}}{1\,\text{mA}} = 1.5\,\text{k}\Omega
+$$
+ 
+**Currents in the transistor.**
+ 
+$$
+I_B = \frac{I_C}{\beta_F} = \frac{1\,\text{mA}}{200} = 5\,\mu\text{A}
+$$
+ 
+$$
+I_E \simeq I_C = 1\,\text{mA}
+$$
+ 
+**Calculation of $R_E$.**
+ 
+$$
+R_E = \frac{V_{R_E}}{I_E} = \frac{V_E}{I_E} = \frac{1\,\text{V}}{1\,\text{mA}} = 1\,\text{k}\Omega
+$$
+ 
+**Calculation of $R_1$ and $R_2$.** The base potential is:
+ 
+$$
+V_B = V_E + V_{BE_{ON}} = 1\,\text{V} + 0.7\,\text{V} = 1.7\,\text{V}
+$$
+ 
+$$
+V_{R_1} = V_{CC} - V_B = 5\,\text{V} - 1.7\,\text{V} = 3.3\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{3.3\,\text{V}}{1\,\text{mA}} = 3.3\,\text{k}\Omega
+$$
+ 
+The current in $R_2$ is obtained with KCL at the base node, and $I_B$ is negligible compared with $I_{R_1}$:
+ 
+$$
+I_{R_2} = I_{R_1} - I_B \simeq 1\,\text{mA}
+$$
+ 
+$$
+R_2 = \frac{V_B}{I_{R_2}} = \frac{1.7\,\text{V}}{1\,\text{mA}} = 1.7\,\text{k}\Omega
+$$
+ 
+Result:
+ 
+$$
+R_C = 1.5\,\text{k}\Omega \qquad R_E = 1\,\text{k}\Omega \qquad R_1 = 3.3\,\text{k}\Omega \qquad R_2 = 1.7\,\text{k}\Omega
+$$
+ 
+</div>
+</details>

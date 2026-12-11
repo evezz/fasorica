@@ -1,0 +1,644 @@
+---
+title: "Solved MOSFET exercises"
+description: "Solved MOSFET exercises, step by step: the MOSFET as a switch, the four-resistor bias network and the operating regions."
+---
+
+import FiguraLato from '../../../../components/FiguraLato.astro';
+import Figura from '../../../../components/Figura.astro';
+
+This page collects solved exercises on MOSFETs. For the formulas and explanations see the lesson on the [MOSFET](/en/semiconduttori/mosfet/). There are also [diode exercises](/en/semiconduttori/esercizi/) and [BJT exercises](/en/semiconduttori/esercizi-bjt/).
+
+> **✐ Important rules of thumb for diodes and transistors**
+>    * With these devices it is best to reason by *hypothesis*. This means assuming a possible operating region for the device, solving the circuit by replacing the device with its model, and checking that the hypothesis is correct. If under a given hypothesis the circuit cannot be solved or leads to an absurdity, then the initial hypothesis is wrong.<br />
+       As you gain experience in solving circuits, you will be able to tell the operating region of the devices at a glance.<br />
+      
+
+## MOSFET exercises
+For the N-channel enhancement-mode MOSFETs too we reason by hypothesis: choose an operating region, use the corresponding current and then check that the conditions are met. In all the exercises the gate current is zero ($I_G = 0$) and $\lambda = 0$.
+ 
+- **OFF (cut-off)**: $V_{GS} < V_{TN}$ $\Rightarrow$ $I_{DS} = 0$;
+- **LIN (linear)**: $V_{GS} > V_{TN}$ and $V_{GS} - V_{TN} > V_{DS}$ $\Rightarrow$ $I_{DS} = K_n \left(V_{GS} - V_{TN} - \dfrac{V_{DS}}{2}\right) V_{DS}$;
+- **SAT (saturation)**: $V_{GS} > V_{TN}$ and $V_{GS} - V_{TN} < V_{DS}$ $\Rightarrow$ $I_{DS} = \dfrac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2$.
+If the check fails, the hypothesis is wrong and we move on to the next one.
+ 
+### Exercise 5.10: MOSFET as a switch
+ 
+<FiguraLato src="/images/circuiti/mos-es10.svg" alt="Circuit of exercise 5.10" larghezza='15rem' posizione='testo'>
+    Exercise 5.10 (*MOSFET as a switch*).
+</FiguraLato>
+**Given**
+ 
+- $V_{CC} = 5\,\text{V}$
+- $R_D = 1\,\text{k}\Omega$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 10\,\dfrac{\text{mA}}{\text{V}^2}$
+- $V_i$ varies from $0$ to $V_{CC}$<br />
+
+**Find:** determine $V_o = f(V_i)$, that is, the transfer characteristic of the circuit.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+From the circuit we see that $V_{GS} = V_i$ and that $V_{DS} = V_o$. We study the behaviour as $V_i$ varies.
+ 
+##### Case 1: $V_i = 0$
+ 
+$$
+V_i = V_{GS} = 0 \quad\Rightarrow\quad V_{GS} < V_{TN}
+$$
+ 
+The MOS is off (cut-off): $I_{DS} = 0$, so there is no drop across $R_D$ ($V_{R_D} = 0$) and:
+ 
+$$
+V_o = V_{CC}
+$$
+ 
+##### Case 2: $V_i < V_{TN}$
+ 
+Here too $V_{GS} < V_{TN}$: the MOS stays off and $V_o = V_{CC}$.
+ 
+##### Case 3: $V_i > V_{TN}$
+ 
+Now the MOS is on. We ask whether it is in the linear region or in saturation, that is, whether $V_{GS} - V_{TN} > V_{DS}$ or $V_{GS} - V_{TN} < V_{DS}$. With $V_{GS} = V_i$ and $V_{DS} = V_o$ the two conditions become:
+ 
+- **linear**: $V_i - V_{TN} > V_o$
+- **saturation**: $V_i - V_{TN} < V_o$
+The line $V_o = V_i - V_{TN}$ therefore separates linear behaviour from saturation behaviour. The origin lies in the saturation half-plane.
+
+##### Case 3a: saturation
+ 
+With $V_{GS} > V_{TN}$ and $V_{GS} - V_{TN} < V_{DS}$ the current is:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2
+$$
+ 
+$$
+V_{R_D} = R_D \cdot I_{DS}
+$$
+ 
+$$
+V_o = V_{CC} - V_{R_D} = V_{CC} - R_D \cdot \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 = V_{CC} - R_D \cdot \frac{K_n}{2}\left(V_i - V_{TN}\right)^2
+$$
+ 
+It is a parabola with its vertex at $(V_{TN},\, V_{CC})$ and concave downwards (because of the "$-$" sign in front of the $V_i^2$ term).
+ 
+##### Case 3b: linear
+ 
+With $V_{GS} > V_{TN}$ and $V_{GS} - V_{TN} > V_{DS}$ the current is:
+ 
+$$
+I_{DS} = K_n \left(V_{GS} - V_{TN} - \frac{V_{DS}}{2}\right) V_{DS}
+$$
+ 
+$$
+V_o = V_{CC} - R_D \cdot I_{DS} = V_{CC} - R_D \cdot K_n \left(V_{GS} - V_{TN} - \frac{V_{DS}}{2}\right) V_{DS}
+$$
+ 
+Substituting $V_{GS} = V_i$ and $V_{DS} = V_o$:
+ 
+$$
+V_o = V_{CC} - R_D \cdot K_n \left(V_i - V_{TN} - \frac{V_o}{2}\right) V_o
+$$
+ 
+For very small $V_o$ we can neglect $\dfrac{V_{DS}}{2}$:
+ 
+$$
+V_o = V_{CC} - R_D \cdot \underbrace{K_n \left(V_{GS} - V_{TN}\right)}_{1/R_{DS}} \cdot V_o
+$$
+ 
+The MOS behaves like a resistor $R_{DS}$ in series with $R_D$:
+ 
+<FiguraLato src="/images/circuiti/mos-es10-rds.svg" alt="Model of the MOS in the linear region for small Vo" larghezza='15rem' posizione='testo'>
+    Model of the MOS in the linear region for small $V_o$.
+</FiguraLato>
+$$
+V_o = V_{CC} \cdot \frac{R_{DS}}{R_D + R_{DS}}
+$$
+ 
+We obtain the same expression as before, since $V_o = V_{CC} - \dfrac{R_D}{R_{DS}} \cdot V_o$.
+ 
+For example, with $V_i = V_{CC} = 5\,\text{V}$:
+ 
+$$
+R_{DS} = \frac{1}{K_n \left(V_{GS} - V_{TN}\right)} = \frac{1}{10\,\text{mA/V}^2 \cdot 4\,\text{V}} = 25\,\Omega
+$$
+ 
+$$
+V_o = V_{CC} \cdot \frac{R_{DS}}{R_D + R_{DS}} = 5\,\text{V} \cdot \frac{25\,\Omega}{1000\,\Omega + 25\,\Omega} \simeq 122\,\text{mV}
+$$
+ 
+<Figura src="/images/circuiti/mos-es10-trans.svg" alt="Transfer characteristic Vo as a function of Vi with the operating regions" larghezza='35rem'>
+    Transfer characteristic $V_o = f(V_i)$ with the operating regions.
+</Figura>
+
+#### Load line
+ 
+To see how the operating point moves as $V_i$ varies we write the load line (KVL for the output loop, with $V_o = V_{DS}$):
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} = V_o = V_{DS}
+$$
+ 
+$$
+I_{DS} = \frac{V_{CC} - V_{DS}}{R_D}
+$$
+ 
+It meets the $I_{DS}$ axis at $\dfrac{V_{CC}}{R_D} = 5\,\text{mA}$ and the $V_{DS}$ axis at $V_{CC} = 5\,\text{V}$. For $V_i < V_{TN}$ (cases 1 and 2) the MOS is off and the operating point is at $V_{DS} = V_{CC}$. As $V_i$ increases the point moves along the load line: first in saturation (3a), then in the linear region (3b), where for $V_i = V_{CC}$ the value of $V_o$ is very small.
+ 
+<Figura src="/images/circuiti/mos-es10-retta.svg" alt="Load line and operating points as Vi varies" larghezza='35rem'>
+    Load line and operating points as $V_i$ varies.
+</Figura>
+#### Power dissipation
+ 
+In the OFF region the MOS dissipates no power ($I_{DS} = 0$). In the SAT and LIN regions, on the other hand, it dissipates power ($P_{diss} \neq 0$). That is why a MOS used as a switch must switch quickly.
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.11
+ 
+<FiguraLato src="/images/circuiti/mos-es11.svg" alt="Circuit of exercise 5.11" larghezza='15rem' posizione='testo'>
+    Exercise 5.11.
+</FiguraLato>
+**Given**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $I_{R_1} = 0.5\,\mu\text{A}$
+- $V_G = 5\,\text{V}$
+- $V_D = 8\,\text{V}$<br />
+
+**Find:** determine $R_1$, $R_2$ and $R_D$ and the operating point $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+We have to make a hypothesis about the operating region. The MOS cannot be off: the source is grounded, so $V_{GS} = V_G = 5\,\text{V} > V_{TN}$.
+ 
+#### Hypothesis 1: MOS in the linear region
+ 
+We check whether $V_{GS} > V_{TN}$ and whether $V_{GS} - V_{TN} > V_{DS}$.
+ 
+$$
+V_{GS} = V_G - V_S = 5\,\text{V} > V_{TN} \quad \checkmark
+$$
+ 
+$$
+V_{GS} - V_{TN} = 4\,\text{V} \;>\; V_{DS} = 8\,\text{V} \;?
+$$
+ 
+No, so the MOS is not in the linear region. **✗ Hypothesis not valid.**
+ 
+#### Hypothesis 2: MOS in saturation
+ 
+We check whether $V_{GS} > V_{TN}$ and whether $V_{GS} - V_{TN} < V_{DS}$.
+ 
+$$
+V_{GS} = 5\,\text{V} > V_{TN} \quad \checkmark \qquad\qquad V_{GS} - V_{TN} = 4\,\text{V} < V_{DS} = 8\,\text{V} \quad \checkmark
+$$
+ 
+Both conditions are satisfied: **the hypothesis is correct.** The current is:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 = \frac{1\,\text{mA/V}^2}{2}\left(5\,\text{V} - 1\,\text{V}\right)^2 = 8\,\text{mA}
+$$
+ 
+**Calculation of $R_D$.**
+ 
+$$
+V_{R_D} = V_{CC} - V_D = 15\,\text{V} - 8\,\text{V} = 7\,\text{V}
+$$
+ 
+$$
+R_D = \frac{V_{R_D}}{I_{DS}} = \frac{7\,\text{V}}{8\,\text{mA}} = 875\,\Omega
+$$
+ 
+**Calculation of $R_1$ and $R_2$.**
+ 
+$$
+V_{R_1} = V_{CC} - V_G = 15\,\text{V} - 5\,\text{V} = 10\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_{R_1}} = \frac{10\,\text{V}}{0.5\,\mu\text{A}} = 20\,\text{M}\Omega
+$$
+ 
+$$
+V_{R_2} = V_G - 0 = 5\,\text{V}
+$$
+ 
+Since $I_G = 0$, the current in $R_2$ is the same as in $R_1$:
+ 
+$$
+R_2 = \frac{V_{R_2}}{I_{R_2}} = \frac{5\,\text{V}}{0.5\,\mu\text{A}} = 10\,\text{M}\Omega
+$$
+ 
+The operating point of the transistor is:
+ 
+$$
+Q(V_{DS_Q},\, I_{DS_Q}) = Q(8\,\text{V},\; 8\,\text{mA})
+$$
+ 
+#### Load line
+ 
+KVL for the output loop:
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} - V_{DS} = 0
+$$
+ 
+$$
+I_{DS} = \frac{V_{CC} - V_{DS}}{R_D}
+$$
+ 
+It meets the $I_{DS}$ axis at $\dfrac{V_{CC}}{R_D} \simeq 17\,\text{mA}$ and the $V_{DS}$ axis at $V_{CC} = 15\,\text{V}$. The point $Q$ lies at the intersection of the load line and the characteristic curve for $V_{GS} = 5\,\text{V}$.
+ 
+<Figura src="/images/circuiti/mos-es11-retta.svg" alt="Load line and operating point Q" larghezza='35rem'>
+    Load line and operating point Q.
+</Figura>
+$$
+R_1 = 20\,\text{M}\Omega \qquad R_2 = 10\,\text{M}\Omega \qquad R_D = 875\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.12: 4-resistor MOS bias network
+ 
+<FiguraLato src="/images/circuiti/mos-es12.svg" alt="Circuit of exercise 5.12" larghezza='15rem' posizione='testo'>
+    Exercise 5.12 (*4-resistor MOS bias network*).
+</FiguraLato>
+**Given**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $R_1 = 11\,\text{M}\Omega$
+- $R_2 = 4\,\text{M}\Omega$
+- $R_D = 4\,\text{k}\Omega$
+- $R_S = 500\,\Omega$<br />
+
+**Find:** determine the operating point $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+The MOS cannot be off: if it were, we would have $I_{DS} = 0$ and hence $V_S = 0$, so $V_{GS} = V_G > V_{TN}$, which is a contradiction. One could also check that it cannot be in the linear region; we proceed directly with saturation and check the hypothesis.
+ 
+#### Hypothesis: MOS in saturation
+ 
+We check whether $V_{GS} > V_{TN}$ and whether $V_{GS} - V_{TN} < V_{DS}$, with:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2
+$$
+ 
+Since $I_G = 0$, $R_1$ and $R_2$ are in series and form a divider:
+ 
+$$
+V_G = V_{R_2} = V_{CC} \cdot \frac{R_2}{R_1 + R_2} = 15\,\text{V} \cdot \frac{4\,\text{M}\Omega}{15\,\text{M}\Omega} = 4\,\text{V}
+$$
+ 
+For the gate-source voltage:
+ 
+$$
+V_{GS} = V_G - V_S \qquad\qquad V_S = R_S \cdot I_{DS} \;\Rightarrow\; I_{DS} = \frac{V_S}{R_S}
+$$
+ 
+Substituting into the expression of $I_{DS}$ in saturation:
+ 
+$$
+\frac{V_S}{R_S} = \frac{K_n}{2}\left(V_G - V_S - V_{TN}\right)^2
+$$
+ 
+$$
+\frac{V_S}{500\,\Omega} = \frac{1\,\text{mA/V}^2}{2}\left(3\,\text{V} - V_S\right)^2
+$$
+ 
+Expressing the voltages in volts we obtain:
+ 
+$$
+4 V_S = V_S^2 + 9 - 6 V_S \quad\Rightarrow\quad V_S^2 - 10 V_S + 9 = 0
+$$
+ 
+The two solutions are:
+ 
+$$
+V_{S_1} = 1\,\text{V} \;\Rightarrow\; V_{GS_1} = 3\,\text{V} \quad\checkmark \qquad\qquad V_{S_2} = 9\,\text{V} \;\Rightarrow\; V_{GS_2} = -5\,\text{V} \quad\text{(discarded)}
+$$
+ 
+The second must be discarded, because it would give $V_{GS} < V_{TN}$. With $V_S = 1\,\text{V}$:
+ 
+$$
+I_{DS} = \frac{V_S}{R_S} = \frac{1\,\text{V}}{500\,\Omega} = 2\,\text{mA}
+$$
+ 
+$$
+V_{R_D} = R_D \cdot I_{DS} = 4\,\text{k}\Omega \cdot 2\,\text{mA} = 8\,\text{V}
+$$
+ 
+$$
+V_{DS} = V_{CC} - V_{R_D} - V_S = 15\,\text{V} - 8\,\text{V} - 1\,\text{V} = 6\,\text{V}
+$$
+ 
+We check the conditions:
+ 
+$$
+V_{GS} = 3\,\text{V} > V_{TN} \quad\checkmark \qquad\qquad V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 6\,\text{V} \quad\checkmark
+$$
+ 
+The hypothesis is correct. The operating point is:
+ 
+$$
+Q(V_{DS_Q},\, I_{DS_Q}) = Q(6\,\text{V},\; 2\,\text{mA})
+$$
+ 
+#### Load line
+ 
+KVL for the output loop (which now includes $R_S$ as well):
+ 
+$$
+V_{CC} - R_D \cdot I_{DS} - V_{DS} - R_S \cdot I_{DS} = 0
+$$
+ 
+$$
+V_{CC} - \left(R_D + R_S\right) I_{DS} - V_{DS} = 0
+$$
+ 
+It meets the $I_{DS}$ axis at $\dfrac{V_{CC}}{R_D + R_S} \simeq 3.33\,\text{mA}$ and the $V_{DS}$ axis at $V_{CC} = 15\,\text{V}$. The point $Q$ lies at the intersection with the characteristic curve for $V_{GS} = 3\,\text{V}$.
+ 
+<Figura src="/images/circuiti/mos-es12-retta.svg" alt="Load line and operating point Q" larghezza='35rem'>
+    Load line and operating point Q.
+</Figura>
+</div>
+</details>
+
+ 
+### Exercise 5.13
+ 
+<FiguraLato src="/images/circuiti/mos-es13.svg" alt="Circuit of exercise 5.13" larghezza='20rem' posizione='testo'>
+    Exercise 5.13.
+</FiguraLato>
+**Given**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $Q(V_{DS},\, I_{DS}) = Q(5\,\text{V},\; 2\,\text{mA})$
+- $V_S = 2\,\text{V}$
+- $I_1 = 1\,\text{mA}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $\lambda = 0$
+- $V_\gamma = 0.7\,\text{V}$ (diodes $D_1$ and $D_2$)<br />
+
+**Find:** size $R_1$, $R_2$, $R_D$ and $R_S$ so as to obtain the operating point $Q$.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+#### Hypothesis: MOS in SAT, $D_1$ ON, $D_2$ ON
+ 
+For the MOS we check that $V_{GS} > V_{TN}$ and $V_{GS} - V_{TN} < V_{DS}$, hence $I_{DS} = \dfrac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2$.
+ 
+For the diodes we are sure that they are on: $I_{D_1} = I_1 > 0$ and $I_{D_2} = I_{DS} + I_{D_1} > 0$. So $V_{D_1} = V_{D_2} = V_\gamma$.
+ 
+<FiguraLato src="/images/circuiti/mos-es13-1-en.svg" alt="Circuit with the potentials obtained assuming the diodes on" larghezza='15rem' posizione='testo'>
+    Potentials obtained assuming $D_1$, $D_2$ on.
+</FiguraLato>
+**Checking the hypothesis on the MOS.** From the operating point $I_{DS} = 2\,\text{mA}$ we obtain $V_{GS}$:
+ 
+$$
+2\,\text{mA} = \frac{1\,\text{mA/V}^2}{2}\left(V_{GS} - 1\right)^2
+$$
+ 
+$$
+4 = V_{GS}^2 + 1 - 2 V_{GS} \quad\Rightarrow\quad V_{GS}^2 - 2 V_{GS} - 3 = 0
+$$
+ 
+$$
+V_{GS} = 3\,\text{V} \quad\checkmark \qquad\qquad V_{GS} = -1\,\text{V} \quad\text{(discarded)}
+$$
+ 
+The second solution must be discarded ($V_{GS} < V_{TN}$). With $V_{GS} = 3\,\text{V}$ the conditions on the MOS are satisfied:
+ 
+$$
+V_{GS} = 3\,\text{V} > V_{TN} \quad\checkmark \qquad\qquad V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 5\,\text{V} \quad\checkmark
+$$
+ 
+**Potentials.**
+ 
+$$
+V_G = V_S + V_{GS} = 2\,\text{V} + 3\,\text{V} = 5\,\text{V}
+$$
+ 
+$$
+V_D = V_S + V_{DS} = 2\,\text{V} + 5\,\text{V} = 7\,\text{V}
+$$
+ 
+$$
+V_A = V_{D_2} = V_\gamma = 0.7\,\text{V} \qquad\qquad V_B = V_A + V_{D_1} = 1.4\,\text{V}
+$$
+ 
+**Calculation of $R_D$.**
+ 
+$$
+V_{R_D} = V_{CC} - V_D = 15\,\text{V} - 7\,\text{V} = 8\,\text{V}
+$$
+ 
+$$
+R_D = \frac{V_{R_D}}{I_{DS}} = \frac{8\,\text{V}}{2\,\text{mA}} = 4\,\text{k}\Omega
+$$
+ 
+**Calculation of $R_S$.**
+ 
+$$
+V_{R_S} = V_S - V_A = 2\,\text{V} - 0.7\,\text{V} = 1.3\,\text{V}
+$$
+ 
+$$
+R_S = \frac{V_{R_S}}{I_{DS}} = \frac{1.3\,\text{V}}{2\,\text{mA}} = 650\,\Omega
+$$
+ 
+**Calculation of $R_1$ and $R_2$.** Since $I_G = 0$, the current $I_1$ flows through both $R_1$ and $R_2$.
+ 
+$$
+V_{R_1} = V_{CC} - V_G = 15\,\text{V} - 5\,\text{V} = 10\,\text{V}
+$$
+ 
+$$
+R_1 = \frac{V_{R_1}}{I_1} = \frac{10\,\text{V}}{1\,\text{mA}} = 10\,\text{k}\Omega
+$$
+ 
+$$
+V_{R_2} = V_G - V_B = 5\,\text{V} - 1.4\,\text{V} = 3.6\,\text{V}
+$$
+ 
+$$
+R_2 = \frac{V_{R_2}}{I_1} = \frac{3.6\,\text{V}}{1\,\text{mA}} = 3.6\,\text{k}\Omega
+$$
+ 
+**Checking the diodes.** $I_{D_1}$ is the same current $I_1$ that flows in $R_2$; at node A they add to $I_{DS}$:
+ 
+$$
+I_{D_1} = I_1 = 1\,\text{mA} > 0 \quad\checkmark
+$$
+ 
+$$
+I_{D_2} = I_{DS} + I_{D_1} = 2\,\text{mA} + 1\,\text{mA} = 3\,\text{mA} > 0 \quad\checkmark
+$$
+ 
+All the hypotheses are verified:
+ 
+$$
+R_1 = 10\,\text{k}\Omega \qquad R_2 = 3.6\,\text{k}\Omega \qquad R_D = 4\,\text{k}\Omega \qquad R_S = 650\,\Omega
+$$
+ 
+</div>
+</details>
+
+ 
+### Exercise 5.14
+ 
+<FiguraLato src="/images/circuiti/mos-es14.svg" alt="Circuit of exercise 5.14" larghezza='20rem' posizione='testo'>
+    Exercise 5.14.
+</FiguraLato>
+**Given**
+ 
+- $V_{CC} = 15\,\text{V}$
+- $V_{TN} = 1\,\text{V}$
+- $K_n = 1\,\dfrac{\text{mA}}{\text{V}^2}$
+- $R_1 = R_2 = 2\,\text{k}\Omega$
+- $R_S = 500\,\Omega$
+- $\lambda = 0$
+- the MOS is in saturation
+- Zener: $\begin{cases} V_z = 4\,\text{V} \\ R_z = 0\,\Omega \\ V_\gamma = 0.7\,\text{V}\end{cases}$<br />
+
+**Find:** determine the operating point of the MOS and the current in the Zener.
+ 
+<details style={{ clear: 'both', margin: '1.5rem 0', padding: '0.8rem 1.2rem', background: 'var(--fa-surface, #f8f7f3)', border: '1px solid var(--fa-border, #dedbd4)', borderRadius: '8px' }}>
+<summary style={{ cursor: 'pointer', fontWeight: 600, color: '#252525' }}>
+    Solution
+</summary>
+<div style={{ marginTop: '1rem' }}>
+The text tells us that the MOS is in saturation. We still have to make a hypothesis about the state of the Zener.
+ 
+#### Hypothesis: Zener in the Zener region
+ 
+We check whether $I_D < 0$, hence $V_D = -V_z$.
+ 
+<FiguraLato src="/images/circuiti/mos-es14-1.svg" alt="Circuit modelled after the hypothesis" larghezza='15rem' posizione='testo'>
+    Circuit modelled after the hypothesis.
+</FiguraLato>
+The Zener is connected between the gate and ground, so:
+ 
+$$
+V_G = V_z = 4\,\text{V}
+$$
+ 
+**Current and voltages of the MOS.** In saturation:
+ 
+$$
+I_{DS} = \frac{K_n}{2}\left(V_{GS} - V_{TN}\right)^2 \qquad\qquad V_{GS} = V_G - V_S = V_G - V_{R_S} = V_G - R_S \cdot I_{DS}
+$$
+ 
+Since $I_{DS} = \dfrac{V_S}{R_S}$:
+ 
+$$
+\frac{V_S}{R_S} = \frac{K_n}{2}\left(V_G - V_S - V_{TN}\right)^2
+$$
+ 
+$$
+\frac{V_S}{500\,\Omega} = \frac{1\,\text{mA/V}^2}{2}\left(3\,\text{V} - V_S\right)^2
+$$
+ 
+Expressing the voltages in volts we obtain:
+ 
+$$
+4 V_S = V_S^2 + 9 - 6 V_S \quad\Rightarrow\quad V_S^2 - 10 V_S + 9 = 0
+$$
+ 
+$$
+V_S = 9\,\text{V} \;\Rightarrow\; V_{GS} = -5\,\text{V} \quad\text{(discarded)} \qquad\qquad V_S = 1\,\text{V} \;\Rightarrow\; V_{GS} = 3\,\text{V} \quad\checkmark
+$$
+ 
+With $V_S = 1\,\text{V}$:
+ 
+$$
+I_{DS} = \frac{V_S}{R_S} = \frac{1\,\text{V}}{500\,\Omega} = 2\,\text{mA}
+$$
+ 
+**Drain potential.** We write the voltages and currents of the two resistors and KCL at the drain node:
+ 
+$$
+\begin{cases}
+V_{R_1} = V_{CC} - V_D \qquad\qquad I_{R_1} = \dfrac{V_{R_1}}{R_1} = \dfrac{V_{CC} - V_D}{R_1} \\[8pt]
+V_{R_2} = V_D - V_G \qquad\qquad\;\; I_{R_2} = \dfrac{V_{R_2}}{R_2} = \dfrac{V_D - V_G}{R_2} \\[8pt]
+I_{R_1} - I_{R_2} - I_{DS} = 0
+\end{cases}
+$$
+ 
+Substituting the first two equations into the third:
+ 
+$$
+\frac{V_{CC} - V_D}{R_1} - \frac{V_D - V_G}{R_2} - I_{DS} = 0
+$$
+ 
+Since $R_1 = R_2 = R = 2\,\text{k}\Omega$ and $R \cdot I_{DS} = 2\,\text{k}\Omega \cdot 2\,\text{mA} = 4\,\text{V}$, multiplying by $R$:
+ 
+$$
+V_{CC} - V_D = V_D - V_G + 4\,\text{V}
+$$
+ 
+$$
+2 V_D = V_{CC} + V_G - 4\,\text{V} = 15\,\text{V}
+$$
+ 
+$$
+V_D = \frac{V_{CC}}{2} = 7.5\,\text{V}
+$$
+ 
+The currents in the resistors are:
+ 
+$$
+I_{R_1} = \frac{V_{CC} - V_D}{R_1} = \frac{7.5\,\text{V}}{2\,\text{k}\Omega} = 3.75\,\text{mA}
+$$
+ 
+$$
+I_{R_2} = \frac{V_D - V_G}{R_2} = \frac{3.5\,\text{V}}{2\,\text{k}\Omega} = 1.75\,\text{mA}
+$$
+ 
+**Checking the hypotheses.** Since $I_G = 0$, all the current of $R_2$ flows in the Zener, but in the direction opposite to that of $I_D$ (from cathode to anode):
+ 
+$$
+I_D = -I_{R_2} = -1.75\,\text{mA} < 0 \quad\checkmark
+$$
+ 
+For the MOS:
+ 
+$$
+V_{DS} = V_D - V_S = 7.5\,\text{V} - 1\,\text{V} = 6.5\,\text{V}
+$$
+ 
+$$
+V_{GS} - V_{TN} = 2\,\text{V} < V_{DS} = 6.5\,\text{V} \quad\checkmark
+$$
+ 
+All the hypotheses are verified:
+ 
+$$
+V_D = 7.5\,\text{V} \qquad V_S = 1\,\text{V} \qquad I_{DS} = 2\,\text{mA} \qquad V_{DS} = 6.5\,\text{V} \qquad I_D = -1.75\,\text{mA}
+$$
+ 
+</div>
+</details>
