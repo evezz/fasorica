@@ -28,7 +28,7 @@ export default defineConfig({
                 { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
                 { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
                 { tag: 'meta', attrs: {name: 'color-scheme', content: 'light dark',},},
-                { tag: 'link',attrs: {rel: 'icon',href: '/favicon.svg',},},
+                { tag: 'link',attrs: {rel: 'icon', type: 'image/png', href: '/favicon-144.png',},},
             ],
 
             components: {
