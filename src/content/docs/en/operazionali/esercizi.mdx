@@ -6,7 +6,7 @@ description: "Solved op-amp exercises, step by step, with rules of thumb for set
 import FiguraLato from '../../../../components/FiguraLato.astro';
 import Figura from '../../../../components/Figura.astro';
 
-This page presents and solves some exercises on operational amplifiers. For the formulas and the explanations, see the theory lessons ([ideal operational amplifier](/en/operazionali/ideale), [integrator, differentiator and active filters](/en/operazionali/filtri)).
+This page presents and solves some exercises on operational amplifiers. For the formulas and the explanations, see the theory lessons ([ideal operational amplifier](/en/operazionali/ideale/), [integrator, differentiator and active filters](/en/operazionali/filtri/)).
 
 > **✐ Important rules of thumb for operational amplifiers**
 >    * First of all, check that there is **negative feedback**, and that it prevails over any positive feedback.
@@ -19,7 +19,7 @@ In all the exercises the operational amplifiers are ideal and work in their line
 
 ## Exercises on circuits with operational amplifiers
 
-### Exercise 6.1
+### Exercise 6.1: amplifier with two inputs
 
 <FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuit of exercise 6.1" larghezza='20rem' posizione='testo'>
     Exercise 6.1.
@@ -94,7 +94,7 @@ $$
 
 #### Method 2: superposition
 
-There are two sources, $v_i$ and $V_1$, so we can apply the [superposition principle](/en/fondamenti/pse): we turn on one source at a time and add up the contributions. Turning off a voltage source means replacing it with a short circuit.
+There are two sources, $v_i$ and $V_1$, so we can apply the [superposition principle](/en/fondamenti/pse/): we turn on one source at a time and add up the contributions. Turning off a voltage source means replacing it with a short circuit.
 
 ##### Only $v_i$ on ($V_1$ off)
 
@@ -111,7 +111,7 @@ R_1 \parallel R_2 &= \frac{R_1 \cdot R_2}{R_1 + R_2} \\[6pt]
 \end{aligned}
 $$
 
-The circuit is a [non-inverting amplifier](/en/operazionali/ideale#non-inverting-amplifier):
+The circuit is a [non-inverting amplifier](/en/operazionali/ideale/#non-inverting-amplifier):
 
 $$
 \begin{aligned}
@@ -126,7 +126,7 @@ $$
     Only $V_1$ on.
 </Figura>
 
-The non-inverting input is grounded, so the inverting one is at $0\,\text{V}$ as well (virtual ground). $R_2$ has both terminals at $0\,\text{V}$: no current flows through it and it does not affect the result. What remains is an [inverting amplifier](/en/operazionali/ideale#inverting-amplifier):
+The non-inverting input is grounded, so the inverting one is at $0\,\text{V}$ as well (virtual ground). $R_2$ has both terminals at $0\,\text{V}$: no current flows through it and it does not affect the result. What remains is an [inverting amplifier](/en/operazionali/ideale/#inverting-amplifier):
 
 $$
 \begin{aligned}
@@ -146,7 +146,7 @@ The two methods lead to the same result.
 </div>
 </details>
 
-### Exercise 6.2
+### Exercise 6.2: power balance in an op-amp circuit
 
 <FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuit of exercise 6.2" larghezza='20rem' posizione='testo'>
     Exercise 6.2.
@@ -278,7 +278,7 @@ $$
 </div>
 </details>
 
-### Exercise 6.3
+### Exercise 6.3: op-amp with a current source
 
 <FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuit of exercise 6.3" larghezza='20rem' posizione='testo'>
     Exercise 6.3.
@@ -347,7 +347,7 @@ $$
 </div>
 </details>
 
-### Exercise 6.4
+### Exercise 6.4: negative and positive feedback together
 
 <FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuit of exercise 6.4" larghezza='20rem' posizione='testo'>
     Exercise 6.4.
@@ -461,7 +461,7 @@ $$
 </div>
 </details>
 
-### Exercise 6.5
+### Exercise 6.5: circuit with two op-amps
 
 <FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuit of exercise 6.5, with two operational amplifiers" larghezza='20rem' posizione='testo'>
     Exercise 6.5.
@@ -533,9 +533,9 @@ $$
 
 ## Frequency response exercises
 
-When there are capacitors in the circuit we work with impedances, with $Z_C = \dfrac{1}{j\omega C}$: the two rules of the ideal operational amplifier stay the same. See the lessons on the [transfer function](/en/frequenza/funzione-di-trasferimento) and on the [Bode plot](/en/frequenza/bode).
+When there are capacitors in the circuit we work with impedances, with $Z_C = \dfrac{1}{j\omega C}$: the two rules of the ideal operational amplifier stay the same. See the lessons on the [transfer function](/en/frequenza/funzione-di-trasferimento/) and on the [Bode plot](/en/frequenza/bode/).
 
-### Exercise 6.6
+### Exercise 6.6: non-inverting active filter
 
 <FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuit of exercise 6.6" larghezza='20rem' posizione='testo'>
     Exercise 6.6.
@@ -646,7 +646,7 @@ The plot is the sum of the contributions of the three factors, with the frequenc
 </div>
 </details>
 
-### Exercise 6.7
+### Exercise 6.7: inverting active filter with a zero and a pole
 
 <FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuit of exercise 6.7" larghezza='20rem' posizione='testo'>
     Exercise 6.7.

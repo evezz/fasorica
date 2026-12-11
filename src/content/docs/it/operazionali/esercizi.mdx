@@ -6,7 +6,7 @@ description: "Esercizi svolti sugli amplificatori operazionali, passo per passo,
 import FiguraLato from '../../../../components/FiguraLato.astro';
 import Figura from '../../../../components/Figura.astro';
 
-In questa pagina sono presentati e svolti alcuni esercizi sugli amplificatori operazionali. Si rimanda alle lezioni teoriche per le formule e le spiegazioni ([amplificatore operazionale ideale](/it/operazionali/ideale), [integratore, derivatore e filtri attivi](/it/operazionali/filtri)).
+In questa pagina sono presentati e svolti alcuni esercizi sugli amplificatori operazionali. Si rimanda alle lezioni teoriche per le formule e le spiegazioni ([amplificatore operazionale ideale](/it/operazionali/ideale/), [integratore, derivatore e filtri attivi](/it/operazionali/filtri/)).
 
 > **✐ Regole pratiche importanti per gli operazionali**
 >    * Prima di tutto si controlla che ci sia una **retroazione negativa**, e che prevalga su un'eventuale retroazione positiva.
@@ -19,7 +19,7 @@ In tutti gli esercizi gli operazionali sono ideali e lavorano in zona lineare. L
 
 ## Esercizi sui circuiti con operazionali
 
-### Esercizio 6.1
+### Esercizio 6.1: amplificatore con due ingressi
 
 <FiguraLato src="/images/circuiti/oa-es1.svg" alt="Circuito dell'esercizio 6.1" larghezza='20rem' posizione='testo'>
     Esercizio 6.1.
@@ -94,7 +94,7 @@ $$
 
 #### Metodo 2: sovrapposizione degli effetti
 
-Ci sono due generatori, $v_i$ e $V_1$, quindi si può applicare il [PSE](/it/fondamenti/pse): si accende un generatore alla volta e si sommano i contributi. Spegnere un generatore di tensione significa sostituirlo con un cortocircuito.
+Ci sono due generatori, $v_i$ e $V_1$, quindi si può applicare il [PSE](/it/fondamenti/pse/): si accende un generatore alla volta e si sommano i contributi. Spegnere un generatore di tensione significa sostituirlo con un cortocircuito.
 
 ##### Solo $v_i$ acceso ($V_1$ spento)
 
@@ -111,7 +111,7 @@ R_1 \parallel R_2 &= \frac{R_1 \cdot R_2}{R_1 + R_2} \\[6pt]
 \end{aligned}
 $$
 
-Il circuito è un [amplificatore non invertente](/it/operazionali/ideale#amplificatore-non-invertente):
+Il circuito è un [amplificatore non invertente](/it/operazionali/ideale/#amplificatore-non-invertente):
 
 $$
 \begin{aligned}
@@ -126,7 +126,7 @@ $$
     Solo $V_1$ acceso.
 </Figura>
 
-L'ingresso non invertente è a massa, quindi anche quello invertente si trova a $0\,\text{V}$ (massa virtuale). $R_2$ ha entrambi i terminali a $0\,\text{V}$: non è attraversata da corrente e non influisce sul risultato. Resta un [amplificatore invertente](/it/operazionali/ideale#amplificatore-invertente):
+L'ingresso non invertente è a massa, quindi anche quello invertente si trova a $0\,\text{V}$ (massa virtuale). $R_2$ ha entrambi i terminali a $0\,\text{V}$: non è attraversata da corrente e non influisce sul risultato. Resta un [amplificatore invertente](/it/operazionali/ideale/#amplificatore-invertente):
 
 $$
 \begin{aligned}
@@ -146,7 +146,7 @@ I due metodi portano allo stesso risultato.
 </div>
 </details>
 
-### Esercizio 6.2
+### Esercizio 6.2: bilancio delle potenze con operazionale
 
 <FiguraLato src="/images/circuiti/oa-es2.svg" alt="Circuito dell'esercizio 6.2" larghezza='20rem' posizione='testo'>
     Esercizio 6.2.
@@ -278,7 +278,7 @@ $$
 </div>
 </details>
 
-### Esercizio 6.3
+### Esercizio 6.3: operazionale con generatore di corrente
 
 <FiguraLato src="/images/circuiti/oa-es3.svg" alt="Circuito dell'esercizio 6.3" larghezza='20rem' posizione='testo'>
     Esercizio 6.3.
@@ -347,7 +347,7 @@ $$
 </div>
 </details>
 
-### Esercizio 6.4
+### Esercizio 6.4: retroazione negativa e positiva insieme
 
 <FiguraLato src="/images/circuiti/oa-es4.svg" alt="Circuito dell'esercizio 6.4" larghezza='20rem' posizione='testo'>
     Esercizio 6.4.
@@ -461,7 +461,7 @@ $$
 </div>
 </details>
 
-### Esercizio 6.5
+### Esercizio 6.5: circuito con due operazionali
 
 <FiguraLato src="/images/circuiti/oa-es5.svg" alt="Circuito dell'esercizio 6.5, con due operazionali" larghezza='20rem' posizione='testo'>
     Esercizio 6.5.
@@ -533,9 +533,9 @@ $$
 
 ## Esercizi sulla risposta in frequenza
 
-Quando nel circuito ci sono dei condensatori si lavora con le impedenze, con $Z_C = \dfrac{1}{j\omega C}$: le due regole dell'operazionale ideale restano le stesse. Si rimanda alle lezioni sulla [funzione di trasferimento](/it/frequenza/funzione-di-trasferimento) e sul [diagramma di Bode](/it/frequenza/bode).
+Quando nel circuito ci sono dei condensatori si lavora con le impedenze, con $Z_C = \dfrac{1}{j\omega C}$: le due regole dell'operazionale ideale restano le stesse. Si rimanda alle lezioni sulla [funzione di trasferimento](/it/frequenza/funzione-di-trasferimento/) e sul [diagramma di Bode](/it/frequenza/bode/).
 
-### Esercizio 6.6
+### Esercizio 6.6: filtro attivo non invertente
 
 <FiguraLato src="/images/circuiti/oa-es6.svg" alt="Circuito dell'esercizio 6.6" larghezza='20rem' posizione='testo'>
     Esercizio 6.6.
@@ -646,7 +646,7 @@ Il diagramma è la somma dei contributi dei tre fattori, con la frequenza in sca
 </div>
 </details>
 
-### Esercizio 6.7
+### Esercizio 6.7: filtro attivo invertente con zero e polo
 
 <FiguraLato src="/images/circuiti/oa-es7.svg" alt="Circuito dell'esercizio 6.7" larghezza='20rem' posizione='testo'>
     Esercizio 6.7.

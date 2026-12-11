@@ -46,7 +46,7 @@ It is a factor multiplying the whole function (it is a number).
 * **Phase:**
   $$\angle K = \begin{cases} 0 & \text{if } K > 0 \\ -\pi & \text{if } K < 0 \quad (!!)\end{cases}$$
 
-> **A note on the plots ([Bode plot](/en/frequenza/bode))**: the horizontal axis of angular frequency is *logarithmic*, with each main interval representing a power of 10. It is also normalised to the frequency of the poles and zeros, so that the change in frequency behaviour always happens at $\omega/\omega_{p/z}=1$ (that is $\omega = \omega_{p/z}$). For poles and zeros at the origin, the axis is normalised to the $0\, \text{dB}$ crossing (the pole/zero is at the origin $\omega = 0\, \text{rad/s}$, which however cannot be shown on a logarithmic scale). The vertical axis is in decibels ($\text{dB}$) for the magnitude and in degrees ($\degree$) for the phase.
+> **A note on the plots ([Bode plot](/en/frequenza/bode/))**: the horizontal axis of angular frequency is *logarithmic*, with each main interval representing a power of 10. It is also normalised to the frequency of the poles and zeros, so that the change in frequency behaviour always happens at $\omega/\omega_{p/z}=1$ (that is $\omega = \omega_{p/z}$). For poles and zeros at the origin, the axis is normalised to the $0\, \text{dB}$ crossing (the pole/zero is at the origin $\omega = 0\, \text{rad/s}$, which however cannot be shown on a logarithmic scale). The vertical axis is in decibels ($\text{dB}$) for the magnitude and in degrees ($\degree$) for the phase.
 
 ### 2. Zero at the origin $\left(j \frac{\omega}{\omega_{z0}}\right)$
 
@@ -193,4 +193,10 @@ At this point the transfer function changes its behaviour.
 | :--- | :--- | :--- |
 | **Zero** | Makes the gain **rise** ($+20\text{ dB/decade}$) | Makes the phase **increase** ($+\frac{\pi}{2}$) |
 | **Pole** | Makes the gain **fall** ($-20\text{ dB/decade}$) | Makes the phase **decrease** ($-\frac{\pi}{2}$) |
-  
+
+## Solved exercises
+
+Put the lesson into practice with the [solved exercises on transfer functions](/en/frequenza/esercizi/):
+
+- [Exercise 4.3: RC network with a zero and a pole](/en/frequenza/esercizi/#exercise-43-rc-network-with-a-zero-and-a-pole)
+- [Exercise 4.4: RLC band-pass filter](/en/frequenza/esercizi/#exercise-44-rlc-band-pass-filter)

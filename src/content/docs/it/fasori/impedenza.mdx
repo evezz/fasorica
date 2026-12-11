@@ -7,7 +7,7 @@ import Figura from '../../../../components/Figura.astro';
 
 Nei circuiti in regime sinusoidale permanente, il rapporto tra il fasore della tensione e il fasore della corrente definisce l'**impedenza complessa**.
 L'introduzione dell'impedenza estende la **legge di Ohm** ai circuiti in corrente alternata (AC), trasformando le equazioni differenziali del tempo in semplici equazioni algebriche complesse.
-Per la spiegazione completa di come si arriva a questa definizione, si rimanda alla lezione sui [fasori](/it/fasori/fasori).
+Per la spiegazione completa di come si arriva a questa definizione, si rimanda alla lezione sui [fasori](/it/fasori/fasori/).
 
 
 ## Definizione di impedenza ($\mathbf{Z}$)
@@ -45,7 +45,7 @@ $$
 
 ## Impedenza degli elementi circuitali fondamentali
 
-Richiamando la relazione tra la derivata temporale $\frac{\text{d}}{\text{d}t}$ e l'operatore $j\omega$ vista [qui](/it/fasori/fasori#relazione-fondamentale-tra-derivata-e-fasore), ricaviamo le impedenze dei tre elementi circuitali fondamentali:
+Richiamando la relazione tra la derivata temporale $\frac{\text{d}}{\text{d}t}$ e l'operatore $j\omega$ vista [qui](/it/fasori/fasori/#relazione-fondamentale-tra-derivata-e-fasore), ricaviamo le impedenze dei tre elementi circuitali fondamentali:
 
 ### 1. Resistore puro ($R$)
 Poiché $v(t) = R \cdot i(t)$, in forma fasoriale abbiamo $\mathbf{V} = R \mathbf{I}$:
@@ -128,7 +128,7 @@ $$
 ## Esempio pratico
 <div class="esempio">
   
-  Consideriamo un circuito alimentato alla frequenza di rete $f = 50\text{ Hz}$ ($\omega = 314.16\text{ rad/s}$) con una tensione di alimentazione $\mathbf{V} = 230 \angle 0^\circ\text{ V}$ composto da due rami in parallelo:
+  Consideriamo un circuito alimentato alla frequenza di rete $f = 50\text{ Hz}$ ($\omega = 314.16\text{ rad/s}$) con una tensione di alimentazione $\mathbf{V} = 230 \angle 0^\circ\text{ V}$ (valore efficace) composto da due rami in parallelo:
   - **Ramo 1 (Serie $R - L$):** composto da un resistore $R = 22\ \Omega$ e un induttore $L = 85\text{ mH} = 0.085\text{ H}$.
   - **Ramo 2:** un condensatore $C = 120\ \mu\text{F} = 120 \cdot 10^{-6}\text{ F}$.<br />
 
@@ -228,12 +228,19 @@ $$
     $$
   </div>
 
-  In forma analitica, la corrente totale è:
+  In forma analitica, ricordando che l'ampiezza di una sinusoide è $\sqrt{2}$ volte il suo valore efficace, la corrente totale è:
   $$
-  \mathbf{I}_{\text{tot}} = 5.51 \cos(314.16 t + 39.94^\circ)\text{ A}
+  i(t) = \sqrt{2} \cdot 5.51 \cos(314.16 t + 39.94^\circ) \approx 7.80 \cos(314.16 t + 39.94^\circ)\text{ A}
   $$
 
   <span style="font-size: 0.88rem; color: #666; display: block; margin-top: 0.5rem;">
-    <em>Interpretazione fisica:</em> La corrente totale ha un valore efficace di $5.51\text{ A}$ ed è in <strong>anticipo di $39.94^\circ$</strong> sulla tensione del generatore. L'effetto capacitivo del condensatore in parallelo prevale sulla componente induttiva del primo ramo.
+    <em>Interpretazione fisica:</em> La corrente totale ha un valore efficace di $5.51\text{ A}$ (ampiezza $7.80\text{ A}$) ed è in <strong>anticipo di $39.94^\circ$</strong> sulla tensione del generatore. L'effetto capacitivo del condensatore in parallelo prevale sulla componente induttiva del primo ramo.
   </span>
 </div>
+
+## Esercizi svolti
+
+Metti in pratica la lezione con gli [esercizi svolti su impedenza e ammettenza](/it/fasori/esercizi/):
+
+- [Esercizio 3.3: circuito RLC serie](/it/fasori/esercizi/#esercizio-33-circuito-rlc-serie)
+- [Esercizio 3.4: circuito RLC parallelo e ammettenza](/it/fasori/esercizi/#esercizio-34-circuito-rlc-parallelo-e-ammettenza)

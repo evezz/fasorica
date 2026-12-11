@@ -7,7 +7,7 @@ import Figura from '../../../../components/Figura.astro';
 
 In circuits in sinusoidal steady state, the ratio between the voltage phasor and the current phasor defines the **complex impedance**.
 Impedance extends **Ohm's law** to alternating current (AC) circuits, turning differential equations in time into simple complex algebraic equations.
-For the full explanation of how this definition comes about, see the lesson on [phasors](/en/fasori/fasori).
+For the full explanation of how this definition comes about, see the lesson on [phasors](/en/fasori/fasori/).
 
 
 ## Definition of impedance ($\mathbf{Z}$)
@@ -45,7 +45,7 @@ $$
 
 ## Impedance of the basic circuit elements
 
-Recalling the relation between the time derivative $\frac{\text{d}}{\text{d}t}$ and the operator $j\omega$ seen [here](/en/fasori/fasori#the-key-relation-between-derivative-and-phasor), we obtain the impedances of the three basic circuit elements:
+Recalling the relation between the time derivative $\frac{\text{d}}{\text{d}t}$ and the operator $j\omega$ seen [here](/en/fasori/fasori/#the-key-relation-between-derivative-and-phasor), we obtain the impedances of the three basic circuit elements:
 
 ### 1. Pure resistor ($R$)
 Since $v(t) = R \cdot i(t)$, in phasor form we have $\mathbf{V} = R \mathbf{I}$:
@@ -128,7 +128,7 @@ $$
 ## Worked example
 <div class="esempio">
   
-  Consider a circuit supplied at mains frequency $f = 50\text{ Hz}$ ($\omega = 314.16\text{ rad/s}$) with a voltage $\mathbf{V} = 230 \angle 0^\circ\text{ V}$, made of two parallel branches:
+  Consider a circuit supplied at mains frequency $f = 50\text{ Hz}$ ($\omega = 314.16\text{ rad/s}$) with a voltage $\mathbf{V} = 230 \angle 0^\circ\text{ V}$ (rms value), made of two parallel branches:
   - **Branch 1 (series $R - L$):** a resistor $R = 22\ \Omega$ and an inductor $L = 85\text{ mH} = 0.085\text{ H}$.
   - **Branch 2:** a capacitor $C = 120\ \mu\text{F} = 120 \cdot 10^{-6}\text{ F}$.<br />
 
@@ -228,12 +228,19 @@ $$
     $$
   </div>
 
-  In analytical form, the total current is:
+  In the time domain, remembering that the amplitude of a sinusoid is $\sqrt{2}$ times its rms value, the total current is:
   $$
-  \mathbf{I}_{\text{tot}} = 5.51 \cos(314.16 t + 39.94^\circ)\text{ A}
+  i(t) = \sqrt{2} \cdot 5.51 \cos(314.16 t + 39.94^\circ) \approx 7.80 \cos(314.16 t + 39.94^\circ)\text{ A}
   $$
 
   <span style="font-size: 0.88rem; color: #666; display: block; margin-top: 0.5rem;">
-    <em>Physical interpretation:</em> the total current has a value of $5.51\text{ A}$ and <strong>leads</strong> the source voltage by <strong>$39.94^\circ$</strong>. The capacitive effect of the parallel capacitor outweighs the inductive part of the first branch.
+    <em>Physical interpretation:</em> the total current has an rms value of $5.51\text{ A}$ (amplitude $7.80\text{ A}$) and <strong>leads</strong> the source voltage by <strong>$39.94^\circ$</strong>. The capacitive effect of the parallel capacitor outweighs the inductive part of the first branch.
   </span>
 </div>
+
+## Solved exercises
+
+Put the lesson into practice with the [solved exercises on impedance and admittance](/en/fasori/esercizi/):
+
+- [Exercise 3.3: series RLC circuit](/en/fasori/esercizi/#exercise-33-series-rlc-circuit)
+- [Exercise 3.4: parallel RLC circuit and admittance](/en/fasori/esercizi/#exercise-34-parallel-rlc-circuit-and-admittance)
