@@ -191,8 +191,14 @@ body .page main h1#_top {
   border-bottom: 1px solid var(--fa-border);
 }
 
+/* Tabelle centrate nella colonna. `display: block` (default di Starlight)
+   serve per lo scorrimento orizzontale delle tabelle più larghe del testo:
+   con `fit-content` quelle strette restano centrate, quelle larghe
+   occupano tutta la colonna e scorrono. */
 .sl-markdown-content table {
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 
